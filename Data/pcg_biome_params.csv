@@ -1,0 +1,20 @@
+# 注意：PointDensity 列 = 乔木密度（株/㎡，1:1 实例）；灌丛与草地密度见 biomes.csv，
+#       实现时必须按 SHRUB_CLUSTER_AREA=100㎡ / GRASS_CLUSTER_AREA=36㎡ 簇化打包，否则实例数爆预算
+BiomeID,PCGGraph,SurfacePointsPerSqm,PointDensity,MinDistance_m,MinScale,MaxScale,SlopeFilterMaxDeg,ExclusionRadius_m,PrimaryTree,Shrub,Grass,EndCullCm,Seed
+B01,PCG_Sub_Grassland,0.4930,0.0060,1.60,0.90,1.20,4.0,12.0,SM_Tree_Oak,SM_Shrub_Bramble,Crop_Wheat,18000,20261121
+B02,PCG_Sub_Wetland,3.0255,0.0080,1.60,0.85,1.25,7.0,10.0,SM_Tree_Birch,SM_Shrub_Bramble,Grass_MeadowMix,3500,20261121
+B03,PCG_Sub_Conifer,4.2730,0.0330,1.60,0.80,1.30,14.0,10.0,SM_Tree_Oak,SM_Shrub_Gorse,SM_Fern_Bracken,6000,20261121
+B04,PCG_Sub_Wetland,4.8410,0.0200,1.60,0.90,1.20,4.0,8.0,SM_Tree_Willow,SM_Reed_Common,SM_Grass_Sedge,3500,20261121
+B05,PCG_Sub_Alpine,0.3835,0.1400,3.50,0.70,1.15,55.0,10.0,SM_Tree_Spruce_Snow,SM_Shrub_Juniper,SM_Moss_Rock,18000,20261121
+B06,PCG_Sub_Conifer,9.5200,0.2200,3.50,0.85,1.30,28.0,10.0,SM_Tree_Pine_Tall,SM_Shrub_Bilberry,SM_Fern_Bracken,3500,20261121
+B07,PCG_Sub_Jungle,2.9400,0.0900,3.50,0.90,1.40,30.0,12.0,SM_Tree_Rain_Canopy,SM_Fern_Giant,SM_Leaf_Monstera,18000,20261121
+B08,PCG_Sub_Wetland,11.3400,0.0400,1.60,0.85,1.25,10.0,8.0,SM_Tree_Willow,SM_Reed_Common,SM_WaterLily,3500,20261121
+B09,PCG_Sub_Arid,0.9785,0.0080,1.60,0.80,1.20,88.0,10.0,SM_Tree_Cottonwood,SM_Shrub_CanyonScrub,SM_Grass_Desert,18000,20261121
+B10,PCG_Sub_Wetland,5.4570,0.0500,1.60,1.00,1.50,6.0,8.0,SM_Tree_Cypress_Bald,SM_Shrub_Mangrove,SM_Grass_Sedge,3500,20261121
+B11,PCG_Sub_Grassland,6.3730,0.0130,1.60,0.90,1.45,12.0,8.0,SM_Tree_Acacia,SM_Shrub_Thornbush,Grass_SavannaTall,3500,20261121
+B12,PCG_Sub_Arid,0.6200,0.0000,1.60,0.80,1.20,35.0,6.0,SM_Tree_Dead_Stripped,SM_Shrub_Creosote,SM_Grass_Desert,18000,20261121
+B13,PCG_Sub_Arid,3.6555,0.0030,1.60,0.85,1.30,32.0,6.0,SM_Tree_Palm_Date,SM_Shrub_Sagebrush,SM_Grass_SandReed,3500,20261121
+B14,PCG_Sub_Volcanic,0.0335,0.0160,1.60,0.70,1.10,40.0,15.0,SM_Tree_Snag_Charred,SM_Shrub_AshTolerant,None,18000,20261121
+B15,PCG_Sub_Alpine,9.4000,0.0000,1.60,0.70,1.00,8.0,6.0,None,SM_Shrub_DwarfWillow,SM_Moss_Reindeer,3500,20261121
+B16,PCG_Sub_Arid,2.7100,0.0100,1.60,0.80,1.25,85.0,8.0,SM_Tree_Juniper_Utah,SM_Shrub_Sagebrush,SM_Grass_Desert,6000,20261121
+B17,PCG_Biome_Main,0.0010,0.0000,1.60,1.00,1.00,90.0,0.0,None,None,None,18000,20261121

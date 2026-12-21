@@ -1,0 +1,28 @@
+# M_Landscape_Master 的 13 个 Layer Blend 层（引擎硬上限 13，第 14 层起走 Decal + RVT）
+# 每层采样：BaseColor(RGB) + Normal(RGB) + ORM(RGB)
+ 1. ML_Snow_Deep
+ 2. ML_Ice_Glacier
+ 3. ML_Snow_Patch
+ 4. ML_Scree
+ 5. ML_Rock_Granite
+ 6. ML_Rock_Sandstone
+ 7. ML_Grass_Lush
+ 8. ML_Grass_Dry
+ 9. ML_Grass_Golden
+10. ML_Mud_Peat
+11. ML_Sand_Dune
+12. ML_SaltCrust
+13. ML_Lava_Shell
+
+# 层权重自动分层规则（脚本生成权重图即按此实现，见设计方案 §5.4）
+Snow_Deep     : H > 950 且 slope < 38
+Ice_Glacier   : H > 620 且 slope < 12
+Snow_Patch    : H > 780 或 (H > 500 且 北向 且 slope < 25)
+Rock_Granite  : slope > 34
+Scree         : slope > 30 且 H > 400
+Rock_Sandstone: slope > 32 且 biome in {B09,B16}
+Lava_Shell    : 距熔岩流中线 < 流宽/2
+Sand_Dune     : biome == B13
+SaltCrust     : biome == B12 且 slope < 6
+Mud_Peat      : biome == B10 且 moisture > 0.7
+Grass_*       : 其余，按 moisture/temperature 选 Lush / Dry / Golden

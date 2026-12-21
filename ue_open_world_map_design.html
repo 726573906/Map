@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UE5 开放世界大地图设计方案 · 「环山之城 · Aethelgard」</title>
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#111823; --panel:#141c27; --panel2:#1a2432;
+  --line:#26333f; --line2:#31414f;
+  --txt:#d6e2ee; --txt2:#9fb1c4; --dim:#6f8499;
+  --acc:#4fd1c5; --acc2:#f6ad55; --acc3:#63b3ed; --acc4:#fc8181; --acc5:#b794f4;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:"Inter","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+/* ---------- 布局 ---------- */
+.wrap{display:flex; max-width:1680px; margin:0 auto; align-items:flex-start}
+nav.toc{
+  position:sticky; top:0; width:266px; flex:0 0 266px; height:100vh; overflow-y:auto;
+  padding:26px 14px 60px 22px; border-right:1px solid var(--line); background:var(--bg2);
+}
+nav.toc h4{margin:0 0 12px; font-size:11px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase}
+nav.toc a{
+  display:block; color:var(--txt2); text-decoration:none; font-size:13px; padding:5px 9px;
+  border-radius:6px; border-left:2px solid transparent; transition:.16s;
+}
+nav.toc a:hover{background:var(--panel2); color:var(--acc); border-left-color:var(--acc)}
+nav.toc a.sub{padding-left:20px; font-size:12.3px; color:var(--dim)}
+main{flex:1; min-width:0; padding:44px 46px 120px}
+/* ---------- 标题 ---------- */
+header.hero{
+  border:1px solid var(--line); border-radius:16px; padding:34px 36px; margin-bottom:38px;
+  background:
+    radial-gradient(1200px 320px at 12% -10%, rgba(79,209,197,.16), transparent 60%),
+    radial-gradient(900px 300px at 92% 0%, rgba(246,173,85,.13), transparent 60%),
+    linear-gradient(160deg,#16202c,#0f1620);
+}
+header.hero .kicker{font-size:11.5px; letter-spacing:.24em; color:var(--acc); text-transform:uppercase}
+header.hero h1{margin:10px 0 6px; font-size:31px; line-height:1.3; letter-spacing:-.5px}
+header.hero h1 small{display:block; font-size:15px; font-weight:400; color:var(--txt2); letter-spacing:0; margin-top:8px}
+.hero-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(146px,1fr)); gap:12px; margin-top:24px}
+.hero-grid div{background:rgba(0,0,0,.26); border:1px solid var(--line); border-radius:10px; padding:11px 13px}
+.hero-grid b{display:block; font-size:19px; color:var(--acc2); font-family:var(--mono); letter-spacing:-.5px}
+.hero-grid span{font-size:11.5px; color:var(--dim)}
+/* ---------- 章节 ---------- */
+section{margin-bottom:52px; scroll-margin-top:20px}
+h2{
+  font-size:21px; margin:0 0 18px; padding-bottom:11px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:11px;
+}
+h2 .n{
+  font-family:var(--mono); font-size:12px; color:#0b0f14; background:var(--acc);
+  border-radius:5px; padding:2px 7px; font-weight:700; letter-spacing:.05em;
+}
+h3{font-size:16.5px; margin:30px 0 11px; color:#e8f0f8}
+h3::before{content:"▍"; color:var(--acc); margin-right:7px}
+h4.sub{font-size:14px; margin:20px 0 8px; color:var(--acc2)}
+p{margin:9px 0}
+ul,ol{margin:9px 0; padding-left:22px}
+li{margin:5px 0}
+strong{color:#f0f6fc}
+em{color:var(--acc2); font-style:normal}
+code{font-family:var(--mono); font-size:12.6px; background:#1d2836; border:1px solid var(--line2); border-radius:4px; padding:1px 5px; color:var(--acc3)}
+a.ref{color:var(--acc3); text-decoration:none; border-bottom:1px dashed var(--line2)}
+/* ---------- 表格 ---------- */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:16px 0}
+table{border-collapse:collapse; width:100%; font-size:13.2px; min-width:640px}
+th,td{padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+th{background:#18212d; font-size:11.8px; letter-spacing:.07em; color:var(--acc); text-transform:uppercase; white-space:nowrap}
+tbody tr:hover{background:rgba(79,209,197,.05)}
+tbody tr:last-child td{border-bottom:none}
+td.mono,th.mono{font-family:var(--mono); font-size:12.4px}
+.num{font-family:var(--mono); color:var(--acc2); white-space:nowrap}
+/* ---------- 卡片 / 提示 ---------- */
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:15px}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:13px}
+.card{border:1px solid var(--line); border-radius:11px; padding:15px 17px; background:var(--panel)}
+.card h5{margin:0 0 8px; font-size:14.5px; color:#eaf2fa}
+.card p{margin:5px 0; font-size:13.4px; color:var(--txt2)}
+.note{border-left:3px solid var(--acc2); background:rgba(246,173,85,.07); border-radius:0 10px 10px 0; padding:12px 16px; margin:16px 0; font-size:13.6px}
+.note.ok{border-color:var(--acc); background:rgba(79,209,197,.07)}
+.note.bad{border-color:var(--acc4); background:rgba(252,129,129,.07)}
+.note b{color:#fff}
+/* ---------- 代码块 ---------- */
+pre{
+  background:#0d141c; border:1px solid var(--line); border-radius:11px; padding:15px 17px;
+  overflow-x:auto; font-family:var(--mono); font-size:12.5px; line-height:1.68; color:#c5d6e6;
+  margin:14px 0;
+}
+pre .c{color:#5f7488}      /* 注释 */
+pre .k{color:var(--acc)}   /* 关键字 */
+pre .s{color:#a3e08f}      /* 字符串/路径 */
+pre .n{color:var(--acc2)}  /* 数字 */
+pre .f{color:var(--acc5)}  /* 函数 */
+.cop{float:right; font-size:11px; font-family:var(--mono); color:var(--dim); border:1px solid var(--line2);
+  border-radius:5px; padding:1px 7px; cursor:pointer; background:#131b25}
+.cop:hover{color:var(--acc); border-color:var(--acc)}
+/* ---------- 地图 SVG ---------- */
+.mapbox{border:1px solid var(--line); border-radius:14px; background:#0c1219; padding:14px; margin:18px 0}
+.mapbox .cap{font-size:12px; color:var(--dim); text-align:center; margin-top:8px}
+svg{width:100%; height:auto; display:block}
+/* ---------- 徽标 ---------- */
+.tag{display:inline-block; font-size:11px; font-family:var(--mono); padding:1.5px 7px; border-radius:20px;
+  border:1px solid var(--line2); color:var(--txt2); margin:2px 3px 2px 0; white-space:nowrap}
+.tag.a{color:var(--acc); border-color:rgba(79,209,197,.45)}
+.tag.b{color:var(--acc2); border-color:rgba(246,173,85,.45)}
+.tag.c{color:var(--acc3); border-color:rgba(99,179,237,.45)}
+.tag.d{color:var(--acc4); border-color:rgba(252,129,129,.45)}
+.tag.e{color:var(--acc5); border-color:rgba(183,148,244,.45)}
+hr.d{border:none; border-top:1px solid var(--line); margin:34px 0}
+footer{color:var(--dim); font-size:12.5px; border-top:1px solid var(--line); padding-top:20px}
+@media(max-width:1080px){
+  nav.toc{display:none}
+  main{padding:26px 18px 80px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <h4>目录 · Contents</h4>
+  <a href="#s0">00 · 设计总纲与基线参数</a>
+  <a href="#s1">01 · 世界拓扑与方位布局</a>
+  <a href="#s2">02 · 分区详尽规格（11 区）</a>
+  <a href="#s2a" class="sub">2.1 中央王城 Core</a>
+  <a href="#s2b" class="sub">2.2 环城平原 / 农田带</a>
+  <a href="#s2c" class="sub">2.3 翡翠草地</a>
+  <a href="#s2d" class="sub">2.4 白牙雪山</a>
+  <a href="#s2e" class="sub">2.5 赤岩峡谷</a>
+  <a href="#s2f" class="sub">2.6 赭石荒漠</a>
+  <a href="#s2g" class="sub">2.7 金海沙漠</a>
+  <a href="#s2h" class="sub">2.8 镜泊湖群与湿 delta</a>
+  <a href="#s2i" class="sub">2.9 长河 156km</a>
+  <a href="#s2j" class="sub">2.10 墨瘴沼泽</a>
+  <a href="#s2k" class="sub">2.11 雷鸣丛林</a>
+  <a href="#s2l" class="sub">2.12 烬火火山</a>
+  <a href="#s3">03 · 高程 / 水文 / 气候三层规则</a>
+  <a href="#s4">04 · 连通网络：路网与路径公式</a>
+  <a href="#s5">05 · 地形材质层与材质路径</a>
+  <a href="#s6">06 · 自建材质清单（MA_/MI_）</a>
+  <a href="#s7">07 · 静态网格资产表与路径</a>
+  <a href="#s8">08 · 植被方案：Biome × 植物</a>
+  <a href="#s9">09 · PCG 图：节点级配置</a>
+  <a href="#s10">10 · 性能 / 流送 / 光照 / 音效</a>
+  <a href="#s11">11 · 落地里程碑（人日）</a>
+  <a href="#s12">12 · 完整 AI 构建提示词库</a>
+  <a href="#s13">13 · 校验清单与已知风险</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Unreal Engine 5.4+ · Open World Level Design Spec · v1.0</div>
+  <h1>「环山之城 · Aethelgard」16km × 16km 开放世界大地图完整构建方案
+    <small>中央巨城 + 11 类生态区 · 坐标 / 尺寸 / 路径公式 / 材质与网格资产路径 / PCG 植被 / 可直接投放的 AI 提示词</small>
+  </h1>
+  <div class="hero-grid">
+    <div><b>163.84 km²</b><span>World Partition 可玩面积</span></div>
+    <div><b>256 格</b><span>Grid Cell 256m × 256m</span></div>
+    <div><b>8193²</b><span>Landscape 顶点（8129 + 边界）</span></div>
+    <div><b>11</b><span>生态分区 + 1 中央城</span></div>
+    <div><b>4 层环</b><span>城 → 田 → 野 → 险 同心结构</span></div>
+    <div><b>156 km</b><span>主干河流总长</span></div>
+    <div><b>≈212 km</b><span>路网总里程</span></div>
+    <div><b>14</b><span>地形材质层 / 单张 Layer Blend</span></div>
+  </div>
+</header>
+
+<!-- ================= 00 ================= -->
+<section id="s0">
+<h2><span class="n">00</span>设计总纲与基线参数</h2>
+
+<h3>0.1 三条设计原则</h3>
+<div class="grid3">
+  <div class="card"><h5>① 同心四环，坡度驱动生态</h5>
+    <p>生态不由美术随手刷，而由 <strong>海拔 h + 坡度 θ + 纬度（南北向湿度）</strong> 三变量解算。玩家从任何方向出城，都是「平原 → 丘陵 → 险地」的 3 段式体验升级，8 分钟骑马必遇一次地貌换景。</p></div>
+  <div class="card"><h5>② 城是视觉锚，不是关卡边界</h5>
+    <p>中央王城 <code>(0,0)</code> 在 12km 外仍占 6° 视角：主堡尖顶 Z=+620m、城墙高 24m。任何区域站在高点都能看见它 —— 这是免费的导航系统。</p></div>
+  <div class="card"><h5>③ 每区一个"唯一动词"</h5>
+    <p>雪山=攀爬、峡谷=垂直跳跃、沼泽=路径悖论、沙漠=热与缺水、火山=限时事件。11 区不重复玩法动词，避免"换皮草地"。</p></div>
+</div>
+
+<h3>0.2 引擎基线（必须先在 Project Settings 落定，再做一锹土）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项目</th><th>取值</th><th>理由 / 注意</th></tr></thead>
+<tbody>
+<tr><td>引擎版本</td><td class="num">UE 5.4.4 或 5.5+</td><td>PCG 已出 Experimental；Nanite Foliage、Lumen、Virtual Heightfield Mesh 均稳定</td></tr>
+<tr><td>世界单位</td><td class="num">1 uu = 1 cm</td><td>本方案所有坐标单位均为 <strong>米</strong>，写进 UE 时 ×100</td></tr>
+<tr><td>World Partition</td><td>开启</td><td><code>Cell Size = 25600</code>（256m），<code>Loading Range = 2.5 格 ≈ 640m</code>，HLOD 3 级</td></tr>
+<tr><td>Landscape</td><td class="num">8129×8129 quads</td><td>Section 63×63 / 4 Sections per Component(2×2) / 32×32 Components = 1024 组件，官方推荐档位，单块即可覆盖 16km，无需分块拼接<a class="ref" href="#src"><a class="ref" href="#src">[S1]</a></a></td></tr>
+<tr><td>网格间距</td><td class="num">200 cm / quad</td><td>Landscape Scale = <code>(200, 200, 400)</code>；水平精度 2m，远景够用，近景靠 Nanite 网格补细节</td></tr>
+<tr><td>Z 量程</td><td class="num">−1000 m ~ +1000 m</td><td>Scale.Z=400 → 顶点高差 ±255 级 ≈ ±1020m；<code>Landscape Transform Mode</code> 调 Z 偏移，海平面锁 <code>Z=0</code></td></tr>
+<tr><td>坐标精度</td><td>LWC 双精度默认</td><td>16km 内 32bit float 误差已到毫米抖动级，勿关 <code>Large World Coordinates</code><a class="ref" href="#src"><a class="ref" href="#src">[S2]</a></a></td></tr>
+<tr><td>碰撞</td><td>Landscape 仅 6 层 LOD 碰撞</td><td><code>Collision LOD Bias = 1</code>，远端地形不参与物理；河流/峡谷口用独立 Blocking Volume</td></tr>
+<tr><td>光照</td><td>Lumen GI + 定向光 太阳高度 −38°</td><td>黄金时段主色调；<code>SkyAtmosphere</code> 瑞利散射调 1.35 倍，沙漠热气才有体积感</td></tr>
+<tr><td>虚拟纹理</td><td>RVT + SVT 双开</td><td>地形材质走 <code>Adaptable Runtime Virtual Texture</code>（2048×2048 页，12 层）压采样器预算<a class="ref" href="#src"><a class="ref" href="#src">[S3]</a></a></td></tr>
+</tbody></table></div>
+
+<div class="note"><b>先做这三件事，再谈美术：</b>
+① 建 <code>/Game/_World/</code> 目录骨架（见 §6.0）；② 在 World Settings 里定死 Cell Size 与 Loading Range，<strong>中途改会导致所有 PCG 与 Data Layer 重烤</strong>；③ 建一张 4096×4096 的 <code>T_Heightmap_Master.png</code>（16bit）作为唯一高程真相源，所有雕刻从它导入，禁止纯手刷。</div>
+</section>
+
+<!-- ================= 01 ================= -->
+<section id="s1">
+<h2><span class="n">01</span>世界拓扑与方位布局</h2>
+
+<h3>1.1 方位语义（玩家心智地图）</h3>
+<p>北 = 苦寒、东 = 湿瘴、南 = 燥热、西 = 干旱。四象限各给一组温度/湿度极值，中央城因此天然成为"气候十字路口"，不必写任何说明文字玩家就懂。</p>
+
+<div class="mapbox">
+<svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+  <defs>
+    <radialGradient id="go" cx="50%" cy="50%"><stop offset="0" stop-color="#8fbf6a" stop-opacity=".55"/><stop offset="1" stop-color="#8fbf6a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e2d0" stop-opacity=".5"/><stop offset="1" stop-color="#c9b98e" stop-opacity=".15"/></linearGradient>
+    <linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f8f" stop-opacity=".6"/><stop offset="1" stop-color="#2b4f68" stop-opacity=".15"/></linearGradient>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#7a8ba0" stroke-width="1" opacity=".45"/></pattern>
+  </defs>
+  <rect x="20" y="20" width="960" height="960" fill="#0c1219" stroke="#26333f"/>
+  <!-- 网格 2km -->
+  <g stroke="#1a2531" stroke-width="1">
+    <script></script>
+  </g>
+  <g stroke="#16202b" stroke-width="1">
+    <line x1="140" y1="20" x2="140" y2="980"/><line x1="260" y1="20" x2="260" y2="980"/><line x1="380" y1="20" x2="380" y2="980"/>
+    <line x1="500" y1="20" x2="500" y2="980"/><line x1="620" y1="20" x2="620" y2="980"/><line x1="740" y1="20" x2="740" y2="980"/><line x1="860" y1="20" x2="860" y2="980"/>
+    <line x1="20" y1="140" x2="980" y2="140"/><line x1="20" y1="260" x2="980" y2="260"/><line x1="20" y1="380" x2="980" y2="380"/>
+    <line x1="20" y1="500" x2="980" y2="500"/><line x1="20" y1="620" x2="980" y2="620"/><line x1="20" y1="740" x2="980" y2="740"/><line x1="20" y1="860" x2="980" y2="860"/>
+  </g>
+  <!-- 雪山 北 -->
+  <path d="M170,60 L300,48 L420,70 L500,60 L600,80 L700,66 L790,95 L760,175 L640,160 L520,180 L400,162 L280,178 L190,150 Z" fill="#dfeaf4" opacity=".20"/>
+  <path d="M230,110 L300,86 L370,120 L440,96 L520,126 L600,100 L680,132 L700,160 L600,150 L500,168 L390,150 L280,164 Z" fill="#eef5fb" opacity=".35"/>
+  <!-- 火山 东南 -->
+  <ellipse cx="806" cy="806" rx="120" ry="102" fill="#7a2f22" opacity=".30"/>
+  <ellipse cx="806" cy="806" rx="52" ry="44" fill="#e2703a" opacity=".45"/>
+  <ellipse cx="806" cy="806" rx="22" ry="18" fill="#ffb454" opacity=".8"/>
+  <!-- 沙漠 西南 -->
+  <ellipse cx="238" cy="772" rx="176" ry="140" fill="url(#gs)"/>
+  <!-- 荒漠 西 -->
+  <ellipse cx="212" cy="470" rx="130" ry="170" fill="#b99a63" opacity=".18"/>
+  <!-- 丛林/沼泽 东 -->
+  <ellipse cx="790" cy="470" rx="120" ry="180" fill="#2f6b4a" opacity=".28"/>
+  <ellipse cx="742" cy="640" rx="96" ry="86" fill="#3d6b52" opacity=".30"/>
+  <!-- 湖泊 -->
+  <ellipse cx="392" cy="330" rx="72" ry="52" fill="url(#gv)"/>
+  <ellipse cx="520" cy="300" rx="42" ry="32" fill="url(#gv)"/>
+  <!-- 草地 -->
+  <ellipse cx="360" cy="616" rx="140" ry="110" fill="url(#go)"/>
+  <!-- 河流：雪山→湖→城→南出 -->
+  <path d="M470,150 C452,210 430,250 410,290 C392,330 400,360 440,392 C480,424 500,450 500,500 C500,560 486,620 470,700 C458,770 450,860 446,930"
+    fill="none" stroke="#4d90c4" stroke-width="9" opacity=".75" stroke-linecap="round"/>
+  <path d="M620,180 C640,240 660,290 700,330 C742,372 760,420 748,480 C738,540 700,580 660,620" fill="none" stroke="#4d90c4" stroke-width="5" opacity=".5"/>
+  <!-- 峡谷 西北 -->
+  <path d="M150,250 C210,290 250,330 300,360 C340,384 380,400 430,410" fill="none" stroke="#8c5a3b" stroke-width="14" opacity=".45" stroke-dasharray="18 6"/>
+  <!-- 环城田带 -->
+  <circle cx="500" cy="500" r="140" fill="#a8c46a" opacity=".13"/>
+  <circle cx="500" cy="500" r="140" fill="url(#hatch)" opacity=".5"/>
+  <circle cx="500" cy="500" r="86" fill="#c8b598" opacity=".22"/>
+  <!-- 王城 -->
+  <rect x="474" y="474" width="52" height="52" fill="#e6c98d" opacity=".9"/>
+  <rect x="486" y="486" width="28" height="28" fill="#fff3d0"/>
+  <!-- 环城大道 -->
+  <circle cx="500" cy="500" r="118" fill="none" stroke="#c9a86a" stroke-width="3" opacity=".85"/>
+  <circle cx="500" cy="500" r="222" fill="none" stroke="#c9a86a" stroke-width="2" opacity=".55" stroke-dasharray="10 8"/>
+  <!-- 放射干道 -->
+  <g stroke="#c9a86a" stroke-width="2.5" opacity=".7">
+    <line x1="500" y1="440" x2="500" y2="200"/><line x1="560" y1="500" x2="790" y2="440"/>
+    <line x1="440" y1="500" x2="200" y2="470"/><line x1="500" y1="560" x2="470" y2="860"/>
+    <line x1="560" y1="440" x2="740" y2="250"/><line x1="440" y1="560" x2="250" y2="800"/>
+    <line x1="440" y1="440" x2="230" y2="270"/>
+  </g>
+  <!-- 标签 -->
+  <g fill="#d6e2ee" font-size="15" font-weight="700" paint-order="stroke" stroke="#0c1219" stroke-width="4">
+    <text x="392" y="498" text-anchor="middle" font-size="17" fill="#ffe9b0">王城 AETHELGARD</text>
+    <text x="392" y="522" text-anchor="middle" font-size="12" fill="#9fb1c4">Ø1.7km · 城墙 Z+24m</text>
+    <text x="440" y="96">❄ 白牙雪山 WHITEFANG</text>
+    <text x="606" y="360">✦ 镜泊湖群 MIRROR</text>
+    <text x="196" y="360">⛰ 赤岩峡谷 REDROCK</text>
+    <text x="96" y="600">▨ 赭石荒漠 OCHRE</text>
+    <text x="170" y="880">▤ 金海沙漠 GOLDSEA</text>
+    <text x="330" y="660">♣ 翡翠草地 VERDANT</text>
+    <text x="800" y="418">☘ 雷鸣丛林 THUNDER</text>
+    <text x="700" y="694">≈ 墨瘴沼泽 MOOR</text>
+    <text x="836" y="876">☢ 烬火火山 EMBER</text>
+    <text x="404" y="774" fill="#7fb6dd">≈ 长河 156km →</text>
+    <text x="330" y="558" font-size="12" fill="#c9a86a">环城农田带 R=0.85–1.7km</text>
+    <text x="556" y="612" font-size="12" fill="#c9a86a">中环大道 R=2.66km</text>
+  </g>
+  <g fill="#4a5c6e" font-size="12">
+    <text x="500" y="40" text-anchor="middle">N +Y</text>
+    <text x="500" y="972" text-anchor="middle">S −Y</text>
+    <text x="34" y="504">−X W</text>
+    <text x="930" y="504">E +X</text>
+    <text x="140" y="14" font-size="10">|←2km→|</text>
+  </g>
+</svg>
+<div class="cap">图 1 · 世界平面拓扑（俯视，1 格 = 2km，全图 16km×16km，原点是王城主堡塔尖基座）。等高与河流仅示意，实际以 §3 高程规则生成的 Heightmap 为准。</div>
+</div>
+
+<h3>1.2 极坐标分区表（一切摆放的权威索引）</h3>
+<p>同心结构用 <strong>极坐标 (R, φ)</strong> 定义最省事：<code>φ</code> 以 +Y（北）为 0°，顺时针增大。转 UE 世界坐标：</p>
+<pre><span class="c"># 极坐标 → UE 世界坐标（米）。UE: X=东, Y=北, Z=上</span>
+<span class="n">X</span> = R * sin(φ)          <span class="c"># φ=0°→北, 90°→东, 180°→南, 270°→西</span>
+<span class="n">Y</span> = R * cos(φ)
+<span class="n">Z</span> = HeightmapSample(X, Y)   <span class="c"># 唯一真相源 T_Heightmap_Master</span>
+
+<span class="c"># 反向：任一点属于哪个区（关卡蓝图 / PCG 里同款实现）</span>
+<span class="n">R</span> = sqrt(X*X + Y*Y)
+<span class="n">φ</span> = atan2(X, Y) <span class="k">if</span> φ &lt; 0: φ += 360°
+</pre>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>分区</th><th>代码</th><th class="mono">R 范围 (km)</th><th class="mono">φ 范围 (°)</th><th class="mono">中心 (X,Y) km</th><th class="num">面积 km²</th><th class="num">占地比</th><th>基调</th></tr></thead>
+<tbody>
+<tr><td>中央王城</td><td><span class="tag a">CORE</span></td><td class="mono">0 – 0.85</td><td class="mono">0–360</td><td class="mono">(0, 0)</td><td class="num">2.3</td><td class="num">1.4%</td><td>石灰岩+砂岩皇城</td></tr>
+<tr><td>环城平原/农田带</td><td><span class="tag b">FARM</span></td><td class="mono">0.85 – 1.70</td><td class="mono">0–360</td><td class="mono">环带</td><td class="num">6.8</td><td class="num">4.2%</td><td>麦田·牧场·葡萄坡</td></tr>
+<tr><td>翡翠草地</td><td><span class="tag">VERDANT</span></td><td class="mono">1.7 – 4.6</td><td class="mono">150–245</td><td class="mono">(−1.6, −2.4)</td><td class="num">17.5</td><td class="num">10.7%</td><td>西风草海+孤树</td></tr>
+<tr><td>白牙雪山</td><td><span class="tag c">WHITEFANG</span></td><td class="mono">4.6 – 8.0</td><td class="mono">300–70（跨北）</td><td class="mono">(0, +6.2)</td><td class="num">25.0</td><td class="num">15.3%</td><td>冰川·裸岩·雪</td></tr>
+<tr><td>赤岩峡谷</td><td><span class="tag d">REDROCK</span></td><td class="mono">3.4 – 6.6</td><td class="mono">232–300</td><td class="mono">(−4.6, +3.0)</td><td class="num">10.2</td><td class="num">6.2%</td><td>层积红砂岩·干河</td></tr>
+<tr><td>赭石荒漠</td><td><span class="tag b">OCHRE</span></td><td class="mono">2.7 – 6.4</td><td class="mono">252–330</td><td class="mono">(−4.2, +1.6)</td><td class="num">12.6</td><td class="num">7.7%</td><td>砾漠·风蚀柱·盐壳</td></tr>
+<tr><td>金海沙漠</td><td><span class="tag b">GOLDSEA</span></td><td class="mono">4.6 – 7.9</td><td class="mono">168–252</td><td class="mono">(−4.4, −3.6)</td><td class="num">18.0</td><td class="num">11.0%</td><td>沙丘海·绿洲·废墟</td></tr>
+<tr><td>镜泊湖群</td><td><span class="tag c">MIRROR</span></td><td class="mono">2.6 – 5.2</td><td class="mono">18–96</td><td class="mono">(+2.6, +2.6)</td><td class="num">13.1</td><td class="num">8.0%</td><td>冰碛湖·针叶林·码头</td></tr>
+<tr><td>长河走廊</td><td><span class="tag c">RIVER</span></td><td class="mono">0 – 8.0</td><td class="mono">沿样条</td><td class="mono">样条驱动</td><td class="num">9.4</td><td class="num">5.7%</td><td>河道+河漫滩+堤</td></tr>
+<tr><td>墨瘴沼泽</td><td><span class="tag e">MOOR</span></td><td class="mono">3.2 – 6.4</td><td class="mono">72 – 132</td><td class="mono">(+3.4, −1.9)</td><td class="num">14.6</td><td class="num">8.9%</td><td>黑水·泥炭·死林</td></tr>
+<tr><td>雷鸣丛林</td><td><span class="tag e">THUNDER</span></td><td class="mono">3.4 – 7.0</td><td class="mono">48 – 108</td><td class="mono">(+5.2, +1.4)</td><td class="num">16.8</td><td class="num">10.2%</td><td>多层雨林·瀑·台地</td></tr>
+<tr><td>烬火火山</td><td><span class="tag d">EMBER</span></td><td class="mono">5.4 – 7.9</td><td class="mono">122 – 186</td><td class="mono">(+4.0, −5.2)</td><td class="num">17.7</td><td class="num">10.8%</td><td>熔岩·黑曜石·焦原</td></tr>
+</tbody></table></div>
+<div class="note">面积已扣除互相重叠部分（湖群计入河道缓冲、农田带为环带扣城）。总可玩 ≈ <strong>163.84 km²</strong>，其中约 9 km² 是纯水面/熔岩面（不可走但可船渡/需绕行）。</div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section id="s2">
+<h2><span class="n">02</span>分区详尽规格（尺寸 · 高程 · 内容 · 资产）</h2>
+<p>每区统一给：<strong>尺寸包络 → 高程曲线 → 关键坐标桩 → 内容密度 → 材质/网格/植被 → 玩法动词</strong>。<code>Z</code> 均为海拔米数，<code>Δ</code> 为相对本地基准的起伏。</p>
+
+<h3 id="s2a">2.1 CORE · 中央王城 Aethelgard（Ø1.7km）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络 / 形状</td><td>外径 <span class="num">Ø1700m</span>，不规则十二边形（边数对应十二城邦），内城 <span class="num">Ø620m</span>；城台基准 <code>Z=+18</code>（比环城农田高 18m，形成天然俯视）</td></tr>
+<tr><td>高程</td><td>外城 <code>Z=+18~+26</code> 缓坡；内城台地 <code>Z=+42</code>；王座堡塔尖 <code>Z=+620</code>（主视觉锚，12km 外可见）；钟塔 <code>Z=+310</code></td></tr>
+<tr><td>城墙</td><td>高 <span class="num">24m</span>、底宽 <span class="num">11m</span>、顶宽 <span class="num">6.5m</span>（可跑马）；12 座方形塔 + 4 座圆形主门楼（高 <span class="num">46m</span>）；城垛间距 <span class="num">26m</span></td></tr>
+<tr><td>四门坐标</td><td>北门 <code>(0, +850, 18)</code> 通镜泊湖道；东门 <code>(+850, 0, 18)</code> 通沼泽栈道；南门 <code>(0, −850, 18)</code> 通长河大桥；西门 <code>(−850, 0, 18)</code> 通荒漠商道</td></tr>
+<tr><td>街区（7 片区）</td><td>王座区 <span class="num">Ø620m</span>｜大教堂区 <span class="num">180×240m</span>（尖顶 Z=310）｜市集 <span class="num">220×300m</span>｜码头区 <span class="num">160×210m</span>（城内运河通长河，闸门 <code>(−120, −700)</code>）｜工匠区 <span class="num">260×280m</span>｜贫民环 <span class="num">宽 90m 环带</span>｜军营 <span class="num">200×170m</span></td></tr>
+<tr><td>路网</td><td>放射 8 条主街（宽 <span class="num">14m</span>，从内城门到外城门）+ 3 条环路（R=250 / 480 / 720m，宽 <span class="num">9m / 7m / 5m</span>）；巷弄宽 <span class="num">2.4–3.6m</span> 手工摆放</td></tr>
+<tr><td>核心地标</td><td>主堡 <code>(0,0,+42)</code> 占地 <span class="num">140×160m</span>；中央喷泉广场 <code>(0, −180, 42)</code> <span class="num">Ø90m</span>；竞技场 <code>(+420, −380, 20)</code> <span class="num">Ø150m</span>；粮仓群 <code>(−380, +300)</code></td></tr>
+<tr><td>内容密度</td><td>独立建筑 <span class="num">≈680 栋</span>（Nanite，5 套 Kit 拼装，禁止复制粘贴整栋）；路灯 <span class="num">≈1400</span>；摊位 <span class="num">≈320</span>；NPC SpawnPoint <span class="num">≈900</span></td></tr>
+<tr><td>材质主调</td><td><code>MI_Arch_Limestone_Clean</code>（王座/教堂）、<code>MI_Arch_Sandblock_Worn</code>（外城民居）、<code>MI_Arch_Slate_Roof_Red</code>（屋顶）、<code>MI_Arch_Cobble_Wet</code>（街面，雨天反照 0.35）、<code>MI_Arch_Bronze_Patina</code>（雕像/门钉）</td></tr>
+<tr><td>网格 Kit</td><td> Modular 拼接件：<code>SM_Kit_Wall_4m / 8m</code>、<code>SM_Kit_Arch_3m</code>、<code>SM_Kit_Stair_14</code>、<code>SM_Kit_Roof_Hip_45</code>、<code>SM_Kit_Window_Gothic_2x3</code>、<code>SM_Kit_Buttress_02</code>、<code>SM_City_Gatehouse_Main</code>、<code>SM_City_Keep_Tower</code>、<code>SM_City_Cathedral_Spire</code>、<code>SM_Prop_StreetLamp_Iron</code>、<code>SM_Prop_MarketStall_Cloth</code>、<code>SM_Prop_Cart_Wood</code></td></tr>
+<tr><td>植被</td><td>极少且仪式化：主街 <span class="num">Ø0.9m</span> 树池椴树 <span class="num">220 株</span>（间距 18m，PCG Spline 撒点）；教堂庭院 12 株 <code>SM_Tree_Cypress_03</code>；屋顶/墙角 <code>SM_Weed_WallCreep</code> 贴花代替模型</td></tr>
+<tr><td>玩法动词</td><td><strong>社交与交易</strong>：唯一安全区、任务枢纽、可购买全地图补给。城墙上可做 2.1km 环城跑酷线</td></tr>
+</tbody></table></div>
+
+<h3 id="s2b">2.2 FARM · 环城平原与农田带（R 0.85–1.7km）</h3>
+<p>城的"读条区"：让玩家每次出城先经过 400m 的平缓农业景观，视觉上把城抬高。地形是整张图最平的地方，故意的 —— 平坦才能衬出后面 11 区的起伏。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>高程</td><td>内缘 <code>Z=+18</code> → 外缘 <code>Z=+30</code>，坡度 <span class="num">&lt;3°</span>；仅东南角有一处 <code>Z=+58</code> 石灰岩残丘（磨坊位点 <code>(+1150, −980)</code>）</td></tr>
+<tr><td>田块规格</td><td>方格网田，单块 <span class="num">60×90m</span> / <span class="num">80×120m</span> 两档；田埂高 <span class="num">0.6m</span> 宽 <span class="num">1.2m</span>；共 <span class="num">≈420 块</span>。用 <code>PCG_SplineField</code> 沿网格线生成，避免手摆</td></tr>
+<tr><td>作物分区（按 φ）</td><td>φ 0–90°（东北，近湖，水足）：麦 + 亚麻 + 蔬菜畦<br>φ 90–180°（东南，近河，暖）：葡萄梯坡 + 果园（坡 8–14°）<br>φ 180–270°（西南，干）：大麦 + 向日葵 + 放牧围栏<br>φ 270–360°（西北，贫瘠）：牧场 + 干草垛 + 石墙圈地</td></tr>
+<tr><td>聚落</td><td>6 个村（<span class="num">Ø180–260m</span>，各 18–30 栋）+ 9 个孤立农庄 + 2 座磨坊 + 3 处收费站（落在放射干道上）</td></tr>
+<tr><td>关键坐标</td><td>村 <code>V1(+0.95, +1.15)km</code> 磨坊村｜<code>V2(+1.32, −0.62)</code> 葡萄坡村｜<code>V3(−1.18, +0.88)</code> 石墙村｜<code>V4(−0.72, −1.36)</code> 葵田村｜<code>V5(+0.35, +1.48)</code> 湖口渔村｜<code>V6(+1.45, +0.55)</code> 林缘村</td></tr>
+<tr><td>材质</td><td><code>MI_Field_Wheat_Green</code> / <code>_Ripe</code> / <code>_Stubble</code>（三季变体，Data Layer 切）、<code>MI_Field_Furrow_Loam</code>、<code>MI_Road_Dirt_Compact</code>、<code>MI_Pasture_ShortGrass</code>、<code>MI_Wall_DryStone</code>（干砌石墙，法线强）</td></tr>
+<tr><td>网格</td><td><code>SM_FarmHouse_Stone_01~04</code>、<code>SM_Barn_Timber_02</code>、<code>SM_Silo_Round</code>、<code>SM_Fence_Wood_2m</code>、<code>SM_Fence_Stone_Dry</code>、<code>SM_HayBale_Round</code>、<code>SM_WaterTrough</code>、<code>SM_Windmill_Stone</code>、<code>SM_Wagon_Farm</code>、<code>SM_Scarecrow</code></td></tr>
+<tr><td>植被（PCG）</td><td>田内禁生（Exclusion Volume 扣掉田块）；田埂 <code>SM_Grass_Thatch_Clump</code> 密度 6/m²；林缘带 <code>SM_Tree_Oak_02/05</code>、<code>SM_Tree_Elm_01</code> 密度 0.012/m²；果园区 <code>SM_Tree_Apple_03</code> 按 8m 网格人工排</td></tr>
+<tr><td>玩法动词</td><td><strong>经济与护送</strong>：粮车护送、虫害事件、可破坏的田埂当低掩体</td></tr>
+</tbody></table></div>
+
+<h3 id="s2c">2.3 VERDANT · 翡翠草地（西南，17.5 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络</td><td>扇形环带 <code>R 1.7–4.6km</code>，<code>φ 150–245°</code>；西南象限全占</td></tr>
+<tr><td>高程</td><td><code>Z=+34 → +180</code>，长波起伏（波长 <span class="num">400–900m</span>，振幅 <span class="num">12–40m</span>）；3 处圆顶丘 <code>Z=+210/+236/+188</code> 作瞭望点；南缘一处断崖跌落到沙漠 <span class="num">−70m</span>（天然区界，不可攀）</td></tr>
+<tr><td>地貌细节</td><td>风梳草海（材质风向 <code>WindDir=(−0.8,0.6)</code>）；<span class="num">14</span> 条动物踩出的浅径（宽 <span class="num">0.8–1.5m</span>，比地面低 <span class="num">0.15m</span>，PCG Spline + 负向贴花）；<span class="num">6</span> 处季节性水塘 <span class="num">Ø25–60m</span>；<span class="num">3</span> 片白垩岩露头</td></tr>
+<tr><td>关键坐标</td><td>牧人石圈 <code>(−2.1, −3.4, +176)</code>；瞭望丘顶 <code>(−1.4, −4.2, +236)</code>（可远眺王城 + 火山）；废弃驿站 <code>(−3.6, −2.2)</code>；野牛群路径样条 <code>Spline_Herd_01</code> 长 <span class="num">3.2km</span></td></tr>
+<tr><td>材质</td><td><code>MI_Grass_Meadow_Rich</code>（主，96 层宏细节）、<code>MI_Grass_Meadow_Dry</code>（南缘过渡）、<code>MI_Rock_Chalk_Patchy</code>、<code>MI_Dirt_AnimalTrack</code>（贴花 <code>MI_Dec_Trail_Soft</code>）</td></tr>
+<tr><td>网格</td><td><code>SM_Rock_Chalk_Boulder_01~05</code>、<code>SM_Log_Fallen_Mossy</code>、<code>SM_Cairn_Stone_01</code>、<code>SM_Tent_Herder</code>、<code>SM_Fence_Post_Rotten</code>、<code>SM_Bone_Ribcage</code>（少量，暗示掠食者）</td></tr>
+<tr><td>植被（PCG 三层）</td><td>草层 <code>SM_Grass_Tall_01~06</code> 密度 <span class="num">14/m²</span>（相机 8m 内、60m 外降 30%）；野花 <code>SM_Flower_Poppies/Yarrow/Thistle</code> 密度 <span class="num">2.2/m²</span> 簇生；乔木 <code>SM_Tree_Birch_02</code>、<code>SM_Tree_Rowan_01</code>、<code>SM_Tree_Oak_Wind_03</code>（迎风面偏冠）密度 <span class="num">0.004/m²</span>，只长在 <code>θ&lt;18°</code> 且 <code>h&lt;150m</code></td></tr>
+<tr><td>玩法动词</td><td><strong>视野与潜行</strong>：高草降低可见度（草高 1.1m = 蹲行掩体），丘顶开视野，是学习"高低差侦察"的教学场</td></tr>
+</tbody></table></div>
+
+<h3 id="s2d">2.4 WHITEFANG · 白牙雪山（北，25 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络</td><td>横跨北缘 <code>R 4.6–8.0km</code>，<code>φ 300°→70°</code>；东西宽 <span class="num">≈9.6km</span>，南北深 <span class="num">≈3.4km</span></td></tr>
+<tr><td>主山脊</td><td>锯齿状主脊沿 <code>y=+5.8~+6.6km</code> 东西走向，<span class="num">7</span> 座峰：主峰 <strong>白牙峰 <code>(−0.6, +6.4, +960)</code></strong>、次峰 <code>(+1.8,+6.1,+840)</code>、<code>(−2.6,+6.0,+790)</code>、<code>(+3.9,+5.9,+700)</code>、<code>(−4.4,+5.6,+660)</code>、<code>(+5.4,+5.4,+610)</code>、<code>(−5.8,+5.2,+580)</code></td></tr>
+<tr><td>高程分层（雪线是关键）</td><td><code>h&lt;380m</code> 亚高山草甸 → <code>380–620m</code> 石海与矮曲林（krummholz）→ <code>620–820m</code> 永久雪 + 冰川 → <code>&gt;820m</code> 裸岩刃脊 + 冰壳。<strong>雪线 620m 由材质高度混合自动判定</strong>，不用手刷边界</td></tr>
+<tr><td>冰川</td><td>3 条山谷冰川：主冰川自白牙峰南坡 <code>(−0.4,+5.6)</code> 流至 <code>(+0.2,+4.4)</code>，长 <span class="num">1.4km</span>、宽 <span class="num">280–420m</span>、冰厚 <span class="num">60m</span>，表面裂隙用 <code>MI_Ice_Crevass_Field</code> + 深蓝内凹网格 <code>SM_Ice_Crevass_01</code>；终点冰碛垄堆高 <span class="num">35m</span>，正是镜泊湖群的成因</td></tr>
+<tr><td>通行</td><td>①主通道：南坡之字坡道（<code>Spline_Trail_Alpine</code>，长 <span class="num">4.8km</span>，均坡 <span class="num">14°</span>，最陡 <span class="num">26°</span>，宽 <span class="num">3m</span>，每 120m 一处避难石屋）<br>②险道：东北刃脊攀爬段 <span class="num">620m</span>，需绳索道具<br>③索道：中场站 <code>(+1.2,+5.0,+560)</code> ↔ 下站 <code>(+2.4,+3.8,+300)</code>，缆线 <span class="num">1.5km</span><br>④雪崩沟 3 条，定时事件（<code>Niagara_Avalanche</code> + <code>RadialForce</code>）</td></tr>
+<tr><td>材质</td><td><code>MI_Snow_Deep_Fresh</code>（≤2°坡，30cm 起伏置换）、<code>MI_Snow_WindCrust</code>（&gt;25°坡）、<code>MI_Rock_Granite_SnowDusted</code>（缝隙自动积 <code>SnowAmount=0.4</code>）、<code>MI_Ice_Glacial_Blue</code>（<code>SSS Profile=Ice_Deep</code>，<code>Transmission=0.55</code>）、<code>MI_Scree_Loose</code>（坡 18–30° 自动）</td></tr>
+<tr><td>网格</td><td><code>SM_Cliff_Granite_12m/20m/34m</code>（Nanite，主脊骨架）、<code>SM_Serac_08</code>、<code>SM_Boulder_Scree_01~06</code>、<code>SM_Shelter_Stone_Hut</code>、<code>SM_Cairn_Trail_Tall</code>、<code>SM_Flag_Worn</code>（登顶点）</td></tr>
+<tr><td>植被（稀少即正确）</td><td><code>&lt;620m</code>：<code>SM_Shrub_Juniper_02</code> 0.02/m²、<code>SM_Grass_Alpine_Tuft</code> 5/m²、<code>SM_Flower_Saxifrage</code> 1.5/m²；<code>620–820m</code> 只有 <code>SM_Moss_RockPatch</code> 贴花；<code>&gt;820m</code> <strong>零植被</strong>（PCG 用 <code>HeightFilter</code> 硬切，这是设计意图不是偷懒）</td></tr>
+<tr><td>玩法动词</td><td><strong>垂直与生存</strong>：低温值、滑坠、索道穿越、峰顶全图瞭望（能一眼看到火山与沙漠，完成心智闭环）</td></tr>
+</tbody></table></div>
+
+<h3 id="s2e">2.5 REDROCK · 赤岩峡谷（西北，10.2 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络</td><td>弯曲带状 <code>R 3.4–6.6km</code>，<code>φ 232–300°</code>；主线长 <span class="num">≈4.6km</span></td></tr>
+<tr><td>峡谷几何</td><td>主峡 <strong>深 <span class="num">180m</span>、谷底宽 <span class="num">40–90m</span>、谷口宽 <span class="num">320m</span></strong>；谷壁 <span class="num">74–88°</span>（近直壁，用 <code>SM_Cliff_Sandstone_Mono_24m/40m</code> 拼而非地形刷）；层理带 7 道（赤 <code>#a8502f</code> / 赭 <code>#c98a4b</code> / 灰白 <code>#d8c6a8</code> 交替，单层厚 <span class="num">8–22m</span>）</td></tr>
+<tr><td>中线样条</td><td><code>Spline_Canyon_Main</code> 控制点（km）：<code>(−3.10,+2.05) → (−3.85,+2.62) → (−4.42,+3.30) → (−4.70,+4.12) → (−4.36,+4.86) → (−3.72,+5.28) → (−2.90,+5.42)</code>，末端接雪山南坡碎石坡</td></tr>
+<tr><td>内容</td><td>①干河床（雨季临时洪水 <span class="num">0.8m</span> 深，Niagara + 物理体积）；②<span class="num">5</span> 处天然岩桥（跨度 <span class="num">18–46m</span>，最窄处宽 <span class="num">2.2m</span>）；③崖壁穴居遗迹 <span class="num">3</span> 组（<code>SM_Cave_Dwelling_01</code>，内含攀爬点）；④风暴柱 <span class="num">2</span> 根（风蚀，高 <span class="num">34m</span>）；⑤谷底滚石陷阱区 <span class="num">2</span> 处</td></tr>
+<tr><td>支峡</td><td>3 条盲支峡（长 <span class="num">600–1100m</span>，宽 <span class="num">20–40m</span>），尽头藏宝箱/遗骸，制造"死路也有回报"</td></tr>
+<tr><td>材质</td><td><code>MI_Canyon_Sandstone_Layered</code>（三色层理，用 <code>WorldPosition.Z</code> 驱动层带 + 噪声扰动边界）、<code>MI_Rock_Sandstone_Eroded</code>（谷壁垂直条痕 <code>Triplanar</code>）、<code>MI_Ground_Wash_Dry</code>（冲积扇）、<code>MI_Dec_WaterStain_Vert</code>（历史水位线贴花，叙事用）</td></tr>
+<tr><td>网格</td><td><code>SM_Cliff_Sandstone_24m/40m/64m</code>、<code>SM_Arch_Natural_30m</code>、<code>SM_Hoodoo_Spire_18m/34m</code>、<code>SM_Boulder_Rounded_01~05</code>、<code>SM_Cave_Mouth_08m</code>、<code>SM_Ladder_Wood_Ancient</code>、<code>SM_Rope_Bridge_Short</code></td></tr>
+<tr><td>植被（峡谷是"减法"区域）</td><td>谷底：<code>SM_Shrub_Creosote_02</code> 0.06/m²、<code>SM_Grass_Wash_Clump</code> 3/m²、<code>SM_Cactus_Pillar_01</code> 稀疏 0.004/m²；崖壁只在朝北阴面 <code>SM_Fern_Rock_01</code>、<code>SM_Moss_Strip</code>（贴花）；谷缘顶部 <code>SM_Tree_Juniper_Twisted</code> 0.003/m²</td></tr>
+<tr><td>玩法动词</td><td><strong>垂直位移与读地形</strong>：全图最好的跑酷/追逃场，谷底视线被压到 60m，紧张感来自"看不见远处"</td></tr>
+</tbody></table></div>
+
+<h3 id="s2f">2.6 OCHRE · 赭石荒漠（西，12.6 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络</td><td><code>R 2.7–6.4km</code>，<code>φ 252–330°</code>；介于农带与峡谷/沙漠之间，是<strong>过渡缓冲区</strong></td></tr>
+<tr><td>高程</td><td><code>Z=+30 → +140</code>，宽缓台地（mesa）结构：3 座平顶台地顶面 <code>Z=+210/+246/+178</code>，台地边长 <span class="num">500–900m</span>，侧壁 <span class="num">60–110m</span> 陡崖；台间为砾石平原</td></tr>
+<tr><td>地貌</td><td>①砾漠漆面（desert pavement）铺满 <code>MI_Desert_Gravel_Armor</code>；②盐壳洼地 <span class="num">2</span> 处 <span class="num">Ø300/420m</span>，白亮反光 <code>Roughness=0.25</code>，正午刺眼（后处理局部调 <code>Bloom</code>）；③风蚀柱群 <span class="num">28</span> 根；④干沟网（dendritic，用 <code>Erosion</code> 笔刷 12 次迭代生成）；⑤盗洞/古河道剖面 <span class="num">1</span> 处</td></tr>
+<tr><td>关键坐标</td><td>商队驿站 <code>(−3.60,+1.05)</code>（含蓄水池 <span class="num">Ø24m</span>）；台地顶废墟 <code>(−4.85,+2.15,+246)</code>；盐壳洼 <code>(−2.95,−0.35)</code>；风向标石阵 <code>(−5.20,+0.60)</code></td></tr>
+<tr><td>材质</td><td><code>MI_Desert_Gravel_Armor</code>（碎石密铺，无植被裸露）、<code>MI_Desert_SaltCrust</code>（盐晶 <code>ClearCoat=0.8</code>）、<code>MI_Desert_Dust_Settled</code>（岩石底部积尘渐变）、<code>MI_Rock_Mesa_Cap</code>（顶硬底软双色）</td></tr>
+<tr><td>网格</td><td><code>SM_Mesa_Butte_60m</code>、<code>SM_Rock_Hoodoo_02~07</code>、<code>SM_Rock_Slab_Flat_01</code>、<code>SM_Caravan_Tent_03</code>、<code>SM_Cistern_Stone</code>、<code>SM_Well_Dry</code>、<code>SM_Ruin_Wall_Low</code>、<code>SM_Skull_Large</code>、<code>SM_Cart_Broken</code></td></tr>
+<tr><td>植被（密度 0.01–0.03/m²，宁少勿多）</td><td><code>SM_Shrub_Sagebrush_02/04</code>、<code>SM_Grass_Bunch_Desert</code>、<code>SM_Yucca_01</code>、<code>SM_Cactus_Barrel_02</code>、<code>SM_Bush_Tumble</code>（滚动蓝图，风驱动）、<code>SM_Tree_Mesquite_Dead</code>（枯木，剪影价值高）</td></tr>
+<tr><td>玩法动词</td><td><strong>资源稀缺</strong>：唯一补水点在驿站，逼玩家做路线决策；台地顶是狙击/观察位</td></tr>
+</tbody></table></div>
+
+<h3 id="s2g">2.7 GOLDSEA · 金海沙漠（西南外缘，18 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络</td><td><code>R 4.6–7.9km</code>，<code>φ 168–252°</code>；南接火山焦原，北以断崖接草地</td></tr>
+<tr><td>沙丘场（核心视觉）</td><td>三类沙丘，用 <code>PCG_SplineDune</code> 沿风向 <code>217°</code> 排布：<br>① <strong>横向沙丘</strong> 长 <span class="num">400–900m</span>、高 <span class="num">24–46m</span>、间距 <span class="num">180–260m</span>（占 55%）<br>② <strong>星状沙丘</strong> <span class="num">4</span> 座，底径 <span class="num">Ø260–400m</span>、高 <span class="num">60–88m</span>（地标）<br>③ <strong>新月丘</strong> 弦长 <span class="num">120–220m</span>，成串 <span class="num">7</span> 组<br>迎风坡 <span class="num">8–12°</span>，背风滑落面 <span class="num">30–34°</span>（休止角，超了会塌 —— 雕刻时守住这条物理线）</td></tr>
+<tr><td>绿洲</td><td><span class="num">3</span> 处：<code>(−3.20,−4.85)</code> <span class="num">Ø180m</span> 大绿洲（定居点 14 栋 + 棕榈 60 株 + 水井）、<code>(−5.05,−3.30)</code> <span class="num">Ø90m</span>、<code>(−4.10,−6.10)</code> <span class="num">Ø60m</span> 隐秘泉（探索奖励）</td></tr>
+<tr><td>沙埋废墟</td><td><span class="num">2</span> 组：<code>SM_Ruin_Temple_Buried</code>（只露柱头，<span class="num">Ø70m</span>）、<code>SM_Ruin_Aqueduct_Broken</code>（长 <span class="num">220m</span>，暗示这里曾有水）</td></tr>
+<tr><td>材质</td><td><code>MI_Sand_Dune_Ripple</code>（<strong>关键</strong>：波纹用 <code>WorldAligned</code> 三平面 + 风向各向异性 <code>Roughness</code>，迎风细/背风粗）、<code>MI_Sand_Dune_Crest</code>（脊线色浅粒粗）、<code>MI_Sand_Interdune_Crust</code>（丘间硬壳，车辆不打滑）、<code>MI_Rock_Yardang</code>（风蚀岩垄）</td></tr>
+<tr><td>网格</td><td><code>SM_Dune_Mega_01~04</code>（远景补形， Nanite）、<code>SM_Yardang_Ridge_30m</code>、<code>SM_Rock_Pavement_Slab</code>、<code>SM_Palm_Date_04/07</code>、<code>SM_Tent_Bedouin_02</code>、<code>SM_Camel_Prop</code>、<code>SM_Ruin_Column_Broken</code>、<code>SM_Shipwreck_Sand</code>（沙海沉船，叙事钩子）</td></tr>
+<tr><td>植被（绿洲内爆发，绿洲外近乎为零）</td><td>绿洲内：<code>SM_Palm_Date_04/07</code> 密度 0.02/m²、<code>SM_Shrub_Oleander</code>、<code>SM_Grass_Reed_02</code>（水边）、<code>SM_Flower_Iris_Desert</code>；<br>沙丘间：<code>SM_Grass_Spinifex</code> 0.008/m²（只长迎风坡脚）、<code>SM_Shrub_Saltbush</code> 0.004/m²；丘顶<strong>零植被</strong></td></tr>
+<tr><td>玩法动词</td><td><strong>导航与耐力的终极考</strong>：无地标区，靠星辰/罗盘；沙暴事件把可见度压到 25m（<code>ExponentialHeightFog</code> + <code>Niagara_Sandstorm</code> + 风声痉挛）</td></tr>
+</tbody></table></div>
+
+<h3 id="s2h">2.8 MIRROR · 镜泊湖群与冰碛三角洲（东北，13.1 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>水体几何</td><td>主湖 <strong>镜泊 <code>(+2.55, +2.75)</code>，长轴 <span class="num">2.1km</span>、短轴 <span class="num">1.2km</span>、深 <span class="num">48m</span></strong>；卫星湖 4 座（<span class="num">Ø280–620m</span>，深 8–20m），由冰碛垄分隔；水面锁 <code>Z=+12</code>（比城低 6m，视觉上"城俯瞰湖"）</td></tr>
+<tr><td>岸线</td><td>周长 <span class="num">≈8.4km</span>：北岸陡（冰碛垄，<span class="num">25–40m</span> 高，针叶林直插水边）；南岸缓（芦苇浅滩，水深 <span class="num">&lt;1.2m</span> 延伸 <span class="num">60m</span>）；东岸碎石滩（可登陆点 3 处）</td></tr>
+<tr><td>入湖/出湖</td><td>入：雪山融水溪 <span class="num">3</span> 条（<code>SM_Spline_Brook</code>，宽 4–9m）；出：湖口闸 <code>(+1.85,+1.95)</code> → 长河。三角洲扇 <span class="num">半径 700m</span>，辫状水道 <span class="num">5</span> 股</td></tr>
+<tr><td>人工物</td><td>渔村 <code>V5</code>（<span class="num">Ø220m</span>，22 栋架在水上）；石码头 <span class="num">3</span> 座（<code>SM_Dock_Stone_24m</code>）；废弃修道院半岛 <code>(+3.42,+3.18)</code> <span class="num">Ø140m</span>；湖心小岛 <code>(+2.70,+2.95)</code> <span class="num">Ø90m</span>（传言点）</td></tr>
+<tr><td>材质</td><td><code>MI_Water_Lake_Calm</code>（<code>WaterMaterial</code>：<code>NormalIntensity 0.35</code>、<code>Refraction 1.33</code>、深水 <code>Absorption (0.028,0.010,0.006)</code> 出青蓝、<code>SSS 0.4</code>）、<code>MI_Water_Shallow_Reed</code>（浅滩透光 + 底沙）、<code>MI_Ground_Moraine_Mixed</code>（冰碛土石混杂）、<code>MI_Shore_Pebble_Wet</code>、<code>MI_Dec_Waterline_Ring</code>（水位涨落线贴花，做季节）</td></tr>
+<tr><td>网格</td><td><code>SM_Dock_Stone_24m</code>、<code>SM_Boat_Row_04</code>、<code>SM_Boat_Fishing_02</code>、<code>SM_Net_Fence_Wood</code>、<code>SM_Hut_Stilt_01</code>、<code>SM_Abbey_Ruin_Chapel</code>、<code>SM_Buoy_Wood</code>、<code>SM_Rock_Moraine_01~05</code></td></tr>
+<tr><td>植被</td><td>北岸针叶带 <code>SM_Tree_Spruce_03/05</code>、<code>SM_Tree_Fir_02</code> 密度 0.03/m²（一直长到水边，倒木入水 <code>SM_Log_InWater</code>）；浅滩 <code>SM_Reed_Phragmites</code> 密度 22/m²（带风摆 + 交互拨开）；水下 <code>SM_Pondweed_Clump</code>（半透明，仅浅水区）；南岸 <code>SM_Willow_Weeping_02</code> 垂柳 0.006/m²</td></tr>
+<tr><td>玩法动词</td><td><strong>水路机动</strong>：全图唯一大规模船行区；湖面结冰期（Data Layer 切 <code>WINTER</code>）变成可行走捷径，是季节玩法的样板</td></tr>
+</tbody></table></div>
+
+<h3 id="s2i">2.9 RIVER · 长河走廊（总长 156 km 水系，走廊占地 9.4 km²）</h3>
+<p>河流不是"一条线"，是一条<strong>按里程分段改性格</strong>的样条。用 <code>Spline_River_Main</code>（<span class="num">78</span> 个控制点，总长 <span class="num">156km</span> 含支流）驱动 <code>WaterBodySpline</code> + <code>PCG</code> 沿岸撒点。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>里程 (km)</th><th>关键坐标 (km)</th><th>河宽 / 深</th><th>流速</th><th>性格与内容</th></tr></thead>
+<tbody>
+<tr><td class="num">0 – 6</td><td class="mono">(−0.4,+5.60) 冰川出口</td><td class="num">6m / 0.8m</td><td class="num">2.4 m/s</td><td>乳白冰川水（<code>GlacierMilk=0.6</code>），砾石辫状，乱石跌水 3 处</td></tr>
+<tr><td class="num">6 – 18</td><td class="mono">(+0.9,+4.30) → (+1.6,+3.70)</td><td class="num">14m / 1.8m</td><td class="num">1.8</td><td>切入冰碛垄，峡谷段岸高 22m，倒木阻流</td></tr>
+<tr><td class="num">18 – 26</td><td class="mono">(+2.2,+3.10) 入湖口</td><td class="num">22m / 3.0m</td><td class="num">1.1</td><td>三角洲分汊，沙洲 4 片，水鸟群</td></tr>
+<tr><td class="num">26 – 33</td><td class="mono">湖体 +2.55,+2.75</td><td class="num">2100m / 48m</td><td class="num">0.1</td><td>（见 2.8 镜泊湖群）</td></tr>
+<tr><td class="num">33 – 41</td><td class="mono">(+1.85,+1.95) 湖口 → (+1.15,+0.90)</td><td class="num">26m / 3.4m</td><td class="num">1.5</td><td>石砌闸门遗址 + 水磨坊 2 座，河滩营地</td></tr>
+<tr><td class="num">41 – 46</td><td class="mono">(0,0) 穿城</td><td class="num">34m / 4.2m</td><td class="num">1.2</td><td><strong>城中运河段</strong>：石英岸墙 3m 高，3 座石桥（<code>SM_Bridge_Stone_Arch_34m</code>），码头 160×210m</td></tr>
+<tr><td class="num">46 – 62</td><td class="mono">(−0.35,−1.60) → (−0.10,−3.20)</td><td class="num">42m / 5.0m</td><td class="num">0.9</td><td>曲流带（<strong>蛇曲波长 1.8km、振幅 620m</strong>），牛轭湖 2 处，外岸侵蚀陡坎 / 内岸点沙坝</td></tr>
+<tr><td class="num">62 – 74</td><td class="mono">(+0.60,−4.40) → (+1.90,−5.30)</td><td class="num">52m / 6.2m</td><td class="num">0.7</td><td>进入沼泽前缘，分汊 2 股，黑水汇入（<code>Tannin=0.7</code>），河漫滩宽 1.4km</td></tr>
+<tr><td class="num">74 – 88</td><td class="mono">(+3.10,−5.90) → (+4.60,−6.40)</td><td class="num">64m / 7.0m</td><td class="num">0.6</td><td>沼泽段：河道被浮岛收窄到 30m，沉木群，雾气贴水 1.2m 厚</td></tr>
+<tr><td class="num">88 – 100</td><td class="mono">(+5.20,−6.20) 瀑布</td><td class="num">70m → 38m</td><td class="num">3.6</td><td><strong>墨帘瀑布</strong>：跌水高 <span class="num">46m</span>，宽 <span class="num">70m</span>，水雾 <code>Niagara_Mist</code> 影响半径 120m，后方隐藏洞厅</td></tr>
+<tr><td class="num">100 – 118</td><td class="mono">(+5.90,−5.20) → (+6.20,−3.80)</td><td class="num">40m / 4.4m</td><td class="num">1.6</td><td>火山前缘：水温升高（蒸汽贴面），河床黑砂，<code>MI_Water_River_Hot</code> 微沸气泡</td></tr>
+<tr><td class="num">118 – 156</td><td class="mono">西南折返 → (−2.00,−7.60) 出图</td><td class="num">30m / 3.0m</td><td class="num">1.0</td><td>穿越沙漠南缘成季河，末段断流成浅滩，出图前留下"流向未知"的悬念</td></tr>
+</tbody></table></div>
+<h4 class="sub">河宽 / 流速的解析公式（可直接写进 PCG 或 Blueprint）</h4>
+<pre><span class="c">// s = 沿样条里程(米)，L = 156000。以控制点查表后三次插值，避免硬分段跳变</span>
+<span class="k">float</span> <span class="f">RiverWidth</span>(<span class="k">float</span> s) {
+  <span class="k">return</span> <span class="n">6.0</span> + <span class="n">58.0</span> * pow(saturate(s / <span class="n">90000.0</span>), <span class="n">0.62</span>)      <span class="c">// 主增长段 0→90km</span>
+           - <span class="n">34.0</span> * pow(saturate((s - <span class="n">100000.0</span>) / <span class="n">56000.0</span>), <span class="n">1.4</span>);  <span class="c">// 下游收窄</span>
+}
+<span class="k">float</span> <span class="f">RiverDepth</span>(<span class="k">float</span> s) { <span class="k">return</span> <span class="n">0.8</span> + <span class="n">6.4</span> * pow(saturate(s/<span class="n">88000.0</span>), <span class="n">0.8</span>) - <span class="n">3.4</span>*saturate((s-<span class="n">100000.0</span>)/<span class="n">56000.0</span>); }
+<span class="k">float</span> <span class="f">RiverSpeed</span>(<span class="k">float</span> s) { <span class="k">return</span> <span class="n">0.45</span> + <span class="n">3.2</span>*<span class="f"> abs</span>(sin(s/<span class="n">2600.0</span>)) * <span class="f">exp</span>(-s/<span class="n">40000.0</span>) + <span class="n">0.5</span>*<span class="f"> SlopeAt</span>(s); }
+
+<span class="c">// 蛇曲中线（41–74km 段叠加，制造天然曲流，别用直线样条）</span>
+<span class="n">X</span>(s) = X0(s) + <span class="n">620</span> * sin(2π * (s - <span class="n">41000</span>) / <span class="n">1800</span>) * <span class="f">exp</span>(-(s-<span class="n">41000</span>)²/<span class="n">2*30000²</span>)
+<span class="n">Y</span>(s) = Y0(s) + <span class="n">180</span> * cos(2π * (s - <span class="n">41000</span>) / <span class="n">1800</span>) * <span class="f">exp</span>(-(s-<span class="n">41000</span>)²/<span class="n">2*30000²</span>)
+
+<span class="c">// 河岸堤高（防止穿帮：河面永远低于两岸）</span>
+<span class="n">BankZ</span>(s) = WaterZ(s) + <span class="n">1.2</span> + <span class="n">2.6</span> * saturate(<span class="f">RiverWidth</span>(s)/<span class="n">64.0</span>)
+<span class="c">// 雕刻时先刷河谷，再用 WaterBody 的 "Adjust Landscape" 自动挖槽，最后手动补堤</span>
+</pre>
+<div class="note bad"><b>最常见的翻车点：</b>河面悬空 / 河道被地形截断。做法是 <code>WaterBodySpline</code> 开启 <code>Modify Landscape</code>，<strong>地形雕刻永远在 Water Body 之前定稿</strong>，之后任何地形改动都必须重跑一次 <code>Rebuild Water</code>，否则出现水面穿地。</div>
+
+<h3 id="s2j">2.10 MOOR · 墨瘴沼泽（东偏南，14.6 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络</td><td><code>R 3.2–6.4km</code>，<code>φ 72–132°</code>；地势全图最低：<code>Z=−14 → +22</code>，盆状汇水</td></tr>
+<tr><td>水文</td><td>静水/缓流占 <span class="num">38%</span> 面积；水深 <span class="num">0.3–2.4m</span>（可涉水区 70%，需游泳区 30%）；<span class="num">22</span> 片浮岛草甸 <span class="num">Ø15–80m</span>（会随波起伏，<code>Buoyancy</code> 组件）；<span class="num">9</span> 条盲汊沟</td></tr>
+<tr><td>视觉符号</td><td>死林：<span class="num">≈1800</span> 株枯立木（无冠，灰白，斜 8–20°），<strong>这是沼泽 3km 外就能认出的剪影</strong>；贴地雾层 <code>HeightFog: FogDensity 0.06, HeightFalloff 0.35, 贴地 0–4m</code>；水面 <code>Tannin</code> 茶色 + <code>ScumAlgae</code> 绿膜贴花</td></tr>
+<tr><td>关键坐标</td><td>吊脚村落 <code>(+2.85,−2.35)</code> <span class="num">Ø160m</span>（栈桥连接，长 <span class="num">380m</span>）；沉钟塔 <code>(+3.95,−1.35)</code>（只露 14m 塔尖）；泥火山 <span class="num">3</span> 处（冒泡 + 硫磺 <code>Niagara_Gas</code>）；雷击焦树群 <code>(+4.60,−2.80)</code></td></tr>
+<tr><td>路径设计（核心）</td><td><strong>栈道网总长 <span class="num">4.2km</span></strong>，宽 <span class="num">1.8m</span>，高出水面 <span class="num">0.9m</span>，故意做成 <strong>"看似连通实则断三处"</strong>：断口必须游泳或绕行 600m。节点公式：栈道沿 <code>Spline_Moor_Boardwalk_01~07</code>，支撑桩每 <span class="num">3.6m</span> 一根，<code>SM_Pile_Wood_Rot</code></td></tr>
+<tr><td>材质</td><td><code>MI_Water_Swamp_Still</code>（<code>Roughness 0.9</code>、<code>Normal 弱</code>、<code>ScumMask</code> 双层滚动）、<code>MI_Ground_Peat_Saturated</code>（几乎全黑，<code>BaseColor (0.035,0.038,0.030)</code>）、<code>MI_Bark_Dead_Bleached</code>（枯木，法线强、无苔）、<code>MI_Wood_Boardwalk_Wet</code>（湿滑 <code>Roughness 0.4</code> + 青苔边缘）</td></tr>
+<tr><td>网格</td><td><code>SM_Tree_Dead_Standing_02~06</code>、<code>SM_Stump_Waterlogged</code>、<code>SM_Boardwalk_Seg_4m</code>、<code>SM_Pile_Wood_Rot</code>、<code>SM_Hut_Stilt_Swamp</code>、<code>SM_Altar_Stone_Sunk</code>、<code>SM_Bones_InWater</code>、<code>SM_Lantern_WillOWisp</code>（鬼火挂点）</td></tr>
+<tr><td>植被（湿生专属性）</td><td><code>SM_Reed_Phragmites</code> 28/m²、<code>SM_Sedge_Tussock</code> 12/m²、<code>SM_Moss_Sphagnum_Patch</code>（贴地 40% 覆盖）、<code>SM_Tree_BaldCypress_02</code>（落羽杉，膝根 <code>SM_Cypress_Knee</code> 环绕）、<code>SM_Fern_Royal_01</code>、<code>SM_Vine_Hanging_Long</code>（垂挂枯木）、<code>SM_Lily_Dead</code>（浮叶）；<strong>禁用任何草本野花</strong> —— 沼泽不该有颜色</td></tr>
+<tr><td>玩法动词</td><td><strong>路径悖论与恐惧</strong>：安全路径≠最短路径；雾中 22m 外不可见；鬼火会误导（真路径旁有固定桩号标记，教玩家观察）</td></tr>
+</tbody></table></div>
+
+<h3 id="s2k">2.11 THUNDER · 雷鸣丛林（东，16.8 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络</td><td><code>R 3.4–7.0km</code>，<code>φ 48–108°</code>；最"厚"的区域：垂直层次 4 层</td></tr>
+<tr><td>高程与台地</td><td>基底 <code>Z=+40</code>，<span class="num">3</span> 级阶梯台地：<code>+120m</code>（下林）、<code>+260m</code>（中林）、<code>+420m</code>（雾林顶）；台地崖壁 <span class="num">40–90m</span> 被瀑布切开；最高点 <code>(+6.10,+2.60,+520)</code> 岩塔</td></tr>
+<tr><td>垂直分层（这是丛林做对的关键）</td><td>L0 地表 0–3m：<span class="num">120</span> 种地被；L1 灌木层 3–8m；L2 下木层 8–18m（幼树、棕榈）；L3 主冠层 <span class="num">28–42m</span>（冠幅 <span class="num">Ø14–26m</span>，<strong>必须接合成一片，从上看不见地面</strong>）；L4  emergent 超冠木 <span class="num">7</span> 株 <span class="num">高 55–68m</span> 作地标</td></tr>
+<tr><td>水与光</td><td><span class="num">11</span> 条溪流 + <span class="num">4</span> 级跌水（最高单级 <span class="num">38m</span>）；冠层透光率 <span class="num">6–11%</span>，做 <code>Light Shaft</code>（<code>VolumetricScatteringIntensity 3.2</code>）与地面 <code>MI_Ground_Jungle_Dapple</code> 光斑贴花；雷雨事件每 <span class="num">4–7</span> 分钟（雷声 + 树倒 <code>PhysicsConstraint</code> 断裂）</td></tr>
+<tr><td>关键坐标</td><td>巨树村落 <code>(+4.35,+1.85,+268)</code>（架在 3 株超冠木间，栈桥 <span class="num">210m</span>）；神庙台地 <code>(+5.75,+0.95,+420)</code> <span class="num">Ø120m</span>；瀑后洞 <code>(+5.05,+2.35)</code>；毒蝎/豹巢 <span class="num">6</span> 处</td></tr>
+<tr><td>材质</td><td><code>MI_Bark_Rainforest_Wet</code>（<code>Wetness=0.85</code>，湿润变暗 + 高光拉长）、<code>MI_Leaf_Tropic_SSS</code>（<code>SubsurfaceColor</code> 透绿，逆光发亮）、<code>MI_Leaf_Tropic_Dry</code>（上层老叶）、<code>MI_Ground_Jungle_Litter</code>（落叶层，<code>Parallax 0.04</code>）、<code>MI_Rock_Basalt_Mossy</code>、<code>MI_Vine_Mat</code>（藤网 <code>Masked + TwoSided</code>）</td></tr>
+<tr><td>网格</td><td><code>SM_Tree_Ceiba_60m</code>、<code>SM_Tree_Mahogany_38m</code>、<code>SM_Palm_Rattan_02</code>、<code>SM_Tree_Fig_Strangler</code>、<code>SM_Buttress_Root_03</code>、<code>SM_Log_Liana_Coil</code>、<code>SM_Orchid_Epiphyte</code>、<code>SM_Bromeliad_01</code>、<code>SM_Fern_Tree_04m</code>、<code>SM_Ruin_Ziggurat_Stone</code>、<code>SM_Totem_Wood</code></td></tr>
+<tr><td>植被密度（PCG 分区，别撒均匀）</td><td>L3 冠木 0.0022/m²（约 370 株）｜L2 0.014/m²｜L1 0.09/m²｜L0 地被 26/m² + 蕨 8/m²｜藤 <code>SM_Vine_Hanging</code> 只贴崖壁与枝下（<code>SlopeFilter &gt; 55°</code>）；<strong>路径两侧 4m 内密度 ×0.35</strong>（<code>SplineExclusion</code>），否则玩家看不见路</td></tr>
+<tr><td>玩法动词</td><td><strong>立体导航</strong>：地面 / 树冠栈道 / 崖顶三层路线互通；能见度 35m，声音比视觉可靠（听瀑布辨位）</td></tr>
+</tbody></table></div>
+
+<h3 id="s2l">2.12 EMBER · 烬火火山（东南，17.7 km²）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>包络 / 山体</td><td><code>R 5.4–7.9km</code>，<code>φ 122–186°</code>；锥形火山 <strong>底径 <span class="num">Ø4.6km</span>、高 <span class="num">+780m</span>（顶 <code>Z=+742</code>）</strong>，锥坡 <span class="num">18–24°</span>（近真实层火山均坡）；主锥旁寄生锥 <span class="num">2</span> 座（高 <span class="num">210/160m</span>）</td></tr>
+<tr><td> crater </td><td>破火山口 <span class="num">Ø820m</span>、深 <span class="num">240m</span>；内熔岩湖 <span class="num">Ø380m</span>，表面温度分区：壳面 <code>720K</code>（暗红 <code>#3a0d05</code>）/ 裂缝 <code>1350K</code>（<code>#ff6a1f</code>）；<code>Emissive</code> 强度 <span class="num">14–40</span>，驱动 <code>LightComponent</code> 跳动 + <code>DistanceFieldShadow</code></td></tr>
+<tr><td>熔岩流</td><td><span class="num">3</span> 条主熔岩流，宽 <span class="num">60–180m</span>、长 <span class="num">1.2–2.6km</span>、厚 <span class="num">8–20m</span>（表壳 + 内部流动）：<br>① 西流 <code>(+3.8,−5.2)→(+2.4,−6.1)</code> 抵沼泽边缘（蒸汽爆炸区）<br>② 南流 <code>→(+4.6,−7.4)</code> 入海/出图<br>③ 东北流 <code>→(+5.9,−4.4)</code> 加热长河（见 2.9 里程 100km 段）<br>流动速度 <span class="num">0.4–1.8 m/s</span>，用 <code>Material WPO + FlowMap</code> 假流动，别真做流体</td></tr>
+<tr><td>焦原与火山碎屑</td><td>下风向（西南，风 <code>217°</code>）铺 <span class="num">2.8km</span> 长火山灰毯，厚 <span class="num">0.3–2m</span>，<code>MI_Ash_Fall_Drift</code>（会与沙丘材质混合出"灰沙"过渡层）；浮石坡、火山弹散布区、熔岩管 <span class="num">2</span> 条（可走隧道，长 <span class="num">340/520m</span>）</td></tr>
+<tr><td>关键坐标</td><td>观测站废墟 <code>(+4.95,−4.35,+486)</code>（铜制支架 + 黑玻璃）；硫磺喷气孔群 <code>(+3.55,−5.85)</code> <span class="num">14</span> 个（<code>Niagara_Gas_Jet</code>，伤害体积）；黑曜石峡谷 <code>(+5.40,−6.20)</code> 长 <span class="num">700m</span>（镜面黑 <code>Roughness 0.08</code>，切割伤）；矿坑 <code>(+3.10,−6.60)</code></td></tr>
+<tr><td>材质</td><td><code>MI_Lava_Crust_Active</code>（<code>Emissive + WPO 起泡 + FlowMap(0.6)</code>，冷却边 <code>Blackbody</code> 渐变）、<code>MI_Lava_Crust_Cooled</code>（黑壳龟裂，缝内发光 <code>Emissive 6</code>）、<code>MI_Rock_Basalt_Columnar</code>（六方节理，<code>Triplanar</code>）、<code>MI_Rock_Obsidian_Glass</code>、<code>MI_Ash_Fall_Drift</code>、<code>MI_Ash_Crust_Cracked</code>、<code>MI_Ground_Scorched</code>（焦黑 + 幸存根系）</td></tr>
+<tr><td>网格</td><td><code>SM_Lava_Tongue_20m/40m</code>、<code>SM_Rock_Basalt_Col_06m/12m</code>（柱状节理堆叠）、<code>SM_Boulder_Bomb_01~04</code>、<code>SM_Fumarole_Vent</code>、<code>SM_Observatory_Ruin</code>、<code>SM_Mine_Shaft_Wood</code>、<code>SM_Cart_Ore</code>、<code>SM_Tree_Charred_Stump</code>、<code>SM_Crystal_Sulfur</code></td></tr>
+<tr><td>植被（<strong>演替梯度</strong>，比"没植被"高级得多）</td><td>0–400m 内：<strong>零</strong>；400–1200m：<code>SM_Moss_Fire_01</code>（<span class="tag d">耐火苔</span> 只在岩石北面）、<code>SM_Shrub_Charred_Resprout</code>；1200–2200m 灰毯边缘：<code>SM_Grass_Pioneer_Vulpia</code> 6/m²、<code>SM_Flower_Fireweed</code> 1.8/m²（橙红，与熔岩呼应）、<code>SM_Shrub_Lupine</code> 0.05/m²；外缘 2200m+ 接草地 <code>SM_Tree_Birch_Scarred</code>（烧伤疤树干）。<strong>PCG 用 <code>DistanceToSpline(LavaFlow)</code> 做衰减，距离 &lt;120m 强制剔除</strong></td></tr>
+<tr><td>玩法动词</td><td><strong>限时与热度</strong>：熔岩推进事件（每 12 分钟改一次流路，<code>Data Layer</code> 切预告/活跃/冷却三态），玩家要在窗口期取火山玻璃；持续热伤害逼迫移动</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section id="s3">
+<h2><span class="n">03</span>高程 / 水文 / 气候：三层规则同时驱动地形与材质</h2>
+
+<h3>3.1 高程主控曲线（唯一真相源，禁止手刷大形）</h3>
+<p>16bit 高度图 <code>/Game/_World/Source/T_Heightmap_Master.uasset</code>（4096×4096，对应 16km，精度 3.9m/px）。生成脚本跑一次，导出 PNG 后导入 Landscape；<strong>之后美术只做局部雕刻，不改大形</strong>。</p>
+<pre><span class="c"># === 高程合成：h(x,y)，单位米。x,y 单位 km，原点=王城 ===</span>
+<span class="k">import</span> numpy <span class="k">as</span> np, math
+
+<span class="k">def</span> <span class="f">ridged</span>(x, y, oct=6, lac=2.03, gain=0.48):   <span class="c"># 山脊噪声：造刃脊而非馒头山</span>
+    amp, freq, s, norm = 1.0, 1.0, 0.0, 0.0
+    <span class="k">for</span> i <span class="k">in</span> range(oct):
+        n = <span class="f">perlin</span>(x*freq, y*freq)                 <span class="c"># [-1,1]</span>
+        n = <span class="n">1.0</span> - abs(n)                           <span class="c"># 折叠 → 脊</span>
+        s += n * amp; norm += amp
+        amp *= gain; freq *= lac
+    <span class="k">return</span> (s/norm) ** <span class="n">2.2</span>                          <span class="c"># 指数收紧脊线</span>
+
+<span class="k">def</span> <span class="f">fbm</span>(x, y, oct=5): <span class="k">return</span> <span class="f">perlin_fbm</span>(x, y, oct)  <span class="c"># 常规起伏</span>
+
+<span class="k">def</span> <span class="f">dome</span>(x, y, cx, cy, r, h, k=2.6):            <span class="c"># 圆顶：火山/丘陵</span>
+    d = math.hypot(x-cx, y-cy) / r
+    <span class="k">return</span> h * max(<span class="n">0.0</span>, (<span class="n">1.0</span> - d**<span class="n">2</span>)) ** k
+
+<span class="k">def</span> <span class="f">ridge_mask</span>(x, y, pts, half_w):             <span class="c"># 折线山脉/峡谷的带状衰减</span>
+    d = <span class="f">dist_to_polyline_km</span>(x, y, pts)
+    <span class="k">return</span> max(<span class="n">0.0</span>, <span class="n">1.0</span> - (d/half_w)**<span class="n">2</span>)
+
+<span class="k">def</span> <span class="f">height</span>(x, y):
+    R = math.hypot(x, y)
+    h = <span class="n">18.0</span> * max(<span class="n">0.0</span>, <span class="n">1.0</span> - R/<span class="n">8.0</span>)            <span class="c"># ① 城台基座：中央高、向外缓降</span>
+    h += <span class="n">26.0</span> * <span class="f">fbm</span>(x*<span class="n">0.22</span>, y*<span class="n">0.22</span>, <span class="n">4</span>)          <span class="c"># ② 全图长波底噪</span>
+
+    <span class="c"># ③ 白牙雪山主脊（东西走向，7 峰）</span>
+    m = <span class="f">ridge_mask</span>(x, y, WHITEFANG_RIDGE_PTS, half_w=<span class="n">1.5</span>)
+    h += m * (<span class="n">300</span> + <span class="n">660</span> * <span class="f">ridged</span>(x*<span class="n">0.85</span>, y*<span class="n">0.85</span>))
+    <span class="k">for</span> (cx, cy, r, hh) <span class="k">in</span> WHITEFANG_PEAKS: h += <span class="f">dome</span>(x, y, cx, cy, r, hh)
+
+    <span class="c"># ④ 烬火火山锥</span>
+    h += <span class="f">dome</span>(x, y, <span class="n">4.00</span>, <span class="n">-5.20</span>, r=<span class="n">2.30</span>, h=<span class="n">742</span>, k=<span class="n">1.9</span>)
+    h += <span class="f">dome</span>(x, y, <span class="n">4.95</span>, <span class="n">-4.35</span>, r=<span class="n">0.55</span>, h=<span class="n">-190</span>)   <span class="c"># 破火山口：负圆顶</span>
+    h += <span class="f">dome</span>(x, y, <span class="n">5.60</span>, <span class="n">-6.05</span>, r=<span class="n">0.70</span>, h=<span class="n">210</span>)    <span class="c"># 寄生锥</span>
+
+    <span class="c"># ⑤ 赤岩峡谷：沿线强烈下切</span>
+    d = <span class="f">dist_to_polyline_km</span>(x, y, CANYON_PTS)
+    h -= <span class="n">200</span> * math.exp(-(d/<span class="n">0.16</span>)**<span class="n">2</span>) * <span class="f">smoothstep</span>(<span class="n">0.5</span>, <span class="n">0.05</span>, d)
+
+    <span class="c"># ⑥ 金海沙漠：沙丘场（迎风缓/背风陡的不对称波形）</span>
+    s = x*math.sin(math.radians(<span class="n">37</span>)) + y*math.cos(math.radians(<span class="n">37</span>))
+    h += <span class="n">34</span> * <span class="f">asym_wave</span>(s/<span class="n">0.22</span>, steep=<span class="n">0.72</span>) * <span class="f">mask_ellipse</span>(x, y, <span class="n">-4.4</span>,<span class="n">-3.6</span>, <span class="n">3.3</span>, <span class="n">2.6</span>)
+
+    <span class="c"># ⑦ 赭石台地：量化台阶（mesa）</span>
+    m2 = <span class="f">mask_ellipse</span>(x, y, <span class="n">-4.2</span>, <span class="n">1.6</span>, <span class="n">2.4</span>, <span class="n">3.0</span>)
+    h += m2 * <span class="n">150</span> * <span class="f">step_quantize</span>(<span class="f">fbm</span>(x*<span class="n">0.6</span>, y*<span class="n">0.6</span>), levels=<span class="n">3</span>)
+
+    <span class="c"># ⑧ 墨瘴沼泽盆地</span>
+    h -= <span class="n">46</span> * <span class="f">mask_ellipse</span>(x, y, <span class="n">3.4</span>, <span class="n">-1.9</span>, <span class="n">3.0</span>, <span class="n">2.4</span>) * <span class="f">smoothstep</span>(<span class="n">1.0</span>, <span class="n">0.2</span>, R/<span class="n">6.0</span>)
+
+    <span class="c"># ⑨ 雷鸣丛林三级台地</span>
+    m3 = <span class="f">mask_ellipse</span>(x, y, <span class="n">5.2</span>, <span class="n">1.4</span>, <span class="n">2.4</span>, <span class="n">2.8</span>)
+    h += m3 * <span class="n">130</span> * <span class="f">step_quantize</span>(<span class="f">fbm</span>(x*<span class="n">0.5</span>+<span class="n">9</span>, y*<span class="n">0.5</span>), levels=<span class="n">3</span>)
+
+    <span class="c"># ⑩ 水力侵蚀（迭代 24 次，出冲积扇与沟壑；峡谷/河道权重再放大）</span>
+    h = <span class="f">hydraulic_erosion</span>(h, iterations=<span class="n">24</span>, rain=<span class="n">0.55</span>, k_erode=<span class="n">0.32</span>, k_deposit=<span class="n">0.22</span>)
+    <span class="c"># ⑪ Thermal weathering：坡度 &gt; 34° 自动坍塌（守住休止角）</span>
+    h = <span class="f">thermal_weathering</span>(h, talus_deg=<span class="n">34</span>, passes=<span class="n">8</span>)
+    <span class="c"># ⑫ 环形边界兜底：R&gt;7.9km 抬成不可逾越的远山墙，防玩家走出去</span>
+    h += <span class="n">900</span> * <span class="f">smoothstep</span>(<span class="n">7.7</span>, <span class="n">8.35</span>, R)
+    <span class="k">return</span> h
+</pre>
+<div class="note ok"><b>为什么强制走脚本：</b>① 11 个区的交界处不会出现"两个美术刷出悬崖缝"；② 材质层可以直接复用同一套 mask 函数（<code>mask_ellipse</code> / <code>ridge_mask</code>） baked 成权重图，<strong>地形形状与材质边界天然对齐</strong>，这是"看着像真的"的最省钱手段；③ 改一版只要重跑 40 秒，不用重刷三天。</div>
+
+<h3>3.2 坡度分带（Slope Zone）—— 生态的第二把尺</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th class="mono">θ 坡度</th><th>带名</th><th>材质行为</th><th>植被行为</th><th>出现区域</th></tr></thead>
+<tbody>
+<tr><td class="mono">0–5°</td><td>FLAT</td><td>土壤/草/沙主导，积水 <code>PuddleMask</code> 生效</td><td>密度 ×1.0，允许地被与花</td><td>农田、草地、沙漠丘间、沼泽</td></tr>
+<tr><td class="mono">5–18°</td><td>ROLLING</td><td>草+碎石混合，<code>Triplanar</code> 权重起</td><td>密度 ×0.85，乔木可长</td><td>草地、丛林下林、荒漠坡</td></tr>
+<tr><td class="mono">18–30°</td><td>STEEP</td><td>岩层占比升到 55%，<code>MI_Scree_Loose</code> 介入</td><td>密度 ×0.4，只留灌丛与抓岩植物</td><td>火山锥、台地侧壁、雪山下段</td></tr>
+<tr><td class="mono">30–55°</td><td>CLIFF</td><td>纯岩 + 垂直条痕贴花，<code>BlackBlend</code> 消接缝</td><td>仅崖壁蕨/藤/苔（法线朝外过滤）</td><td>峡谷壁、瀑布崖、火山柱节理</td></tr>
+<tr><td class="mono">&gt;55°</td><td>OVERHANG</td><td><code>SM_Cliff_*</code> 网格覆盖，地形本层被 <code>LandscapeVisibilityMask</code> 挖洞</td><td>零（除垂挂藤）</td><td>刃脊、岩桥、坑口</td></tr>
+</tbody></table></div>
+
+<h3>3.3 湿度 / 温度场（第三把尺，驱动同一区域的东西差异）</h3>
+<pre><span class="c">// 与高程同一套噪声，保证"山南坡干、北坡湿"这类因果关系成立</span>
+<span class="k">float</span> <span class="f">Moisture</span>(float2 Pkm) {
+  <span class="k">float</span> rainShadow = saturate(<span class="n">1.0</span> - <span class="n">0.6</span> * <span class="f">RidgeMask</span>(Pkm, WHITEFANG_RIDGE)); <span class="c">// 雪山雨影</span>
+  <span class="k">float</span> east  = saturate(<span class="n">0.5</span> + <span class="n">0.5</span>*Pkm.x/<span class="n">8.0</span>);          <span class="c">// 东湿</span>
+  <span class="k">float</span> south = saturate(<span class="n">0.5</span> - <span class="n">0.5</span>*Pkm.y/<span class="n">8.0</span>);          <span class="c">// 南燥</span>
+  <span class="k">float</span> low   = saturate(<span class="n">1.0</span> - h/<span class="n">400.0</span>);                <span class="c">// 低地积水</span>
+  <span class="k">return</span> saturate(<span class="n">0.35</span> + <span class="n">0.35</span>*east + <span class="n">0.25</span>*south*<span class="n">0.4</span> + <span class="n">0.3</span>*low*rainShadow + <span class="n">0.15</span>*<span class="f">fbm</span>(Pkm*<span class="n">0.4</span>));
+}
+<span class="k">float</span> <span class="f">Temp</span>(float2 Pkm, <span class="k">float</span> h) {
+  <span class="k">return</span> <span class="n">22.0</span> - <span class="n">0.0065</span>*h            <span class="c">// 海拔直减率 6.5℃/km</span>
+             - <span class="n">4.0</span>*(Pkm.y/<span class="n">8.0</span>)       <span class="c">// 北冷</span>
+             + <span class="n">3.0</span>*<span class="f">LavaHeat</span>(Pkm)     <span class="c">// 火山热辐射，半径 2.2km 内</span>
+             + <span class="n">2.5</span>*<span class="f">DesertHeat</span>(Pkm);  <span class="c">// 沙海正午</span>
+}
+<span class="c">// 生态 ID 解算：材质层权重与 PCG 植被种类都查这张表</span>
+<span class="k">if</span> (h &gt; <span class="n">620</span>)            BIOME = SNOW;
+<span class="k">else if</span> (h &gt; <span class="n">380</span>)       BIOME = ALPINE;
+<span class="k">else if</span> (Temp &lt; <span class="n">2</span> &amp;&amp; Moisture &gt; <span class="n">0.6</span>) BIOME = SWAMP;
+<span class="k">else if</span> (Moisture &gt; <span class="n">0.62</span> &amp;&amp; Temp &gt; <span class="n">16</span>) BIOME = JUNGLE;
+<span class="k">else if</span> (Moisture &lt; <span class="n">0.22</span> &amp;&amp; Temp &gt; <span class="n">24</span>) BIOME = DESERT;
+<span class="k">else if</span> (Moisture &lt; <span class="n">0.34</span>) BIOME = SCRUB;   <span class="c">// 荒漠/峡谷</span>
+<span class="k">else if</span> (LavaHeat &gt; <span class="n">0.5</span>) BIOME = SCORCH;
+<span class="k">else</span>                     BIOME = GRASSLAND;
+</pre>
+<p>这三张图（<code>T_Mask_Height</code> / <code>T_Mask_Slope</code> / <code>T_Mask_MoistureTemp</code>）各自 baked 成 <span class="num">2048×2048</span> 单通道贴图，同时喂给 <strong>地形材质</strong> 和 <strong>PCG 密度</strong>，从此美术不用再手工对齐两者。</p>
+</section>
+
+<!-- ================= 04 ================= -->
+<section id="s4">
+<h2><span class="n">04</span>连通网络：路网、路径公式与通行预算</h2>
+
+<h3>4.1 三级路网规格</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>等级</th><th>路宽</th><th>路面 / 材质</th><th>最大坡度</th><th>转弯半径</th><th>总里程</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><span class="tag a">R1 干道</span></td><td class="num">9 m</td><td><code>MI_Road_PackedStone</code>（碎石夯实 + 车辙）</td><td class="num">≤8°</td><td class="num">≥35 m</td><td class="num">86 km</td><td>城 ↔ 各区主入口，可跑马车/骑兵冲锋</td></tr>
+<tr><td><span class="tag b">R2 支路</span></td><td class="num">4.5 m</td><td><code>MI_Road_Dirt_Compact</code></td><td class="num">≤14°</td><td class="num">≥14 m</td><td class="num">92 km</td><td>区内连接、村道、观光点</td></tr>
+<tr><td><span class="tag c">R3 小径</span></td><td class="num">1.2–2 m</td><td><code>MI_Dec_Trail_Soft</code> 贴花，不做几何</td><td class="num">≤26°</td><td class="num">≥4 m</td><td class="num">34 km</td><td>步行捷径、攀爬引线、探索奖励</td></tr>
+</tbody></table></div>
+
+<h3>4.2 八条放射干道（R1）逐条规格</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>#</th><th>名称</th><th>起 → 终（km）</th><th class="num">长度</th><th>沿途</th><th>通行手段</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>北·镜泊大道</td><td class="mono">(0,0.85) → (+2.05,+2.05) → (+3.30,+3.05)</td><td class="num">4.6 km</td><td>湖口闸、磨坊、针叶林门</td><td>步行/马/车</td></tr>
+<tr><td>2</td><td>东北·林缘道</td><td class="mono">(+0.60,+0.60) → (+2.60,+1.30) → (+4.35,+1.85)</td><td class="num">4.9 km</td><td>林缘村 V6、栈桥、巨树村落</td><td>步行/马（最后 0.8km 只能步行）</td></tr>
+<tr><td>3</td><td>东·栈道线</td><td class="mono">(+0.85,0) → (+1.90,−0.90) → (+2.85,−2.35)</td><td class="num">3.8 km</td><td>沼泽前缘哨塔、吊脚村</td><td><strong>栈道 2.1km</strong>，马不可行</td></tr>
+<tr><td>4</td><td>东南·灰烬道</td><td class="mono">(+0.60,−0.60) → (+2.40,−2.60) → (+3.95,−4.35)</td><td class="num">5.2 km</td><td>葡萄坡村 V2、灰毯、观测站</td><td>步行/马（热伤害段 1.4km）</td></tr>
+<tr><td>5</td><td>南·长河大道</td><td class="mono">(0,−0.85) → (−0.35,−1.60) → (−0.10,−3.20)</td><td class="num">3.6 km</td><td>南门大桥、河滩营地、渡口</td><td>步行/马/车 + <strong>渡船</strong></td></tr>
+<tr><td>6</td><td>西南·葵田道</td><td class="mono">(−0.60,−0.60) → (−1.60,−1.90) → (−2.10,−3.40)</td><td class="num">3.7 km</td><td>葵田村 V4、驿站、绿洲</td><td>步行/马/车</td></tr>
+<tr><td>7</td><td>西·商道</td><td class="mono">(−0.85,0) → (−2.20,+0.55) → (−3.60,+1.05) → (−4.85,+2.15)</td><td class="num">5.4 km</td><td>石墙村 V3、驿站、台地废墟</td><td>步行/马/车（商队主线）</td></tr>
+<tr><td>8</td><td>西北·峡谷道</td><td class="mono">(−0.60,+0.60) → (−2.10,+1.50) → (−3.10,+2.05) <em>接峡谷</em></td><td class="num">3.2 km</td><td>谷口、岩桥、穴居遗迹</td><td>步行 + <strong>攀爬/绳索</strong></td></tr>
+</tbody></table></div>
+<p>另有两条环线：<strong>内环 R=2.66km</strong>（<span class="num">16.7km</span>，R2 级，串起 6 村）与 <strong>外环 R=6.2km</strong>（<span class="num">34km</span>，R2/R3 混合，越野赛道，穿过荒漠—沙海—火山灰毯—丛林外缘）。</p>
+
+<h3>4.3 路的几何生成公式（沿样条铺路面，别手工摆片）</h3>
+<pre><span class="c">// 沿 R1/R2 样条生成路面条带：每 4m 一段，横向 7 个采样点，宽度按公式变化</span>
+<span class="k">for</span> (s = 0; s &lt; SplineLength; s += <span class="n">4.0</span>) {
+   P  = <span class="f">SplineGetLocationAtDistance</span>(s);
+   T  = <span class="f">SplineGetTangent</span>(s)::Normalize();       <span class="c">// 切向</span>
+   N  = <span class="f">Cross</span>(T, WorldUp)::Normalize();         <span class="c">// 横向</span>
+   w  = <span class="f">RoadWidth</span>(s)  = <span class="n">4.5</span> + <span class="n">4.5</span>*<span class="f">R1Mask</span>(s);   <span class="c">// R1=9m / R2=4.5m，过渡段平滑</span>
+   bank = <span class="f">clamp</span>(-<span class="f">Curvature</span>(s) * Speed² / G, -<span class="n">0.08</span>, <span class="n">0.08</span>);  <span class="c">// 弯道超高（外侧抬高）</span>
+   <span class="k">for</span> (i = -<span class="n">3</span>; i &lt;= <span class="n">3</span>; i++) {
+      u = i/<span class="n">3.0</span>;
+      V = P + N * (u * w/<span class="n">2</span>) + WorldUp * (bank * u * w/<span class="n">2</span>);
+      V.z = <span class="f">HeightmapSample</span>(V.xy) + <span class="n">0.12</span>;      <span class="c">// 贴地 +12cm 防 Z-fighting</span>
+      <span class="c">// 路肩：|u|&gt;0.8 处下沉 0.25m，材质混入碎石 → 路不"浮"在地面上</span>
+   }
+}
+<span class="c">// 坡度超限自动改线（否则马车会爬 40° 坡）</span>
+<span class="k">if</span> (<span class="f">abs</span>(P[s+<span class="n">4</span>].z - P[s].z)/<span class="n">4.0</span> &gt; tan(<span class="n">8</span>°))
+     → 插入之字回头弯，<span class="f">HairpinRadius</span> = <span class="n">max</span>(<span class="n">12.0</span>, w*<span class="n">3.5</span>)，弯前 20m 放 <code>SM_Road_Marker_Stone</code>
+</pre>
+<div class="note"><b>路网与 PCG 的关系：</b>所有 R1/R2 样条都要进 <code>PCGExclusionSplines</code> 数组，植被在路中线上 <strong>±(w/2+1.5m)</strong> 内强制清零，路肩外 3m 内密度 ×0.5 —— 这一条不做，路会被草吃掉，看起来像"没修完"。</div>
+
+<h3>4.4 通行预算（关卡节奏的硬约束）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>出行方式</th><th class="num">速度</th><th>城→区缘（R=6km）</th><th>城→对角最远（11.3km）</th><th>设计用途</th></tr></thead>
+<tbody>
+<tr><td>步行</td><td class="num">5.4 km/h（山地 3.6）</td><td class="num">67–100 min</td><td class="num">≈2.5 h</td><td>不做主力，只在城内/丛林用</td></tr>
+<tr><td>马（R1 干道）</td><td class="num">28 km/h</td><td class="num">≈13 min</td><td class="num">≈24 min</td><td><strong>基准节奏</strong>：出城 15 分钟内必到下一 biome</td></tr>
+<tr><td>马（越野/上坡）</td><td class="num">14 km/h</td><td class="num">≈26 min</td><td class="num">≈48 min</td><td>抄近道的代价</td></tr>
+<tr><td>马车/商队</td><td class="num">11 km/h</td><td class="num">≈33 min</td><td class="num">≈62 min</td><td>护送任务的时长锚点</td></tr>
+<tr><td>船（长河/湖）</td><td class="num">18 km/h（顺流 24）</td><td class="num">—</td><td class="num">湖到城南门 ≈9 min</td><td>绕开沼泽的唯一快线</td></tr>
+<tr><td>索道 / 渡口</td><td class="num">瞬时（30s 演出）</td><td class="num">—</td><td class="num">—</td><td>雪山与峡谷的"跳过垂直段"付费点</td></tr>
+</tbody></table></div>
+<div class="note ok"><b>节奏结论：</b>16km 地图的骑马穿越时间是 <strong>24 分钟</strong>，加上战斗与探索，一趟"出城—取物—回城"= <strong>50–70 分钟</strong>，正好一个会话单元。若你的目标是 30 分钟一局，把 Scale 从 200 改 260（地图等效缩到 12.3km）即可，其余坐标全部按比例缩放，本方案的极坐标表不用改。</div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section id="s5">
+<h2><span class="n">05</span>地形材质：14 层架构、混合策略与材质路径</h2>
+
+<h3>5.0 内容目录骨架（先建，后面所有路径都落在这里）</h3>
+<pre>/Game/
+├─ _World/                       <span class="c"># 本方案全部自有资产，一眼可辨</span>
+│  ├─ Core/          BP_, GI_, PP_, Curve_, DataAsset_
+│  ├─ Source/        T_Heightmap_Master, T_Mask_Height/Slope/MoistTemp, T_FlowMap_River
+│  ├─ Material/      MA_ 主材质 / MI_ 实例 / MF_ 材质函数 / MLP_ 材质层
+│  ├─ Texture/       T_G_*（Grass）T_R_*（Rock）T_S_*（Sand）T_D_*（Dirt）T_I_*（Ice）T_L_*（Lava）T_N_*（Noise/控制图）
+│  ├─ Mesh/          SM_ 静态网格（Arch_/Rock_/Tree_/Shrub_/Grass_/Prop_/Kit_）
+│  ├─ Foliage/       FT_ 草类型 / SMC_ 植被专用网格
+│  ├─ PCG/           PCG_图 / NPC_ 自定义节点 / PST_ 设置
+│  ├─ Blueprint/     BP_Water_Flow, BP_Lava_Volume, BP_Avalanche, BP_SandStorm, BP_PlayerTemperature
+│  ├─ Niagara/       NS_River_Foam, NS_Waterfall_Mist, NS_Ash, NS_Sandstorm, NS_GasJet, NS_Avalanche, NS_WillOWisp
+│  └─ Audio/         SW_ 音效, AMB_ 环境
+├─ Characters/  Gameplay/  UI/     <span class="c"># 与场景无关，按团队既有规范</span>
+</pre>
+
+<h3>5.1 主材质 <code>MA_Landscape_Master</code> 的层序（顺序 = 优先级，自下而上覆盖）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th class="mono">#</th><th>层名（Layer Blend 内的 Layer Name）</th><th class="mono">Blend Type</th><th>驱动方式</th><th>主战场</th></tr></thead>
+<tbody>
+<tr><td class="mono">01</td><td><code>L_Bedrock_Granite</code></td><td class="mono">LB_WeightBlend</td><td>全图基底，θ&gt;30° 自动升权</td><td>全图兜底（防漏面）</td></tr>
+<tr><td class="mono">02</td><td><code>L_Soil_Loam</code></td><td class="mono">LB_HeightBlend</td><td>权重图手刷 + Moisture 调制</td><td>农田、草地、林下</td></tr>
+<tr><td class="mono">03</td><td><code>L_Grass_Meadow</code></td><td class="mono">LB_HeightBlend</td><td>Moisture 0.34–0.62 & h&lt;380</td><td>翡翠草地、农带外缘</td></tr>
+<tr><td class="mono">04</td><td><code>L_Grass_Alpine</code></td><td class="mono">LB_HeightBlend</td><td>h 330–460 过渡带</td><td>雪线以下草甸</td></tr>
+<tr><td class="mono">05</td><td><code>L_Scree_Loose</code></td><td class="mono">LB_HeightBlend</td><td>θ 18–34° 自动</td><td>雪山、火山、峡谷坡脚</td></tr>
+<tr><td class="mono">06</td><td><code>L_Rock_Sandstone_Layered</code></td><td class="mono">LB_HeightBlend</td><td>峡谷 mask + θ&gt;28°</td><td>赤岩峡谷、赭石台地</td></tr>
+<tr><td class="mono">07</td><td><code>L_Rock_Basalt_Columnar</code></td><td class="mono">LB_HeightBlend</td><td>火山 mask（<code>dome</code> 场）</td><td>烬火火山、熔岩管</td></tr>
+<tr><td class="mono">08</td><td><code>L_Sand_Dune_Ripple</code></td><td class="mono">LB_HeightBlend</td><td>沙漠椭圆 mask + θ&lt;30°</td><td>金海沙漠</td></tr>
+<tr><td class="mono">09</td><td><code>L_Desert_Gravel_Armor</code></td><td class="mono">LB_HeightBlend</td><td>荒漠 mask</td><td>赭石荒漠、盐壳</td></tr>
+<tr><td class="mono">10</td><td><code>L_Peat_Saturated</code></td><td class="mono">LB_AlphaBlend</td><td>沼泽 mask & h&lt;25</td><td>墨瘴沼泽</td></tr>
+<tr><td class="mono">11</td><td><code>L_Ash_Fall_Drift</code></td><td class="mono">LB_AlphaBlend</td><td>火山下风向锥（风向 217°）</td><td>灰毯、焦原</td></tr>
+<tr><td class="mono">12</td><td><code>L_Road_Aggregate</code></td><td class="mono">LB_AlphaBlend</td><td><strong>路网样条 baking 出的权重图</strong></td><td>R1/R2 全线</td></tr>
+<tr><td class="mono">13</td><td><code>L_Ice_Glacial</code></td><td class="mono">LB_HeightBlend</td><td>h&gt;620 & θ&lt;25，冰川样条 buffer</td><td>雪山冰川、湖面冬层</td></tr>
+<tr><td class="mono">14</td><td><code>L_Snow_WindCrust</code></td><td class="mono">LB_HeightBlend + <code>PixelDepthOffset</code></td><td>h&gt;620 自动；迎风坡被吹薄（<code>SnowThin = dot(N, WindDir)</code>）</td><td>白牙雪线以上</td></tr>
+</tbody></table></div>
+<div class="note bad"><b>三条硬约束（超了就掉帧）：</b>
+① 主材质采样子层总数 ≤ <span class="num">14</span>，超出部分（湖底、熔岩壳、河岸湿线）改走 <strong>Decal 与 RVT</strong>，不要塞进 Layer Blend；
+② 每层一律 <code>Shared : Wrap</code> 采样器 + <code>Virtual Texture</code> 打开，否则 14 层 × 5 张贴图直接爆 sampler；
+③ 层间过渡必须走 <strong>HeightBlend</strong>（<code>LB_HeightBlend</code>，接 Alpha 通道当高度），纯 AlphaBlend 会出现"贴纸感"的硬边 —— 全图只有 10/11/12 三层因为是薄覆盖层才用 Alpha<a class="ref" href="#src"><a class="ref" href="#src">[S4]</a></a>。</div>
+
+<h3>5.2 资产路径对照表：Quixel / Fab 下载物 vs 自建</h3>
+<p style="font-size:13.4px;color:var(--txt2)">下面 <code>/Game/Megascans/...</code> 是 <strong>Quixel Bridge / Fab 导入后的默认落点</strong>（插件设置里可改 Root，团队务必统一成 <code>/Game/_World/Megascans</code> 以免和自建混）。<span class="tag d">需核对</span> 标记的条目：Megascans 库持续更新、且中文区命名偶有差异，<strong>导入后请以内容浏览器实际路径为准，用重定向器（Redirector）统一</strong>，不要硬编码到蓝图里。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>用途</th><th>建议源资产（Fab / Megascans 搜索关键词）</th><th class="mono">典型导入路径</th><th>本项目实例 / 处理</th></tr></thead>
+<tbody>
+<tr><td>草地地表</td><td>Megascans Surface <em>Meadow Grass / Alpine Grassland</em></td><td class="mono">/Game/Megascans/Surfaces/T_<AssetName>_2K/T_<AssetName>_2K_D</td><td>→ <code>MI_Grass_Meadow_Rich</code>（加宏细节 + 风）</td></tr>
+<tr><td>沙丘沙</td><td>Megascans Surface <em>Desert Western Ground Sand Fine 01</em> <span class="tag d">需核对</span></td><td class="mono">/Game/Megascans/Surfaces/DesertWesternGroundSandFine01_*/…</td><td>→ <code>MI_Sand_Dune_Ripple</code>（叠波纹法线 + 各向异性粗糙）</td></tr>
+<tr><td>砾漠/碎石</td><td>Megascans Surface <em>Desert Outback Ground Dirt Rocky</em>、<em>Gravel Coarse</em></td><td class="mono">/Game/Megascans/Surfaces/…/</td><td>→ <code>MI_Desert_Gravel_Armor</code></td></tr>
+<tr><td>红砂岩崖</td><td>Megascans Surface <em>Sandstone Desert Cliff</em>（Sandstone Desert 合集，37 组资产）<a class="ref" href="#src"><a class="ref" href="#src">[S5]</a></a></td><td class="mono">/Game/Megascans/Surfaces/SandstoneDesert*/…</td><td>→ <code>MI_Rock_Sandstone_Layered</code>（三色层理 shader）</td></tr>
+<tr><td>花岗岩/岩块</td><td>Megascans 3D <em>Granite Cliff / Boulder</em></td><td class="mono">/Game/Megascans/3DAssets/…/SM_<AssetName></td><td><code>SM_Cliff_Granite_12m/20m/34m</code>、<code>SM_Boulder_Scree_01~06</code></td></tr>
+<tr><td>冰川冰</td><td>Megascans Surface <em>Glacier Ice / Snow Ice</em></td><td class="mono">/Game/Megascans/Surfaces/…</td><td>→ <code>MI_Ice_Glacial_Blue</code>（必须重写 SSS，扫描材质太"白"）</td></tr>
+<tr><td>雪</td><td>Megascans Surface <em>Snow Fresh / Snow Crust</em></td><td class="mono">/Game/Megascans/Surfaces/…</td><td>→ <code>MI_Snow_Deep_Fresh</code> / <code>MI_Snow_WindCrust</code></td></tr>
+<tr><td>玄武岩/黑曜石</td><td>Megascans 3D <em>Basalt Column / Lava Rock</em></td><td class="mono">/Game/Megascans/3DAssets/…</td><td><code>SM_Rock_Basalt_Col_06m/12m</code>（阵列成柱节理崖）</td></tr>
+<tr><td>火山灰/熔岩壳</td><td>Megascans Surface <em>Volcanic Ash / Lava Crust</em></td><td class="mono">/Game/Megascans/Surfaces/…</td><td>→ <code>MI_Ash_Fall_Drift</code> / <code>MI_Lava_Crust_Cooled</code>；<em>Active 版完全自建</em></td></tr>
+<tr><td>针叶林（湖/雪线下）</td><td>Megascans 3D Vegetation <em>Norway Spruce / Silver Fir / Alpine Pine</em></td><td class="mono">/Game/Megascans/3DAssets/SM_NorwaySpruce_*/…</td><td><code>SM_Tree_Spruce_03/05</code>、<code>SM_Tree_Fir_02</code>（Megaplants 优先，支持 PVE 风摆）<a class="ref" href="#src"><a class="ref" href="#src">[S6]</a></a></td></tr>
+<tr><td>阔叶林/丛林</td><td>Megascans <em>Ceiba / Mahogany / Oil Palm / Banyan</em>、Megaplants 包</td><td class="mono">/Game/Megascans/3DAssets/…</td><td><code>SM_Tree_Ceiba_60m</code>、<code>SM_Palm_Rattan_02</code>、<code>SM_Tree_Fig_Strangler</code></td></tr>
+<tr><td>荒漠灌丛</td><td>Megascans <em>Sagebrush / Creosote / Yucca / Barrel Cactus / Spinifex</em></td><td class="mono">/Game/Megascans/3DAssets/…</td><td>见 §8 分区表</td></tr>
+<tr><td>沼泽落羽杉/芦苇</td><td>Megascans <em>Bald Cypress / Common Reed / Sphagnum</em></td><td class="mono">/Game/Megascans/3DAssets/…</td><td><code>SM_Tree_BaldCypress_02</code>、<code>SM_Reed_Phragmites</code></td></tr>
+<tr><td>枯木（沼泽/焦原）</td><td>Megascans 3D <em>Dead Tree / Snag</em></td><td class="mono">/Game/Megascans/3DAssets/…</td><td><code>SM_Tree_Dead_Standing_02~06</code>、<code>SM_Tree_Charred_Stump</code></td></tr>
+<tr><td>中世纪建筑 Kit</td><td>Fab：<em>Medieval Village / Modular Castle</em> 类商业包（选 1 套主力 + 1 套点缀，<strong>别混 3 套以上，风格必崩</strong>）</td><td class="mono">/Game/MedievalKit/Meshes/SM_…</td><td>导入后 <strong>统一重命名</strong> 到 <code>/Game/_World/Mesh/SM_Kit_*</code>，材质全部换成自建 <code>MI_Arch_*</code></td></tr>
+<tr><td>水面</td><td>引擎自带 <code>Water</code> 插件</td><td class="mono">/Water/Materials/M_Water_Lake</td><td>一律 <strong>复制一份</strong> 到 <code>/Game/_World/Material/MI_Water_*</code> 再改，禁止直改引擎内容</td></tr>
+</tbody></table></div>
+<div class="note"><b>路径纪律（血泪）：</b>① 所有第三方资产导入后 <strong>立刻 Move 到 <code>/Game/_World/…</code> 并重命名</strong>，让 <code>Fix Up Redirectors</code> 一次跑完；② 蓝图/PCG 里<strong>不要引用 <code>/Game/Megascans/</code> 原始路径</strong>，一律引用你改名后的实例，将来换资产只改一处；③ 植被一律用 <code>FoliageType</code> 或 PCG <code>StaticMeshSpawner</code> 引用，<strong>禁止把树直接拖进关卡</strong>（16km 图里这么干必然卡死编辑器）。</div>
+</section>
+
+<!-- ================= 06 ================= -->
+<section id="s6">
+<h2><span class="n">06</span>自建材质清单：路径 · 参数 · 关键节点</h2>
+
+<h3>6.1 命名规范</h3>
+<p><code>MA_</code> 主材质（Master，唯一，带开关）· <code>MI_</code> 材质实例（场景实际用的）· <code>MF_</code> 材质函数（可复用子图）· <code>MLP_</code> Material Layer（Landscape Layers 资产）· <code>T_</code> 贴图 · <code>P_</code> 参数集合（Material Parameter Collection）。<strong>所有实例必须挂在唯一主材质下</strong>，改一个开关全图生效 —— 这是 16km 地图唯一可持续的材质管线。</p>
+
+<h3>6.2 主材质与核心函数</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th class="mono">路径</th><th>作用</th><th>关键参数（Instance 可调）</th></tr></thead>
+<tbody>
+<tr><td class="mono">/Game/_World/Material/MA_Landscape_Master</td><td>地形唯一主材质，14 层 <code>LandscapeLayerBlend</code> + RVT 输出 + 三平面岩石 + 雪/湿度自动层</td><td><code>SnowLineZ=620</code>、<code>SnowFade=90</code>、<code>TriplanarSharpness=8</code>、<code>MacroVariation=0.35</code>、<code>Wetness=0</code>、<code>RVTBlend=1</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MA_Mesh_Common</td><td>全静态网格通用主材质（岩石/建筑/道具），<code>StaticSwitch</code> 切特性</td><td><code>UseTriplanar</code>、<code>UseWetness</code>、<code>SnowAmount</code>、<code>AshAmount</code>、<code>MossAmount</code>、<code>Tint</code>、<code>RoughMul</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MA_Rock_Triplanar</td><td>大块崖石：三平面 + 孔穴 AO + 高度混合苔藓/雪</td><td><code>ProjScale=0.35</code>、<code>BlendExp=6</code>、<code>CavityStrength=0.8</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MA_Foliage_Common</td><td>植被主材质：<code>TwoSided</code> + <code>Masked</code> + SSS + 风摆（<code>SimpleGrassWind</code>/<code>PivotPainter</code> 双模）</td><td><code>WindStrength=1</code>、<code>WindSpeed=0.7</code>、<code>SSSColor</code>、<code>SSSPower=2.4</code>、<code>CurlNoiseAmp=0.15</code>、<code>DitherDistance=180m</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MA_Water_River</td><td>河/湖共用（复制引擎 <code>M_Water_Lake</code> 改）：深浅色、泡沫、FlowMap、折射</td><td><code>DeepColor</code>、<code>ShallowColor</code>、<code>FoamAmount</code>、<code>FlowSpeed</code>、<code>FlowMapTiling=0.02</code>、<code>Refraction=1.33</code>、<code>Tannin=0</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MA_Lava_Crust</td><td><strong>自建核心</strong>：黑壳龟裂 + 缝内黑体辐射 + WPO 起泡 + FlowMap 流动 + 热扭曲</td><td><code>TempCore=1400K</code>、<code>TempEdge=720K</code>、<code>EmissiveMul=22</code>、<code>FlowSpeed=0.08</code>、<code>BubbleAmp=0.35</code>、<code>CrustNoiseScale=0.6</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MA_Ice_Glacial</td><td>冰川：深度 SSS + 内部气泡 + 裂隙 + 表面湿滑高光</td><td><code>SSSProfile=Ice_Deep</code>、<code>Transmission=0.55</code>、<code>BubbleDensity=0.4</code>、<code>CrevassWidth=0.3</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MA_Decal_Generic</td><td>贴花母材质（<code>Deferred Decal</code>，<code>Domain=Decal</code>，<code>Blend Mode=Translucent</code>）：车辙、水渍、焦痕、路径、苔带</td><td><code>Opacity</code>、<code>Tint</code>、<code>NormalStrength</code>、<code>FadeDistance</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MF_BiomeMask</td><td>函数：输入 WorldPosition → 输出 11 区权重（读 <code>T_Mask_*</code>），<strong>地形与 PCG 共用同一份</strong></td><td>—</td></tr>
+<tr><td class="mono">/Game/_World/Material/MF_SlopeBlend</td><td>函数：<code>abs(WorldNormal.Z)</code> → 五档坡度权重（§3.2）</td><td><code>Exp=4</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MF_MacroVariation</td><td>函数：低频噪声破重复（防"瓷砖感"），乘 3 层不同频率</td><td><code>Scale1=0.004</code>、<code>Scale2=0.02</code>、<code>Scale3=0.11</code></td></tr>
+<tr><td class="mono">/Game/_World/Material/MF_Triplanar</td><td>函数：世界对齐三平面，供岩石/沙/雪复用</td><td>—</td></tr>
+<tr><td class="mono">/Game/_World/Material/MF_Wetness</td><td>函数：雨/水边湿润（<code>Roughness↓</code>、<code>BaseColor↓</code>、边缘积水面）</td><td><code>WetRoughness=0.18</code>、<code>HeightThreshold=0.4</code></td></tr>
+</tbody></table></div>
+
+<h3>6.3 场景实例清单（MI_，全部挂在上面 7 个主材质下）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th class="mono">实例路径（均在 /Game/_World/Material/ 下）</th><th>母材质</th><th>个性参数要点</th><th>用在</th></tr></thead>
+<tbody>
+<tr><td class="mono">MI_Grass_Meadow_Rich</td><td>MA_Landscape_Master</td><td>三色草混 + 野花点斑 <code>FlowerMask=0.18</code></td><td>翡翠草地主层</td></tr>
+<tr><td class="mono">MI_Grass_Meadow_Dry</td><td>同上</td><td><code>Tint=(0.72,0.66,0.42)</code>，<code>RoughMul=1.1</code></td><td>草地南缘/沙海过渡</td></tr>
+<tr><td class="mono">MI_Grass_Alpine_Turf</td><td>同上</td><td>短草 + 石粒 <code>Pebble=0.3</code></td><td>雪线下草甸</td></tr>
+<tr><td class="mono">MI_Soil_Loam_Tilled</td><td>同上</td><td>犁沟法线 <code>FurrowPeriod=0.9m</code></td><td>农田带</td></tr>
+<tr><td class="mono">MI_Field_Wheat_Green / _Ripe / _Stubble</td><td>同上（三层 Data Layer 切换）</td><td><code>Tint</code> 与 <code>Dryness</code> 三档，风摆幅度递增</td><td>农带三季</td></tr>
+<tr><td class="mono">MI_Scree_Loose</td><td>同上</td><td>碎石块 <code>DebrisScale=0.25</code>，坡度 &gt;30° 时有滑落 WPO</td><td>所有陡坡脚</td></tr>
+<tr><td class="mono">MI_Rock_Granite_SnowDusted</td><td>MA_Rock_Triplanar</td><td><code>SnowAmount=0.45</code> 只积朝上法线，缝隙自动多积</td><td>雪山裸岩</td></tr>
+<tr><td class="mono">MI_Rock_Sandstone_Layered</td><td>MA_Landscape_Master</td><td><strong><code>WorldPosition.Z</code> 驱动三色层带</strong>：<code>LayerPeriod</code> 8–22m 噪声扰动，层界锐利 <code>Blend=0.06</code></td><td>赤岩峡谷</td></tr>
+<tr><td class="mono">MI_Rock_Sandstone_Eroded</td><td>MA_Rock_Triplanar</td><td>垂直条痕 <code>StreakStretch=6</code>（崖面竖向 UV 拉伸）</td><td>峡谷崖壁网格</td></tr>
+<tr><td class="mono">MI_Rock_Basalt_Columnar</td><td>同上</td><td>六方 Voronoi 法线 <code>ColWidth=0.6m</code></td><td>火山柱节理</td></tr>
+<tr><td class="mono">MI_Rock_Obsidian_Glass</td><td>同上</td><td><code>Roughness=0.08</code>、<code>FresnelGain=3</code>、<code>ClearCoat=1</code></td><td>黑曜石峡谷</td></tr>
+<tr><td class="mono">MI_Rock_Chalk_Patchy</td><td>同上</td><td>白垩 + 草斑 <code>PatchMask</code></td><td>草地露头</td></tr>
+<tr><td class="mono">MI_Sand_Dune_Ripple</td><td>MA_Landscape_Master</td><td><strong>各向异性波纹</strong>：<code>RippleDir=(−0.79,0.61)</code>、迎风 <code>Rough=0.62</code> / 背风 <code>Rough=0.88</code>、<code>RipplePeriod=1.8m</code></td><td>金海沙漠</td></tr>
+<tr><td class="mono">MI_Sand_Dune_Crest</td><td>同上</td><td>脊线 <code>CrestMask</code>：色浅、粒粗、风蚀条带</td><td>沙丘脊</td></tr>
+<tr><td class="mono">MI_Sand_Interdune_Crust</td><td>同上</td><td>硬壳 <code>CrackNormal=0.5</code>，车辆不打滑</td><td>丘间地</td></tr>
+<tr><td class="mono">MI_Desert_Gravel_Armor</td><td>同上</td><td>碎石密铺 <code>PebbleDensity=0.85</code>，无植被裸露</td><td>赭石荒漠</td></tr>
+<tr><td class="mono">MI_Desert_SaltCrust</td><td>同上</td><td><code>ClearCoat=0.8</code>、<code>BaseColor=(0.86,0.85,0.80)</code>、<code>Rough=0.25</code></td><td>盐壳洼地</td></tr>
+<tr><td class="mono">MI_Desert_Dust_Settled</td><td>MA_Mesh_Common</td><td>岩石底部积尘：<code>WorldZ</code> 渐变 <code>DustHeight=1.2m</code></td><td>荒漠/沙漠所有网格</td></tr>
+<tr><td class="mono">MI_Snow_Deep_Fresh</td><td>MA_Landscape_Master</td><td><code>WPO SnowDrift=0.3m</code>、<code>SSSColor</code> 冷蓝、耀斑 <code>Specular=0.35</code></td><td>雪线以上平坡</td></tr>
+<tr><td class="mono">MI_Snow_WindCrust</td><td>同上</td><td>迎风面被吹薄 <code>Thin=dot(N,Wind)</code>，露出岩脊</td><td>雪线以上陡坡/刃脊</td></tr>
+<tr><td class="mono">MI_Ice_Glacial_Blue</td><td>MA_Ice_Glacial</td><td><code>Transmission=0.55</code>、深蓝吸收</td><td>冰川、冰瀑</td></tr>
+<tr><td class="mono">MI_Ice_Lake_Winter</td><td>同上</td><td>半透明冰 + 气泡 + 雪覆 <code>Snow=0.6</code></td><td>镜泊封冻期</td></tr>
+<tr><td class="mono">MI_Lava_Crust_Active</td><td>MA_Lava_Crust</td><td><code>EmissiveMul=22–40</code>（脉动曲线驱动）、<code>FlowSpeed=0.08</code></td><td>活熔岩流、熔岩湖</td></tr>
+<tr><td class="mono">MI_Lava_Crust_Cooled</td><td>同上</td><td><code>EmissiveMul=6</code> 只留裂缝发光，龟裂法线</td><td>冷却流、熔岩管</td></tr>
+<tr><td class="mono">MI_Ash_Fall_Drift</td><td>MA_Landscape_Master</td><td>灰毯 <code>DriftNoise</code> 堆积感，与沙混合层 <code>BlendSand=0.3</code></td><td>火山下风向</td></tr>
+<tr><td class="mono">MI_Ash_Crust_Cracked</td><td>同上</td><td>干裂多角形 <code>Voronoi</code> + 硬壳</td><td>厚灰区</td></tr>
+<tr><td class="mono">MI_Ground_Scorched</td><td>同上</td><td>焦黑 + 幸存根系 + <code>MF_MacroVariation</code></td><td>火山近缘</td></tr>
+<tr><td class="mono">MI_Ground_Peat_Saturated</td><td>同上</td><td><code>BaseColor=(0.035,0.038,0.030)</code>、<code>Rough=0.95</code>、水膜 <code>Wetness=0.9</code></td><td>墨瘴沼泽</td></tr>
+<tr><td class="mono">MI_Ground_Jungle_Litter</td><td>同上</td><td>落叶层 <code>Parallax=0.04</code> + 光斑贴花叠加</td><td>丛林地表</td></tr>
+<tr><td class="mono">MI_Mud_Trail_Wet</td><td>同上</td><td>泥泞 + 车辙 + 积水坑 <code>Puddle=0.4</code></td><td>沼泽/雨后路段</td></tr>
+<tr><td class="mono">MI_Water_Lake_Calm</td><td>MA_Water_River</td><td><code>NormalIntensity=0.35</code>、吸收 <code>(0.028,0.010,0.006)</code>、<code>SSS=0.4</code></td><td>镜泊湖</td></tr>
+<tr><td class="mono">MI_Water_River_Swift</td><td>同上</td><td>FlowMap <code>0.02</code>、<code>FoamAmount=0.6</code>、<code>FlowSpeed=1.8</code></td><td>长河上游/跌水</td></tr>
+<tr><td class="mono">MI_Water_Swamp_Still</td><td>同上</td><td><code>Rough=0.9</code>、<code>Tannin=0.7</code>、<code>ScumMask</code> 双层滚动</td><td>沼泽静水</td></tr>
+<tr><td class="mono">MI_Water_River_Hot</td><td>同上</td><td>蒸汽贴面 <code>Steam=0.5</code>、微沸气泡粒子、<code>Tint</code> 偏灰绿</td><td>火山前缘河段</td></tr>
+<tr><td class="mono">MI_Road_PackedStone</td><td>MA_Landscape_Master</td><td>碎石 + 车辙双轨 <code>RutWidth=1.6m</code> + 边缘磨圆</td><td>R1 干道</td></tr>
+<tr><td class="mono">MI_Road_Dirt_Compact</td><td>同上</td><td>夯土 + 轮印 + 路肩碎石过渡</td><td>R2 支路</td></tr>
+<tr><td class="mono">MI_Arch_Limestone_Clean</td><td>MA_Mesh_Common</td><td>细粒石灰岩，<code>Rough=0.55</code>，无脏渍</td><td>王座区/教堂</td></tr>
+<tr><td class="mono">MI_Arch_Sandblock_Worn</td><td>同上</td><td>砂岩块 + 风化缺角 + 底部潮湿变深</td><td>外城民居</td></tr>
+<tr><td class="mono">MI_Arch_Slate_Roof_Red</td><td>同上</td><td>石板瓦 <code>TileRows=14</code>，边缘苔 <code>Moss=0.25</code></td><td>城/村屋顶</td></tr>
+<tr><td class="mono">MI_Arch_Cobble_Wet</td><td>同上</td><td>鹅卵石 + <code>MF_Wetness</code>（雨天 <code>Rough=0.35</code>）</td><td>城内街面</td></tr>
+<tr><td class="mono">MI_Arch_Bronze_Patina</td><td>同上</td><td>铜绿 <code>Verdigris=0.6</code>，凹陷处积绿</td><td>雕像/门钉/观测站</td></tr>
+<tr><td class="mono">MI_Wood_Boardwalk_Wet</td><td>同上</td><td>湿木 <code>Rough=0.4</code> + 边缘青苔 + 腐朽斑</td><td>沼泽栈道</td></tr>
+<tr><td class="mono">MI_Bark_Dead_Bleached</td><td>MA_Foliage_Common</td><td>漂白无苔，<code>WindStrength=0.4</code>（枯枝轻摆）</td><td>沼泽死林</td></tr>
+<tr><td class="mono">MI_Bark_Rainforest_Wet</td><td>同上</td><td><code>Wetness=0.85</code> 高光拉长 + 附生苔</td><td>丛林干</td></tr>
+<tr><td class="mono">MI_Leaf_Tropic_SSS</td><td>同上</td><td><code>SSSColor</code> 透绿，逆光发亮，<code>DitherDistance=180m</code></td><td>丛林冠层</td></tr>
+<tr><td class="mono">MI_Foliage_Conifer_Needle</td><td>同上</td><td>针叶簇 <code>TwoSided</code>，风摆幅度小 <code>Wind=0.6</code></td><td> spruce/fir</td></tr>
+<tr><td class="mono">MI_Foliage_Grass_Atlas</td><td>同上</td><td><code>SimpleGrassWind</code> + <code>PivotPainter</code>，图集 4×4</td><td>全部草类</td></tr>
+<tr><td class="mono">MI_Vine_Mat</td><td>同上</td><td><code>Masked + TwoSided</code>，无碰撞</td><td>藤网</td></tr>
+<tr><td class="mono">MI_Dec_Waterline_Ring</td><td>MA_Decal_Generic</td><td>水位涨落环带，<code>Opacity=0.35</code></td><td>湖岸/河岸</td></tr>
+<tr><td class="mono">MI_Dec_Trail_Soft</td><td>同上</td><td>动物/人踩小径，低于地面 <code>−0.15m</code> 视觉</td><td>R3 小径</td></tr>
+<tr><td class="mono">MI_Dec_Scorch_Blast</td><td>同上</td><td>爆炸/熔岩焦痕，边缘渐隐</td><td>火山/战斗痕迹</td></tr>
+<tr><td class="mono">MI_Dec_Road_Mud</td><td>同上</td><td>路段泥泞补丁，雨季 Data Layer 显隐</td><td>全路网</td></tr>
+<tr><td class="mono">MI_Dec_Moss_Strip</td><td>同上</td><td>崖壁阴面苔带，<code>NormalStrength=0.6</code></td><td>峡谷/丛林崖</td></tr>
+</tbody></table></div>
+
+<h3>6.4 两个必须写对的材质（节点级）</h3>
+<h4 class="sub">A. 熔岩壳 <code>MA_Lava_Crust</code></h4>
+<pre><span class="c">// BaseColor：黑壳 + 龟裂缝内透出热色</span>
+Crack   = <span class="f">VoronoiNoise</span>(UV*CrustScale, cells=6) → <span class="f">smoothstep</span>(<span class="n">0.02</span>, <span class="n">0.10</span>, dist)  <span class="c">// 1=壳 0=缝</span>
+壳色     = lerp(<span class="n">(0.020,0.016,0.015)</span>, <span class="n">(0.06,0.05,0.05)</span>, CrackNoise)
+缝色     = <span class="f">Blackbody</span>(TempEdge)   <span class="c">// 自建 MF_Blackbody(K) → linear color</span>
+BaseColor = lerp(缝色*<span class="n">0.25</span>, 壳色, Crack)
+
+<span class="c">// Emissive：只有缝和"新流"发光，随时间脉动</span>
+Pulse  = <span class="n">0.75</span> + <span class="n">0.25</span>*<span class="f">sin</span>(Time*<span class="n">1.7</span> + <span class="f">Perlin</span>(WorldPos*<span class="n">0.05</span>)*<span class="n">6.28</span>)
+Flow   = <span class="f">FlowMapUV</span>(T_FlowMap_Lava, Time*FlowSpeed)        <span class="c">// 沿样条切线方向滚动</span>
+Heat   = (<span class="n">1</span>-Crack) + <span class="n">0.6</span>*<span class="f">Noise</span>(Flow)*<span class="f">FreshMask</span>          <span class="c">// FreshMask 由顶点色/贴花给</span>
+Emissive = <span class="f">Blackbody</span>(lerp(TempEdge, TempCore, saturate(Heat*<span class="n">1.4</span>))) * EmissiveMul * Pulse
+
+<span class="c">// WPO：壳面缓慢鼓泡（近景才开，远的靠 Emissive 骗）</span>
+WPO = WorldNormal * <span class="f">sin</span>(Time*<span class="n">0.8</span> + <span class="f">Perlin</span>(WorldPos*<span class="n">0.3</span>)*<span class="n">6.28</span>) * BubbleAmp
+      * <span class="f">saturate</span>(<span class="n">1</span> - CameraDistance/<span class="n">6000</span>) * (<span class="n">1</span>-Crack)
+
+Roughness = lerp(<span class="n">0.25</span>, <span class="n">0.92</span>, Crack)       <span class="c">// 缝内湿亮、壳面粗糙</span>
+<span class="c">// 配套：BP_Lava_Volume 每 0.1s 用 Emissive 平均亮度驱动 PointLight（Intensity 8000→22000 流明）</span>
+<span class="c">//       + ExponentialHeightFog 局部 FogInscatteringColor 偏橙，热扭曲用 Refract Decal（省一遍后处理）</span>
+</pre>
+
+<h4 class="sub">B. 沙丘波纹 <code>MI_Sand_Dune_Ripple</code>（沙漠"塑料感"的唯一解药）</h4>
+<pre><span class="c">// 三张图叠：大波纹(12m) 定形 + 中波纹(1.8m) 定纹 + 微粒(0.15m) 破高光</span>
+WindDir = normalize(<span class="n">(−0.79, 0.61)</span>);
+UVr = <span class="f">WorldAligned</span>(WorldPos, WindDir) * <span class="n">(1/RipplePeriod)</span>;
+大 = <span class="f">PerlinWarp</span>(WorldPos*<span class="n">0.08</span>, WindDir)          <span class="c">// 波纹走向被大噪声揉弯，别用直线</span>
+中 = <span class="f">sin</span>(UVr.y*<span class="n">6.28</span> + 大*<span class="n">4.0</span>) * <span class="n">0.5</span> + <span class="n">0.5</span>
+微 = <span class="f">Noise</span>(WorldPos*<span class="n">6.7</span>)
+
+Normal = <span class="f">BlendAngleCorrectedNormals</span>(
+           <span class="f">DeriveNormalFromHeight</span>(中, amp=<span class="n">0.55</span>),
+           <span class="f">DeriveNormalFromHeight</span>(微, amp=<span class="n">0.18</span>));
+
+<span class="c">// 关键：迎风坡细而紧（Rough 低），背风滑落面粗而松（Rough 高）—— 这是"风的方向"被眼睛读到的地方</span>
+SlopeFace = <span class="f">dot</span>(WorldNormal, WindDir3D);                 <span class="c">// &gt;0 迎风</span>
+Roughness = lerp(<span class="n">0.88</span>, <span class="n">0.62</span>, <span class="f">saturate</span>(SlopeFace*<span class="n">0.5</span>+<span class="n">0.5</span>)) * (<span class="n">0.9</span>+<span class="n">0.2</span>*微);
+BaseColor = lerp(<span class="n">(0.76,0.63,0.42)</span>, <span class="n">(0.88,0.80,0.62)</span>, <span class="f">saturate</span>(SlopeFace*<span class="n">0.5</span>+<span class="n">0.5</span>))
+            * <span class="f">MF_MacroVariation</span>(WorldPos) * <span class="n">0.94</span>;      <span class="c">// 大尺度色差，防止 km 级重复</span>
+<span class="c">// 沙脊额外：CrestMask = smoothstep(0.75,0.95, 高度归一)，脊线色更浅、微粒更多、风沙拖尾粒子</span>
+</pre>
+<div class="note ok"><b>共通技巧，值得抄进所有地形材质：</b>任何地表都叠一层 <code>MF_MacroVariation</code>（三个不同频率的低频噪声相乘，Scale 0.004 / 0.02 / 0.11），把 <code>BaseColor</code> 在 <code>0.92–1.06</code> 之间乘一遍。16km 地图"看起来像贴图"的根本原因不是分辨率不够，而是<strong>缺少米级以上尺度的颜色变化</strong>。这一条加完，观感提升比换 4K 贴图明显得多。</div>
+</section>
+
+<!-- ================= 07 ================= -->
+<section id="s7">
+<h2><span class="n">07</span>静态网格资产表与路径</h2>
+<p>路径写法：<code>/Game/_World/Mesh/SM_&lt;类别&gt;_&lt;名称&gt;_&lt;变体/尺寸&gt;</code>。<span class="tag e">Nanite</span>= 必须开 Nanite（面数 &gt; 1 万或远景可见），<span class="tag c">ISMC</span>= 走 InstancedStaticMeshComponent / PCG，<span class="tag a">HLOD</span>= 需进 HLOD 代理。<strong>碰撞一律简化</strong>（岩石用 <code>Box/Convex</code> ≤8 面，建筑用 <code>BlockingVolume</code>），别用 <code>Complex as Simple</code>。</p>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th class="mono">资产路径（/Game/_World/Mesh/）</th><th>尺寸 (m)</th><th>数量</th><th>碰撞</th><th>LOD / 裁距</th><th>用在哪</th></tr></thead>
+<tbody>
+<tr><td class="mono">SM_Cliff_Granite_12m / _20m / _34m <span class="tag e">Nanite</span><span class="tag a">HLOD</span></td><td class="num">12 / 20 / 34 高</td><td class="num">380</td><td>BlockAll（凸包 6 面）</td><td>Nanite 自动；Cull 12km</td><td>雪山主脊、刃脊、崖壁骨架</td></tr>
+<tr><td class="mono">SM_Cliff_Sandstone_24m / _40m / _64m <span class="tag e">Nanite</span></td><td class="num">24 / 40 / 64 高</td><td class="num">260</td><td>BlockAll</td><td>Cull 10km</td><td>赤岩峡谷壁（近垂直，拼出 74–88°）</td></tr>
+<tr><td class="mono">SM_Serac_08 <span class="tag e">Nanite</span></td><td class="num">8–16</td><td class="num">90</td><td>Query only</td><td>Cull 6km</td><td>冰川冰塔、崩解前缘</td></tr>
+<tr><td class="mono">SM_Rock_Basalt_Col_06m / _12m <span class="tag c">ISMC</span></td><td class="num">6 / 12 高，0.5–0.8 径</td><td class="num">1400</td><td>BlockAll</td><td>Cull 4km</td><td>火山柱状节理崖、黑曜石峡谷</td></tr>
+<tr><td class="mono">SM_Boulder_Scree_01~06 <span class="tag c">ISMC</span></td><td class="num">0.8–4.5</td><td class="num">6000</td><td>凸包 8 面</td><td>3 级 LOD，Cull 2.5km</td><td>所有碎石坡、干河床、熔岩边</td></tr>
+<tr><td class="mono">SM_Rock_Moraine_01~05 <span class="tag c">ISMC</span></td><td class="num">2–9</td><td class="num">900</td><td>凸包</td><td>Cull 3km</td><td>湖岸冰碛垄、溪口</td></tr>
+<tr><td class="mono">SM_Rock_Hoodoo_02~07 <span class="tag c">ISMC</span></td><td class="num">4–34 高</td><td class="num">120</td><td>BlockAll</td><td>Cull 5km</td><td>荒漠/峡谷风蚀柱</td></tr>
+<tr><td class="mono">SM_Rock_Yardang_Ridge_30m</td><td class="num">30 长</td><td class="num">70</td><td>BlockAll</td><td>Cull 6km</td><td>沙漠风蚀岩垄</td></tr>
+<tr><td class="mono">SM_Mesa_Butte_60m <span class="tag e">Nanite</span></td><td class="num">底 200 / 高 60–110</td><td class="num">18</td><td>BlockAll</td><td>Cull 12km</td><td>赭石台地（配合地形台面）</td></tr>
+<tr><td class="mono">SM_Rock_Slab_Flat_01 <span class="tag c">ISMC</span></td><td class="num">3–8 长</td><td class="num">1500</td><td>凸包</td><td>Cull 2km</td><td>砾漠铺面、踏石过溪</td></tr>
+<tr><td class="mono">SM_Rock_Chalk_Boulder_01~05</td><td class="num">1.5–7</td><td class="num">300</td><td>凸包</td><td>Cull 2.5km</td><td>草地白垩露头</td></tr>
+<tr><td class="mono">SM_Arch_Natural_30m <span class="tag e">Nanite</span></td><td class="num">跨 30，高 22</td><td class="num">5</td><td>BlockAll + 可行走顶面</td><td>Cull 8km</td><td>峡谷天然岩桥</td></tr>
+<tr><td class="mono">SM_Cave_Mouth_08m / _16m</td><td class="num">8 / 16 宽</td><td class="num">22</td><td>BlockAll</td><td>Cull 4km</td><td>崖壁穴居、瀑后洞、熔岩管口</td></tr>
+<tr><td class="mono">SM_Cave_Dwelling_01 <span class="tag a">HLOD</span></td><td class="num">12×8</td><td class="num">3 组×6</td><td>BlockAll</td><td>Cull 4km</td><td>赤岩峡谷遗址</td></tr>
+<tr><td class="mono">SM_Dune_Mega_01~04 <span class="tag e">Nanite</span><span class="tag a">HLOD</span></td><td class="num">高 40–90，长 400–900</td><td class="num">140</td><td>无碰撞（地形管行走）</td><td>Cull 14km</td><td>远景沙丘补形（近景靠地形波纹）</td></tr>
+<tr><td class="mono">SM_Lava_Tongue_20m / _40m</td><td class="num">20 / 40 长</td><td class="num">180</td><td><strong>Overlap 伤害体积</strong></td><td>Cull 6km</td><td>熔岩流段拼接（表壳几何）</td></tr>
+<tr><td class="mono">SM_Fumarole_Vent</td><td class="num">2–5</td><td class="num">60</td><td>Overlap（毒气）</td><td>Cull 2km</td><td>火山喷气孔、泥火山</td></tr>
+<tr><td class="mono">SM_Observatory_Ruin <span class="tag a">HLOD</span></td><td class="num">28×22，高 14</td><td class="num">1</td><td>BlockAll</td><td>Cull 10km</td><td>火山锥观测站（远看是剪影地标）</td></tr>
+<tr><td class="mono">SM_Mine_Shaft_Wood</td><td class="num">9×7，高 6</td><td class="num">4</td><td>BlockAll</td><td>Cull 3km</td><td>火山硫磺矿坑</td></tr>
+<tr><td class="mono">SM_Crystal_Sulfur <span class="tag c">ISMC</span></td><td class="num">0.3–1.2</td><td class="num">500</td><td>无</td><td>Cull 1.5km</td><td>喷气孔周边（<code>Emissive 1.5</code> 微光）</td></tr>
+<tr><td class="mono">SM_Kit_Wall_4m / _8m</td><td class="num">4 / 8 长，高 4</td><td class="num">2400</td><td>BlockAll</td><td>Cull 3km</td><td>城/村民居墙体（模块化拼接）</td></tr>
+<tr><td class="mono">SM_Kit_Arch_3m / SM_Kit_Window_Gothic_2x3</td><td class="num">3 跨 / 2×3</td><td class="num">700 / 900</td><td>BlockAll</td><td>Cull 2.5km</td><td>拱廊、窗洞</td></tr>
+<tr><td class="mono">SM_Kit_Stair_14 / SM_Kit_Roof_Hip_45</td><td class="num">—</td><td class="num">400 / 1100</td><td>BlockAll</td><td>Cull 2km</td><td>楼梯、四坡屋顶</td></tr>
+<tr><td class="mono">SM_Kit_Buttress_02</td><td class="num">高 6</td><td class="num">180</td><td>BlockAll</td><td>Cull 3km</td><td>教堂飞扶壁</td></tr>
+<tr><td class="mono">SM_City_Gatehouse_Main <span class="tag e">Nanite</span><span class="tag a">HLOD</span></td><td class="num">34×22，高 46</td><td class="num">4</td><td>BlockAll + 闸门蓝图</td><td>Cull 12km</td><td>王城四主门</td></tr>
+<tr><td class="mono">SM_City_Wall_Seg_8m <span class="tag c">ISMC</span><span class="tag a">HLOD</span></td><td class="num">8 长，高 24，底宽 11</td><td class="num">780</td><td>BlockAll</td><td>Cull 10km</td><td>城墙（顶宽 6.5m 可跑马）</td></tr>
+<tr><td class="mono">SM_City_Keep_Tower <span class="tag e">Nanite</span></td><td class="num">Ø18，高 620（主）/ 46（角塔）</td><td class="num">1 + 16</td><td>BlockAll</td><td>Cull 16km（主塔永不裁）</td><td>主堡塔尖 = 全图视觉锚</td></tr>
+<tr><td class="mono">SM_City_Cathedral_Spire <span class="tag e">Nanite</span></td><td class="num">Ø22，高 310</td><td class="num">1</td><td>BlockAll</td><td>Cull 14km</td><td>大教堂尖顶（第二锚点）</td></tr>
+<tr><td class="mono">SM_Bridge_Stone_Arch_34m <span class="tag a">HLOD</span></td><td class="num">跨 34，宽 9</td><td class="num">7</td><td>BlockAll + 可行走</td><td>Cull 8km</td><td>长河石桥 3 + 城内 3 + 湖口 1</td></tr>
+<tr><td class="mono">SM_Bridge_Rope_40m</td><td class="num">跨 40，宽 1.2</td><td class="num">9</td><td>复杂（物理索）</td><td>Cull 4km</td><td>峡谷/丛林树冠栈桥</td></tr>
+<tr><td class="mono">SM_Rope_Bridge_Short</td><td class="num">跨 18</td><td class="num">14</td><td>物理索</td><td>Cull 3km</td><td>岩桥断口、支峡</td></tr>
+<tr><td class="mono">SM_Ladder_Wood_Ancient <span class="tag c">ISMC</span></td><td class="num">6 / 12 长</td><td class="num">60</td><td>BlockAll</td><td>Cull 2km</td><td>崖壁攀爬点（配 <code>BP_Climbable</code>）</td></tr>
+<tr><td class="mono">SM_Boardwalk_Seg_4m <span class="tag c">ISMC</span></td><td class="num">4×1.8，离水面 0.9</td><td class="num">1050</td><td>BlockAll（可走）</td><td>Cull 2.5km</td><td>沼泽栈道 4.2km + 丛林树冠道</td></tr>
+<tr><td class="mono">SM_Pile_Wood_Rot <span class="tag c">ISMC</span></td><td class="num">Ø0.35，高 1.2–2.4</td><td class="num">3200</td><td>无</td><td>Cull 1.8km</td><td>栈道桩（每 3.6m 一根）</td></tr>
+<tr><td class="mono">SM_Hut_Stilt_Swamp / _01</td><td class="num">8×8，架高 2.4</td><td class="num">26</td><td>BlockAll</td><td>Cull 3km</td><td>吊脚村落</td></tr>
+<tr><td class="mono">SM_Hut_Stilt_01（湖上）</td><td class="num">7×9</td><td class="num">22</td><td>BlockAll</td><td>Cull 3km</td><td>镜泊渔村 V5</td></tr>
+<tr><td class="mono">SM_Dock_Stone_24m</td><td class="num">24×7</td><td class="num">5</td><td>BlockAll</td><td>Cull 4km</td><td>湖岸码头 + 城内运河</td></tr>
+<tr><td class="mono">SM_Boat_Row_04 / SM_Boat_Fishing_02</td><td class="num">4.2 / 7.5 长</td><td class="num">40 / 14</td><td>物理（可乘坐）</td><td>Cull 2km</td><td>湖面、渡口</td></tr>
+<tr><td class="mono">SM_Abbey_Ruin_Chapel <span class="tag a">HLOD</span></td><td class="num">34×18，高 22</td><td class="num">1</td><td>BlockAll</td><td>Cull 8km</td><td>镜泊修道院半岛</td></tr>
+<tr><td class="mono">SM_Ruin_Ziggurat_Stone <span class="tag e">Nanite</span></td><td class="num">Ø120，高 34</td><td class="num">1</td><td>BlockAll</td><td>Cull 10km</td><td>丛林神庙台地</td></tr>
+<tr><td class="mono">SM_Totem_Wood <span class="tag c">ISMC</span></td><td class="num">高 3–7</td><td class="num">40</td><td>Overlap（叙事）</td><td>Cull 2km</td><td>丛林/沼泽路径标记</td></tr>
+<tr><td class="mono">SM_Ruin_Temple_Buried</td><td class="num">Ø70，露 8</td><td class="num">1</td><td>BlockAll</td><td>Cull 6km</td><td>沙漠沙埋神庙</td></tr>
+<tr><td class="mono">SM_Ruin_Aqueduct_Broken</td><td class="num">220 长，高 12</td><td class="num">1</td><td>BlockAll</td><td>Cull 8km</td><td>沙漠渡槽（"这里曾有水"）</td></tr>
+<tr><td class="mono">SM_Ruin_Column_Broken <span class="tag c">ISMC</span></td><td class="num">高 2–9</td><td class="num">180</td><td>凸包</td><td>Cull 3km</td><td>沙漠/丛林废墟散布</td></tr>
+<tr><td class="mono">SM_Shipwreck_Sand <span class="tag a">HLOD</span></td><td class="num">38 长</td><td class="num">1</td><td>BlockAll</td><td>Cull 7km</td><td>沙海沉船（远看即钩子）</td></tr>
+<tr><td class="mono">SM_Caravan_Tent_03 / SM_Tent_Bedouin_02</td><td class="num">6×5 / 5×4</td><td class="num">34 / 20</td><td>BlockAll</td><td>Cull 2.5km</td><td>荒漠驿站、绿洲</td></tr>
+<tr><td class="mono">SM_Cistern_Stone / SM_Well_Dry</td><td class="num">Ø5 / Ø2.5</td><td class="num">6 / 14</td><td>BlockAll + Overlap（补水）</td><td>Cull 2km</td><td>荒漠/沙漠唯一水源点</td></tr>
+<tr><td class="mono">SM_FarmHouse_Stone_01~04 <span class="tag a">HLOD</span></td><td class="num">12×9 – 18×14</td><td class="num">180</td><td>BlockAll</td><td>Cull 4km</td><td>农带 6 村 + 农庄</td></tr>
+<tr><td class="mono">SM_Barn_Timber_02 / SM_Silo_Round</td><td class="num">18×12 / Ø8 高 14</td><td class="num">30 / 12</td><td>BlockAll</td><td>Cull 4km</td><td>农场附属</td></tr>
+<tr><td class="mono">SM_Windmill_Stone <span class="tag a">HLOD</span></td><td class="num">Ø12，高 26</td><td class="num">2</td><td>BlockAll + 旋转叶片</td><td>Cull 8km</td><td>农带地标</td></tr>
+<tr><td class="mono">SM_Fence_Wood_2m / SM_Fence_Stone_Dry <span class="tag c">ISMC</span></td><td class="num">2 / 1.8 长</td><td class="num">9000 / 4000</td><td>QueryOnly（不挡）</td><td>Cull 1.5km，<strong>开启 <code>StartCullDistance</code> 60m</strong></td><td>田埂、牧场、石墙圈地</td></tr>
+<tr><td class="mono">SM_HayBale_Round / SM_Wagon_Farm / SM_Scarecrow</td><td class="num">Ø1.5 / 4×2 / 2</td><td class="num">400 / 60 / 90</td><td>凸包 / 物理 / 无</td><td>Cull 1.5km</td><td>农田点缀</td></tr>
+<tr><td class="mono">SM_Shelter_Stone_Hut</td><td class="num">4×4，高 2.6</td><td class="num">36</td><td>BlockAll（可进）</td><td>Cull 3km</td><td>雪道避难屋、商道歇脚点</td></tr>
+<tr><td class="mono">SM_Cairn_Trail_Tall / SM_Cairn_Stone_01 <span class="tag c">ISMC</span></td><td class="num">高 1.2–3.4</td><td class="num">260</td><td>无</td><td>Cull 2km</td><td>雪线/荒漠导航石堆（<strong>功能性：给玩家指路</strong>）</td></tr>
+<tr><td class="mono">SM_Road_Marker_Stone <span class="tag c">ISMC</span></td><td class="num">高 1.1</td><td class="num">400</td><td>无</td><td>Cull 1.5km</td><td>回头弯前 20m、栈道断口桩号</td></tr>
+<tr><td class="mono">SM_Prop_StreetLamp_Iron <span class="tag c">ISMC</span></td><td class="num">高 4.2</td><td class="num">1400</td><td>凸包</td><td>Cull 2km，<strong>仅 400 盏挂光源</strong></td><td>王城主街/环路</td></tr>
+<tr><td class="mono">SM_Prop_MarketStall_Cloth / SM_Prop_Cart_Wood</td><td class="num">3×2.5 / 3×1.8</td><td class="num">320 / 150</td><td>凸包</td><td>Cull 1.5km</td><td>市集区</td></tr>
+<tr><td class="mono">SM_Log_Fallen_Mossy / SM_Log_InWater</td><td class="num">6–14 长</td><td class="num">500 / 180</td><td>BlockAll（可走过）</td><td>Cull 2km</td><td>草地/丛林/湖岸（<strong>兼作过溪桥</strong>）</td></tr>
+<tr><td class="mono">SM_Stump_Waterlogged / SM_Cypress_Knee <span class="tag c">ISMC</span></td><td class="num">Ø1–3 / 0.4–1.2</td><td class="num">700 / 1600</td><td>无</td><td>Cull 1.5km</td><td>沼泽落羽杉膝根群</td></tr>
+<tr><td class="mono">SM_Altar_Stone_Sunk / SM_Bones_InWater / SM_Skull_Large</td><td class="num">3×3 / 1–4 / 0.8</td><td class="num">8 / 60 / 90</td><td>Overlap（叙事）</td><td>Cull 2km</td><td>沼泽/荒漠叙事碎片</td></tr>
+<tr><td class="mono">SM_Net_Fence_Wood / SM_Buoy_Wood</td><td class="num">10×2 / Ø0.6</td><td class="num">40 / 60</td><td>无</td><td>Cull 1.5km</td><td>渔村</td></tr>
+<tr><td class="mono">SM_Tree_Dead_Standing_02~06 <span class="tag c">ISMC</span><span class="tag a">HLOD</span></td><td class="num">高 8–22，斜 8–20°</td><td class="num">1800</td><td>BlockAll</td><td>Cull 5km（<strong>雾中剪影，别裁太近</strong>）</td><td>墨瘴沼泽死林（区标志）</td></tr>
+<tr><td class="mono">SM_Tree_Charred_Stump / SM_Bush_Charred_Resprout</td><td class="num">高 2–6 / 1–2</td><td class="num">900 / 2000</td><td>凸包 / 无</td><td>Cull 3km</td><td>火山焦原演替带</td></tr>
+<tr><td class="mono">SM_Buttress_Root_03 <span class="tag c">ISMC</span></td><td class="num">高 4–9，展 8</td><td class="num">600</td><td>BlockAll</td><td>Cull 3km</td><td>丛林板根（<strong>天然掩体</strong>）</td></tr>
+<tr><td class="mono">SM_Log_Liana_Coil / SM_Vine_Hanging_Long</td><td class="num">6–20 长</td><td class="num">1400</td><td>无</td><td>Cull 2km</td><td>丛林藤（可攀/滑索）</td></tr>
+</tbody></table></div>
+<div class="note"><b>规模感从哪来（三档法）：</b>每个大型区都按 <strong>近景手工 hero 件（0–80m，占 5%）+ 中景 PCG  scatter（80–800m，占 25%）+ 远景 HLOD 剪影（800m+，占 70%）</strong> 三档铺。玩家觉得"这山好大"，靠的是第三档——用 8–12 个放大的 <code>SM_Cliff_*</code> 摆在 6–10km 外，配合大气雾把对比度压下去，比把地形刷高 300m 便宜一个数量级。</div>
+</section>
+
+<!-- ================= 08 ================= -->
+<section id="s8">
+<h2><span class="n">08</span>植被方案：Biome × 植物 × 密度 × 规则</h2>
+
+<h3>8.1 总则：四条不可破的规则</h3>
+<div class="grid2">
+<div class="card"><h5>① 密度必须"分档跳变"，不能线性</h5>
+<p>地被 <span class="num">6–28 /m²</span>｜灌木 <span class="num">0.01–0.09 /m²</span>｜乔木 <span class="num">0.002–0.03 /m²</span>。三档之间差 2 个数量级，才像自然群落。同一档内用噪声做 <code>±40%</code> 团簇波动，<strong>均匀分布是假的第一杀手</strong>。</p></div>
+<div class="card"><h5>② 每种植物必须绑立地条件</h5>
+<p>坡度、海拔、湿度、朝向（<code>NdotUp</code> / <code>NdotNorth</code>）、到水距离、到路径距离。例：冷杉只长北坡（<code>dot(N, North) &gt; 0.25</code>）—— 玩家说不出的道理，眼睛全看得出来。</p></div>
+<div class="card"><h5>③ 剪影 &gt; 贴图</h5>
+<p>优先挑<strong>轮廓有辨识度</strong>的模型：沼泽枯木、沙漠龙舌兰、丛林板根、火山烧伤疤树干。10km 外玩家只看到剪影，看不到叶贴图。</p></div>
+<div class="card"><h5>④ 分组 + 剔除距离是硬指标</h5>
+<p>草：<code>StartCull 35m / EndCull 90m</code>；灌木 <code>120/300m</code>；乔木 <code>400/2500m</code>（Nanite  foliage 可延到 4km）。<strong>所有植被禁碰撞</strong>（除可攀爬/可坐的少数），玩家穿草不减速。</p></div>
+</div>
+
+<h3>8.2 分区植被配方表（可直接照抄进 PCG 的 Mesh Spawner 权重）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>区</th><th>层</th><th class="mono">模型路径 /Game/_World/Mesh/</th><th class="num">密度 /m²</th><th>立地规则（PCG 过滤）</th><th class="num">缩放范围</th></tr></thead>
+<tbody>
+<tr><td rowspan="4"><span class="tag b">FARM 农带</span></td><td>作物</td><td class="mono">SM_Crop_Wheat_Row / SM_Crop_Barley / SM_Crop_Sunflower / SM_Crop_Vine_Post</td><td class="num">按 φ 分区手工格</td><td>田块 spline 网格，8m 行距；<strong>禁 PCG 随机</strong>，要整齐</td><td class="num">0.95–1.05</td></tr>
+<tr><td>果树</td><td class="mono">SM_Tree_Apple_03 / SM_Tree_Pear_02 / SM_Tree_Olive_01</td><td class="num">0.008</td><td>φ 90–180° 果园，10m 网格 + 噪声抖动 1.5m</td><td class="num">0.85–1.15</td></tr>
+<tr><td>田埂草</td><td class="mono">SM_Grass_Thatch_Clump / SM_Flower_Cornflower</td><td class="num">6 / 1.2</td><td>田块外 1.5m 缓冲带内</td><td class="num">0.7–1.3</td></tr>
+<tr><td>林缘乔</td><td class="mono">SM_Tree_Oak_02 / SM_Tree_Elm_01 / SM_Tree_Linden_02</td><td class="num">0.012</td><td><code>h&lt;60 &amp; θ&lt;15° &amp; 距路&gt;6m</code></td><td class="num">0.8–1.25</td></tr>
+
+<tr><td rowspan="4"><span class="tag">VERDANT 草地</span></td><td>高草</td><td class="mono">SM_Grass_Tall_01 ~ _06 / SM_Grass_Feather_02</td><td class="num">14</td><td><code>θ&lt;25°</code>，相机 60m 外密度 ×0.7；走向随风向 <code>(−0.8,0.6)</code></td><td class="num">0.75–1.4</td></tr>
+<tr><td>野花</td><td class="mono">SM_Flower_Poppies / SM_Flower_Yarrow / SM_Flower_Thistle / SM_Flower_Clover</td><td class="num">2.2（簇生 3–7 株）</td><td>Moisture 0.4–0.65 团簇；<strong>簇中心用噪声阈值 0.62 定</strong></td><td class="num">0.8–1.2</td></tr>
+<tr><td>孤树</td><td class="mono">SM_Tree_Oak_Wind_03（偏冠）/ SM_Tree_Birch_02 / SM_Tree_Rowan_01</td><td class="num">0.004</td><td><code>h&lt;150 &amp; θ&lt;18°</code>，<strong>间距 SelfPruning 半径 22m</strong>（孤树要"孤"）</td><td class="num">0.9–1.35</td></tr>
+<tr><td>点缀</td><td class="mono">SM_Shrub_Hawthorn_02 / SM_Fern_Bracken_01</td><td class="num">0.05 / 3</td><td>丘北坡、石圈周边</td><td class="num">0.7–1.2</td></tr>
+
+<tr><td rowspan="4"><span class="tag c">WHITEFANG 雪山</span></td><td>高山草甸</td><td class="mono">SM_Grass_Alpine_Tuft / SM_Sedge_Alpine</td><td class="num">5</td><td><code>h 330–620 &amp; θ&lt;28°</code></td><td class="num">0.6–1.0</td></tr>
+<tr><td>耐寒花</td><td class="mono">SM_Flower_Saxifrage / SM_Flower_Gentian / SM_Moss_RockPatch(贴花)</td><td class="num">1.5</td><td><code>h 400–780</code>，岩缝边 <code>dot(N,North)&gt;0.3</code></td><td class="num">0.7–1.1</td></tr>
+<tr><td>矮曲林</td><td class="mono">SM_Tree_Pine_Krummholz_01（匍匐变形）/ SM_Shrub_Juniper_02</td><td class="num">0.02 / 0.06</td><td><code>h 380–620 &amp; θ&lt;30°</code>；<strong>风剪：迎风面缩放 ×0.6、Z 旋转对齐风向</strong></td><td class="num">0.5–0.9</td></tr>
+<tr><td>雪线以上</td><td class="mono">—（<strong>刻意留空</strong>）</td><td class="num">0</td><td><code>h&gt;620</code> <code>HeightFilter</code> 硬剔除；只留 <code>SM_Moss_RockPatch</code> 贴花 5%（北面）</td><td class="num">—</td></tr>
+
+<tr><td rowspan="3"><span class="tag d">REDROCK 峡谷</span></td><td>谷底旱生</td><td class="mono">SM_Shrub_Creosote_02 / SM_Grass_Wash_Clump / SM_Yucca_01</td><td class="num">0.06 / 3 / 0.004</td><td>谷底 <code>θ&lt;12°</code> &amp; 距谷壁 &gt;12m</td><td class="num">0.7–1.3</td></tr>
+<tr><td>柱状仙人掌</td><td class="mono">SM_Cactus_Pillar_01 / SM_Cactus_Pillar_Cluster</td><td class="num">0.003</td><td>朝南崖脚 <code>dot(N,South)&gt;0.4</code></td><td class="num">0.8–1.4</td></tr>
+<tr><td>崖壁阴生</td><td class="mono">SM_Fern_Rock_01 / SM_Moss_Strip（贴花）</td><td class="num">0.3</td><td><code>θ&gt;55° &amp; dot(N,North)&gt;0.5</code>（只阴面）</td><td class="num">0.6–1.0</td></tr>
+
+<tr><td rowspan="3"><span class="tag b">OCHRE 荒漠</span></td><td>灌丛</td><td class="mono">SM_Shrub_Sagebrush_02 / _04 / SM_Shrub_Saltbush_01</td><td class="num">0.03</td><td><code>θ&lt;18°</code>，盐壳 mask 内清零</td><td class="num">0.7–1.25</td></tr>
+<tr><td>多肉/球</td><td class="mono">SM_Cactus_Barrel_02 / SM_Agave_Desert_01</td><td class="num">0.008</td><td>石砾地，<strong>成簇 2–5 株，簇间距 26m</strong></td><td class="num">0.8–1.2</td></tr>
+<tr><td>枯木</td><td class="mono">SM_Tree_Mesquite_Dead</td><td class="num">0.002</td><td>无规则随机，<strong>剪影价值优先，手动保底 40 株</strong></td><td class="num">0.9–1.3</td></tr>
+
+<tr><td rowspan="3"><span class="tag b">GOLDSEA 沙漠</span></td><td>迎风坡脚草</td><td class="mono">SM_Grass_Spinifex</td><td class="num">0.008</td><td><strong>只长迎风坡脚</strong>：<code>SlopeFace·WindDir&gt;0.4 &amp; h_local&lt;6m</code></td><td class="num">0.7–1.1</td></tr>
+<tr><td>丘间灌</td><td class="mono">SM_Shrub_Saltbush / SM_Shrub_Creosote_02</td><td class="num">0.004</td><td>丘间硬壳地，沙丘脊 20m 内清零</td><td class="num">0.6–1.0</td></tr>
+<tr><td>绿洲爆发</td><td class="mono">SM_Palm_Date_04 / _07 / SM_Shrub_Oleander / SM_Grass_Reed_02 / SM_Flower_Iris_Desert</td><td class="num">0.02 / 0.05 / 22 / 4</td><td>绿洲 mask 内 <strong>密度 ×8</strong>，水边 8m 内芦苇独占</td><td class="num">0.85–1.2</td></tr>
+
+<tr><td rowspan="4"><span class="tag c">MIRROR 湖群</span></td><td>北岸针叶</td><td class="mono">SM_Tree_Spruce_03 / _05 / SM_Tree_Fir_02</td><td class="num">0.03</td><td><code>距岸&lt;180m &amp; θ&lt;35°</code>，<strong>一直长到水边</strong>，倒木 <code>SM_Log_InWater</code> 0.0008</td><td class="num">0.85–1.3</td></tr>
+<tr><td>浅水芦苇</td><td class="mono">SM_Reed_Phragmites</td><td class="num">22</td><td>水深 0–1.2m 环带；风摆 <code>WindStrength=1.4</code>，可交互拨开</td><td class="num">0.7–1.3</td></tr>
+<tr><td>南岸阔叶</td><td class="mono">SM_Willow_Weeping_02 / SM_Grass_Sedge_Wet</td><td class="num">0.006 / 12</td><td>南岸缓滩，<code>θ&lt;8°</code></td><td class="num">0.9–1.2</td></tr>
+<tr><td>水下</td><td class="mono">SM_Pondweed_Clump / SM_Waterlily_01</td><td class="num">1.5 / 0.4</td><td>水深 0.4–2.5m，<code>MI_Leaf_Tropic_SSS</code> 半透</td><td class="num">0.8–1.2</td></tr>
+
+<tr><td rowspan="5"><span class="tag e">THUNDER 丛林</span></td><td>L4 超冠木</td><td class="mono">SM_Tree_Ceiba_60m / SM_Tree_Kapok_55m</td><td class="num">0.00022（7 株）</td><td><strong>手工定坐标</strong>，全图可见地标，间距 &gt;900m</td><td class="num">1.0–1.15</td></tr>
+<tr><td>L3 冠层</td><td class="mono">SM_Tree_Mahogany_38m / SM_Tree_Rainforest_Canopy_01~04</td><td class="num">0.0022</td><td><code>h&lt;460</code>，<strong>SelfPruning 半径 14m（冠幅要咬合，从上看不见地）</strong></td><td class="num">0.85–1.3</td></tr>
+<tr><td>L2 下木</td><td class="mono">SM_Palm_Rattan_02 / SM_Tree_Fig_Strangler / SM_Young_Canopy_01</td><td class="num">0.014</td><td>冠层下，<code>PathDistance&gt;4m</code></td><td class="num">0.7–1.2</td></tr>
+<tr><td>L1 灌木</td><td class="mono">SM_Fern_Tree_04m / SM_Shrub_Jungle_01~03 / SM_Bromeliad_01 / SM_Orchid_Epiphyte</td><td class="num">0.09 / 8（蕨）</td><td>光斑 mask（<code>MI_Ground_Jungle_Dapple</code> 亮区优先）</td><td class="num">0.75–1.3</td></tr>
+<tr><td>L0 地表 + 藤</td><td class="mono">SM_Ground_Jungle_Clump / SM_Fern_Royal_01 / SM_Vine_Hanging_Long / SM_Log_Liana_Coil</td><td class="num">26 / 8 / 0.4</td><td>藤：<code>θ&gt;55°</code> 或枝下挂点；<strong>路径 4m 内密度 ×0.35（否则看不见路）</strong></td><td class="num">0.7–1.25</td></tr>
+
+<tr><td rowspan="4"><span class="tag e">MOOR 沼泽</span></td><td>死林（标志）</td><td class="mono">SM_Tree_Dead_Standing_02 ~ _06</td><td class="num">0.0016（≈1800 株）</td><td>水深 0–1.5m；<strong>倾斜 8–20°，Z 旋转随机，无冠</strong>；成团簇（团中心噪声 &gt;0.55）</td><td class="num">0.9–1.5</td></tr>
+<tr><td>落羽杉 + 膝根</td><td class="mono">SM_Tree_BaldCypress_02 + SM_Cypress_Knee（每株环生 6–12）</td><td class="num">0.0009</td><td>水边 0–3m 带；膝根用子节点生成器挂在树干 PCG 点上</td><td class="num">0.85–1.2</td></tr>
+<tr><td>挺水层</td><td class="mono">SM_Reed_Phragmites / SM_Sedge_Tussock / SM_Moss_Sphagnum_Patch</td><td class="num">28 / 12 / 覆盖 40%</td><td>水深 0–0.8m；<strong>栈道正上方 1.2m 内清零</strong></td><td class="num">0.7–1.3</td></tr>
+<tr><td>腐木</td><td class="mono">SM_Stump_Waterlogged / SM_Log_InWater</td><td class="num">0.004</td><td>随机 + 沿汊沟样条聚集</td><td class="num">0.8–1.4</td></tr>
+
+<tr><td rowspan="4"><span class="tag d">EMBER 火山</span></td><td>＜400m 死区</td><td class="mono">—（<strong>零植被</strong>）</td><td class="num">0</td><td><code>DistanceToSpline(LavaFlow) &lt; 120m</code> 强制剔除 + 距火山口 &lt;400m 剔除</td><td class="num">—</td></tr>
+<tr><td>耐火苔</td><td class="mono">SM_Moss_Fire_01（贴花为主）</td><td class="num">覆盖 12%</td><td>岩石北面 <code>dot(N,North)&gt;0.5 &amp; θ&gt;40°</code>，距熔岩 400–1200m</td><td class="num">0.6–1.0</td></tr>
+<tr><td>先锋草本</td><td class="mono">SM_Grass_Pioneer_Vulpia / SM_Flower_Fireweed / SM_Shrub_Lupine</td><td class="num">6 / 1.8 / 0.05</td><td>灰毯边缘 1200–2600m；<strong>Fireweed 橙红，与熔岩同色系</strong></td><td class="num">0.7–1.2</td></tr>
+<tr><td>伤疤树</td><td class="mono">SM_Tree_Birch_Scarred（<code>MI_Ground_Scorched</code> 树干烧痕）</td><td class="num">0.003</td><td>外缘 2200m+，与草地交接带，<strong>做成"烧了一半的森林"过渡</strong></td><td class="num">0.8–1.15</td></tr>
+
+<tr><td rowspan="2"><span class="tag c">RIVER 走廊</span></td><td>河岸柳/杨</td><td class="mono">SM_Willow_White_01 / SM_Tree_Poplar_01</td><td class="num">0.01</td><td>距河 3–18m 带，<strong>跟样条不跟地形</strong>（<code>PointsFromSpline</code> 双侧偏移）</td><td class="num">0.85–1.2</td></tr>
+<tr><td>滩地草</td><td class="mono">SM_Grass_River_Clump / SM_Reed_Phragmites</td><td class="num">9 / 14</td><td>内岸点沙坝（<code>s</code> 对应的内弯侧），外岸陡坎清零</td><td class="num">0.7–1.2</td></tr>
+</tbody></table></div>
+<div class="note"><b>总量估算与预算：</b>全图植被实例约 <span class="num">1,850 万</span>（草 1,420 万 / 灌木 380 万 / 乔木 42 万 / 枯木与倒木 8 万）。这个数字看着吓人，实际账面：<strong>草走 <code>FoliageType</code> + <code>StartCullDistance 35m</code>，同屏活跃实例峰值 ≈ 22 万</strong>；Nanite Foliage 开 <code>NaniteProxyGeometry</code> + <code>Allow Nanite Foliage</code>，在 2070S 级别显卡上 1080p 可保 55–70fps。若目标平台含主机/Steam Deck，把草密度整体 ×0.6、EndCull 压到 65m。</div>
+
+<h3>8.3 三个"必须手工兜底"的植被点位（PCG 做不出这三个）</h3>
+<ol>
+<li><strong>王城 12 株仪式柏</strong>：<code>(±38, −140)</code>、<code>(±140, −38)</code> 等，<code>SM_Tree_Cypress_03</code>，严格对称 —— 程序化撒点永远撒不出"人工秩序"，而秩序感正是王城的身份。</li>
+<li><strong>绿洲的"最后一株棕榈"</strong>：在 <code>(−3.28,−4.92)</code> 单独放一株倾斜 18° 的 <code>SM_Palm_Date_07</code>，孤零零立在沙丘上。这种"唯一"的构图是玩家拍照的点。</li>
+<li><strong>丛林 7 株超冠木</strong>：手工定坐标 + 手工定冠幅朝向，因为它们是 10km 外的导航地标，位置必须服从构图而不是噪声。</li>
+</ol>
+</section>
+
+<!-- ================= 09 ================= -->
+<section id="s9">
+<h2><span class="n">09</span>PCG 图：节点级配置（照着连就能跑）</h2>
+
+<h3>9.1 总控图 <code>PCG_Master_Biome</code></h3>
+<p>挂载方式：关内放 <span class="num">16</span> 个 <code>PCG Volume</code>（每个覆盖 4km×4km，Z 范围 <code>−200~+1200m</code>），组件 Graph 全指向 <code>/Game/_World/PCG/PCG_Master_Biome</code>，出生模式设 <strong>Generation Trigger = Generate at Level Load + Dirty 时重算</strong>，并勾选 <code>Is Partitioned</code>（分区生成，配合 World Partition 只算加载中的格）。</p>
+
+<pre><span class="c">=== 主图：Get Landscape Data → 按 Biome 分流 → 6 条子图 ===</span>
+[<span class="k">Get Landscape Data</span>]  (Target: Landscape_16km, 读 Height / Slope / LayerWeights)
+        │
+        ├─→ [<span class="k">Attribute Partition</span>]  按 <span class="f">BiomeID</span> 分成 11 组   <span class="c">// BiomeID 由 MF_BiomeMask 的同款 HLSL 写到点属性</span>
+        │        │
+        │        ├─ GRASSLAND ─→ [<span class="f">Subgraph</span> PCG_Sub_Meadow]
+        │        ├─ SCRUB     ─→ [<span class="f">Subgraph</span> PCG_Sub_Scrub]      <span class="c">// 荒漠+峡谷共用，参数不同</span>
+        │        ├─ DESERT    ─→ [<span class="f">Subgraph</span> PCG_Sub_Dune]
+        │        ├─ JUNGLE    ─→ [<span class="f">Subgraph</span> PCG_Sub_Jungle]     <span class="c">// 4 层冠，内部再分流</span>
+        │        ├─ SWAMP     ─→ [<span class="f">Subgraph</span> PCG_Sub_Moor]
+        │        ├─ ALPINE    ─→ [<span class="f">Subgraph</span> PCG_Sub_Alpine]
+        │        ├─ SNOW      ─→ [<span class="f">Subgraph</span> PCG_Sub_Snow]      <span class="c">// 内含空图分支：什么都不生成</span>
+        │        └─ SCORCH    ─→ [<span class="f">Subgraph</span> PCG_Sub_Ash]
+        │
+        └─→ [<span class="k">Surface Sampler</span>]  PointsPerSqm = <span class="n">0.004</span>, Extents = (<span class="n">50</span>,<span class="n">50</span>,<span class="n">50</span>), Looseness = <span class="n">0.85</span>
+                 │   <span class="c">// 用同一批点喂所有子图，避免每个子图各采一次（省 60% 生成时间）</span>
+                 ├─→ [<span class="k">Projection</span>] Mode = Project to Landscape（贴地，含坡度法线 → $Rotation）
+                 ├─→ [<span class="k">Density Filter</span>] 读 T_Mask_Density（R 通道）→ 团簇
+                 ├─→ [<span class="k">Distance Filter</span>] 排除：道路样条 ±<span class="n">(w/2+1.5m)</span>、河流水体 ±<span class="n">3m</span>、建筑 Bounds ×<span class="n">1.4</span>、城/村 Volume
+                 ├─→ [<span class="k">Slope Filter</span>] 每子图各自区间（见 §8.2）
+                 ├─→ [<span class="k">Transform Points</span>] Rot.Z = <span class="n">0–360</span>；Scale = (Min,Max) 见 §8.2；<strong>Align to Normal = 0.35</strong>（树不全垂直）
+                 ├─→ [<span class="k">Self Pruning</span>] Radius = 该物种冠幅 ×<span class="n">0.9</span>（防穿模，这是唯一必须开的修剪）
+                 └─→ [<span class="k">Static Mesh Spawner</span>] Mesh Entries（权重表照抄 §8.2）
+                          ├─ <span class="k">Foliage Type Override</span> = FT_Grass_XX / FT_Shrub_XX / FT_Tree_XX
+                          ├─ <span class="k">Cull Distance</span> = (35m, 90m) 草 / (120m,300m) 灌 / (400m,2500m) 乔
+                          └─ <span class="k">Collision</span> = NoCollision（除 SM_Log_*/SM_Vine_* 可攀）</pre>
+
+<h3>9.2 四条专用子图（差异点，其余同上）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>子图</th><th>与通用流程的差异节点</th><th>关键参数</th></tr></thead>
+<tbody>
+<tr><td><code>PCG_Sub_Jungle</code><br>（4 层冠）</td><td>Surface Sampler 跑 <strong>4 次</strong>（每层一套密度）→ 4 个 Spawner 分别写给 L0/L1/L2/L3 → 顶层再接 <code>Difference</code> 节点，用 L3 的点位把 L0/L1 的点<strong>挖掉</strong>（冠下不再长阳生草）</td><td>L3 <span class="n">0.0022</span>｜L2 <span class="n">0.014</span>｜L1 <span class="n">0.09</span>｜L0 <span class="n">26</span>；<code>PathDistance&lt;4m</code> 时 L0/L1 密度 ×0.35</td></tr>
+<tr><td><code>PCG_Sub_Dune</code><br>（沙丘）</td><td>把采样点先过 <code>Attribute Math</code>：<code>SlopeFace = dot(Normal, WindDir)</code> → <code>Density Multiply</code>（迎风坡脚 ×2.2、背风坡 ×0.1、脊线 ×0）</td><td>WindDir <span class="n">(−0.79,0.61,0)</span>；<code>Slope 6–14°</code> 才长 <code>SM_Grass_Spinifex</code></td></tr>
+<tr><td><code>PCG_Sub_Moor</code><br>（沼泽）</td><td>接 <code>Get Spline</code>（栈道 7 条）→ <code>Create Surface From Spline</code> → <code>Distance to Spline</code> → <strong>1.2m 内硬删</strong>；枯木单独走一条 <code>Cluster</code> 图：先撒稀点当团中心（噪声 &gt;0.55），再每中心撒 6–14 株，Z 旋转随机 + Pitch 8–20°</td><td>团中心 <span class="n">0.00006/m²</span>，团半径 <span class="n">18–46m</span>，株距 <span class="n">4–9m</span></td></tr>
+<tr><td><code>PCG_Sub_Ash</code><br>（火山演替）</td><td>用 <code>Get Spline</code>（3 条熔岩流）+ <code>Get Actor</code>（火山口）算 <code>DistanceToLava</code> → <code>Curve Remap</code> 做密度梯度：<span class="n">0–120m → 0</span>；<span class="n">120–400m → 0.05</span>；<span class="n">400–1200m → 0.3</span>；<span class="n">1200–2600m → 1.0</span>；<span class="n">&gt;2600m → 0.6</span></td><td>曲线资产 <code>/Game/_World/PCG/Curve/Curve_AshDensity</code>；物种按距离换（苔→先锋草→火草→伤疤树）</td></tr>
+<tr><td><code>PCG_Road_Detail</code><br>（路肩）</td><td><code>Points From Spline</code>（沿 R1/R2，每 <span class="n">3m</span> 一点，双侧重 <span class="n">w/2+1m</span>）→ 撒碎石/路桩/车辙草 → 回头弯处强制放 <code>SM_Road_Marker_Stone</code></td><td>碎石 <span class="n">2.5/m</span>（沿里程）、路桩每 <span class="n">60m</span>、弯道标记 <span class="n">1</span> 个/弯</td></tr>
+<tr><td><code>PCG_River_Bank</code><br>（河岸）</td><td><code>Points From Spline</code>（<code>Spline_River_Main</code>，每 <span class="n">5m</span>）→ <code>Attribute Math</code> 算 <code>w = RiverWidth(s)</code>（§2.9 公式）→ 双侧偏移 <span class="n">w/2 + 1.5m</span> → 撒柳/杨/芦苇/倒木；<strong>内弯撒沙、外岸不撒</strong>（用曲率符号过滤）</td><td>柳 0.01/m²、倒木每 <span class="n">40m</span> 一株、浅滩芦苇 14/m²</td></tr>
+</tbody></table></div>
+
+<h3>9.3 PCG 性能配置（不设这些，16km 图会生成到天亮）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>设置项</th><th>取值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>Generation Trigger</code></td><td>Level Load + Dirty Only</td><td>不要 <code>Every Frame</code> / <code>On Camera Move</code></td></tr>
+<tr><td><code>Is Partitioned</code></td><td>✅ 开</td><td>配合 World Partition，只生成已加载 Cell，编辑期不炸内存</td></tr>
+<tr><td><code>Seed</code></td><td><strong>固定写死 20261121</strong></td><td>多人协作必须同种子，否则每人场景不一样、diff 全红</td></tr>
+<tr><td>生成期线程预算</td><td><code>PCG.MaxGenerateTimePerFrame = 4.0ms</code>（<code>DefaultEngine.ini</code>）</td><td>分帧生成，编辑器不失响应</td></tr>
+<tr><td>点数据落盘</td><td><code>Save Generated Data to Stable Cache</code> ✅</td><td>二次打开秒进；地形改了再手动 Invalidate</td></tr>
+<tr><td>HLOD</td><td>PCG 输出进 <code>HLOD Layer_High</code>（<span class="num">1.2km</span> 起，代理 <code>Merged Mesh</code>）</td><td>远景 70% 的植被由 HLOD 代理承担</td></tr>
+<tr><td>草的替代方案</td><td>近场 0–90m 用 <code>FoliageType</code>（引擎 Grass，GPU 驱动）；90m 外靠 <code>MI_Grass_Meadow_Rich</code> 的地表色 + Decal</td><td><strong>这是唯一能让草在 16km 图上跑动的组合</strong></td></tr>
+<tr><td>调试</td><td><code>PCGDebugVis</code> 只对正在调的那个子图开；生成前先 <code>Surface Sampler</code> 单节点 D 键看点分布</td><td>一次只调一层，别六层一起开 Debug</td></tr>
+</tbody></table></div>
+<div class="note ok"><b>PCG 与美术的边界（团队最容易吵的点）：</b>PCG 负责 <strong>90% 的重复撒点</strong>；手工负责 ① hero 构图（§8.3）、② 路径可读性（路两侧清草）、③ 玩法必需位（掩体、攀爬点、狙击位）。规则写进 <code>PCG_Curve_*</code> 与 <code>DataAsset_BiomeRules</code>，美术只调曲线不碰图 —— 这样改密度不用重连节点，也不用担心谁把图改坏了。</div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="s10">
+<h2><span class="n">10</span>性能 · 流送 · 光照 · 音效（大地图的隐形一半）</h2>
+
+<h3>10.1 World Partition 网格与 Data Layer</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th>配置</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>Cell Size</td><td class="num">25600 uu（256m）</td><td>16km ÷ 256m = 62.5 → <span class="num">63×63 ≈ 3969 格</span>；野外格 6–10MB、主城格 30–50MB，Loading Range 2.5 格时驻留 ≈ 2.2GB，安全<a class="ref" href="#src"><a class="ref" href="#src">[S7]</a></a></td></tr>
+<tr><td>Loading Range</td><td class="num">640 m（2.5 格）</td><td>骑马 28km/h 时 82 秒穿越，足够异步加载完成；<strong>若调低到 1.5 格会出现"树在面前长出来"</strong></td></tr>
+<tr><td>HLOD</td><td>3 级：<code>HLOD0 @600m</code>（简化网格 40%）→ <code>HLOD1 @1.8km</code>（合并 12%）→ <code>HLOD2 @5km</code>（地形贴合剪影 3%）</td><td>16km 图没有 HLOD 就是 20fps；植被在 HLOD0 就转 <code>MergedMesh</code>，不再逐实例画</td></tr>
+<tr><td>Data Layer</td><td><code>DL_Season_Winter</code>（湖面结冰 + 雪覆 + 枯草）·<code>DL_Weather_Rain</code>（湿地材质 + 泥泞贴花 + 水洼）·<code>DL_Volcano_Phase_A/B/C</code>（熔岩三态）·<code>DL_Quest_*</code>（任务临时物件）·<code>DL_Sandstorm</code></td><td>季节/天气/事件全部走 Data Layer 切换，<strong>不在运行时 Spawn/Destroy</strong>（那会卡帧）</td></tr>
+<tr><td>关卡流送剔除</td><td>城内部件标 <code>Always Loaded</code> 仅主塔与城墙；内部小件走 Cell</td><td>保证"从 12km 外能看见主塔"这条视觉锚永不消失</td></tr>
+</tbody></table></div>
+
+<h3>10.2 性能预算表（目标：Steam Deck 30fps / PS5 60fps / PC 4K 60fps 三档）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>项</th><th class="num">PC 高画质预算</th><th>手段</th></tr></thead>
+<tbody>
+<tr><td>地形三角形（屏内）</td><td class="num">≤ 260 万</td><td>Landscape LOD + <code>Collision LOD Bias 1</code> + Nanite Landscape；远处靠 RVT 而非加密网格</td></tr>
+<tr><td>Nanite 实例（屏内）</td><td class="num">≤ 1400 万三角形</td><td>岩石/建筑/崖壁全 Nanite；<code>Nanite MaxPixelsPerEdge 1.0</code></td></tr>
+<tr><td>植被实例（活跃）</td><td class="num">≤ 22 万</td><td>草 StartCull 35m；灌木 120m；乔木 400m；<code>Foliage Cull Distance Volume</code> 全局压一遍</td></tr>
+<tr><td>绘制调用</td><td class="num">≤ 2400</td><td>PCG 全走 ISMC/HISM；同材质合批；<code>r.MeshDrawCommands.DynamicInstancing 1</code></td></tr>
+<tr><td>纹理驻留</td><td class="num">≤ 3.2 GB</td><td>SVT 池 2048MB + RVT 池 12 层 512MB；地表贴图一律 <code>Virtual Texture Streaming</code> ✅</td></tr>
+<tr><td>材质采样器</td><td class="num">≤ 14（地形）/ ≤ 8（网格）</td><td>见 §5.1 硬约束；超限项拆 Decal</td></tr>
+<tr><td>光照</td><td class="num">1 定向 + 1 天光 + 局部</td><td>Lumen GI（<code>Final Gather</code> 质量 2）；<strong>动态点光源总数 ≤ 90</strong>（城内路灯只 400 盏挂光，其余用 <code>Emissive + Bloom</code> 骗）</td></tr>
+<tr><td>水体</td><td class="num">≤ 4 个 Water Body 同屏</td><td>湖 1 + 河段 2 + 沼泽 1；<code>WaterInfo</code> 与 <code>UnderwaterPostProcess</code> 只在近距开</td></tr>
+<tr><td>Niagara</td><td class="num">≤ 14 系统同屏</td><td>瀑布雾/沙暴/火山灰/蒸汽走 GPU 粒子 + <code>Scalability</code> 降档；<code>FixedBounds</code> 必设</td></tr>
+<tr><td>关卡蓝图 Tick</td><td class="num">≤ 40 个 Actors/s</td><td>熔岩脉动、鬼火、风向标全部 <code>Timer 0.1–0.3s</code>，禁 Tick；远处用 <code>Significance Manager</code> 降频</td></tr>
+</tbody></table></div>
+
+<h3>10.3 光照与后处理：11 区各自一条"色彩签名"</h3>
+<p>全区共用一套 <code>PPV_Global</code>（<code>Exposure 手动锁定 EV 12.5</code>，别用自动曝光，否则玩家进出洞窟会瞎），各区叠一个 <code>PostProcessVolume</code>（<code>Blend Radius 400m</code>，避免硬切）：</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>区</th><th>色温 / 白平衡</th><th>雾（<code>ExponentialHeightFog</code>）</th><th>特色</th></tr></thead>
+<tbody>
+<tr><td>CORE</td><td class="num">5600K，饱和 1.05</td><td>淡，<code>Density 0.008</code></td><td><code>Bloom 0.7</code>，黄金时段侧光打在砂岩上</td></tr>
+<tr><td>WHITEFANG</td><td class="num">8200K 冷，饱和 0.85</td><td><code>Density 0.02</code>，<code>Scattering 0.9</code> 蓝</td><td>风吹雪 <code>Niagara_BlowingSnow</code>，雪面 <code>Specular 0.35</code> 耀斑</td></tr>
+<tr><td>REDROCK / OCHRE</td><td class="num">4800K 暖，饱和 1.15</td><td><code>Density 0.014</code> 土黄</td><td>正午硬阴影，<code>Contrast 1.12</code>，热浪 <code>Refraction</code> 贴地</td></tr>
+<tr><td>GOLDSEA</td><td class="num">4200K，饱和 1.2</td><td>沙暴时 <code>Density 0.09</code>，<code>Inscatter</code> 橙</td><td>能见度压到 25m；<code>LensFlare</code> 强化</td></tr>
+<tr><td>VERDANT</td><td class="num">6000K，饱和 1.1</td><td><code>Density 0.012</code></td><td>云影流动（<code>Light Dir</code> 微动 + <code>Cloud Shadow</code> 贴图）</td></tr>
+<tr><td>MIRROR</td><td class="num">6500K</td><td>晨雾贴水 <code>Height 12m</code></td><td>水面反射 <code>SSR + Reflection Capture</code> 双保，倒影是这里的唯一主角</td></tr>
+<tr><td>THUNDER</td><td class="num">7000K 偏绿，饱和 0.95</td><td><code>Density 0.05</code>，绿雾</td><td>冠层透光 <code>LightShaft 3.2</code>；雷雨时 <code>Flash Light</code> 0.06s 闪白</td></tr>
+<tr><td>MOOR</td><td class="num">6800K 去饱和 0.6</td><td><strong>贴地雾 0–4m，<code>Density 0.06</code></strong></td><td><code>Vignette 0.35</code> + 轻微 <code>Chromatic Aberration</code>，恐惧感全靠这一条</td></tr>
+<tr><td>EMBER</td><td class="num">自发光主导，<code>Exposure Bias −0.8</code></td><td>灰霾 <code>Density 0.04</code> 褐</td><td>熔岩 <code>Emissive 22–40</code> Drive 点光 + <code>Bloom 1.8</code>；<code>ColorGrading</code> 阴影偏青紫（对比橙）</td></tr>
+</tbody></table></div>
+
+<h3>10.4 音频（开放世界的"第二张地图"）</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>层</th><th>实现</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>区域氛围床</td><td><code>AMB_Biome_*</code> + <code>Audio Volume</code>（<code>Blend Radius 300m</code>）</td><td>雪山风啸 / 峡谷风鸣（窄管共鸣）/ 荒漠低频空响 / 沙海沙粒 / 丛林虫蛙 + 远处猴叫 / 沼泽水泡 + 虫鸣稀疏 / 火山地鸣 + 爆裂 / 湖面水拍 + 水鸟</td></tr>
+<tr><td>点声源</td><td><code>AMB_Loop_*</code>，<code>Attenuation</code> 按 importance 分 3 档</td><td>瀑布（3km 可闻，<strong>丛林导航靠它</strong>）、磨坊、闸门、喷气孔、栈道吱呀、城市场景声（叫卖/钟/铁匠）</td></tr>
+<tr><td>音乐</td><td><code>Music Zone</code> + 强度参数驱动</td><td>城内温暖主题；野外弦乐稀疏；接近火山用低频脉冲；沼泽用失衡音程；战斗无缝叠加层</td></tr>
+<tr><td>优化</td><td><code>Max Concurrent Sounds 48</code>、<code>Virtualize</code> 开、远处点声源 <code>Priority 低</code> 自动虚拟化</td><td>16km 图音源极多， virtualization 不开会直接吃掉音频线程</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s11">
+<h2><span class="n">11</span>落地里程碑（人日估算，6 人团队约 14 周）</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>阶段</th><th>交付物</th><th class="num">人日</th><th>验收标准（可量化）</th></tr></thead>
+<tbody>
+<tr><td>P0 地基</td><td>工程模板、目录骨架、World Partition 参数、Landscape 8129²、高度图脚本 v1、14 层主材质骨架</td><td class="num">18</td><td>打开工程 60s 内进关卡；全图跑一遍无地形接缝、无 LOD 跳变</td></tr>
+<tr><td>P1 灰盒世界</td><td>11 区高程 + 8 条干道 + 长河样条 + 湖体 + 城台灰盒（Box 代替建筑）</td><td class="num">26</td><td>骑马从城到最远区 ≤25min；无一处坡度超设计上限；河水零穿地</td></tr>
+<tr><td>P2 材质层</td><td>14 层实例 + 3 张 Mask + RVT + 熔岩/冰/水三支特殊材质</td><td class="num">34</td><td>任意位置材质采样器 ≤14；<code>Shader Complexity</code> 视图无红区；雪线/沙纹 30m 外仍可读</td></tr>
+<tr><td>P3 王城</td><td>城台、城墙 12 塔 4 门、7 街区、680 栋建筑、路网贴花、夜晚灯光</td><td class="num">62</td><td>城内 60fps（PS5）；从 12km 外主塔剪影清晰；无重复建筑肉眼可辨</td></tr>
+<tr><td>P4 六条 PCG 子图</td><td>§9 全部子图 + 路/河 detail 图 + FoliageType 全套 + 固定 Seed</td><td class="num">40</td><td>全图生成 &lt;25min；二次打开 &lt;60s；草同屏 22 万时 55fps+；两人机器生成结果逐点一致</td></tr>
+<tr><td>P5 区域精修</td><td>11 区 hero 位、地标、叙事碎片、洞穴内部、栈道/索道/渡口交互</td><td class="num">70</td><td>每区 ≥3 个可拍照构图点；≥1 个唯一玩法动词；每区 3km 外剪影可辨认</td></tr>
+<tr><td>P6 光照音效</td><td>9 套 PPV、昼夜、季节/天气 Data Layer、氛围床与点声源</td><td class="num">30</td><td>11 区色彩签名盲测可分辨；音频并发峰值 &lt;48</td></tr>
+<tr><td>P7 性能与流式</td><td>HLOD 三级、剔除距离全量调、<code>Scalability</code> 三档、内存剖析</td><td class="num">28</td><td>Steam Deck 1080p 30fps 稳定；驻留内存 ≤3.5GB；启动到可玩 &lt;40s</td></tr>
+<tr><td>P8 内容验收</td><td>§13 校验清单全跑、飞行巡检、穿模/浮空/接缝修</td><td class="num">22</td><td>清单 42 项全部 ✅；连续飞行巡检 40min 零阻断性缺陷</td></tr>
+<tr><td colspan="2"><strong>合计</strong></td><td class="num"><strong>≈330 人日</strong></td><td>6 人（2 地形/材质、2 场景、1 技术美术/PCG、1 灯光音效）约 <strong>14–16 周</strong>；若只做灰盒+材质 demo，P0–P2 共 78 人日 ≈ 4 周</td></tr>
+</tbody></table></div>
+<div class="note"><b>裁剪顺序（时间不够时按这个顺序砍，别乱砍）：</b>
+① 外环 R=6.2km 越野环线 → ② 沙漠星状沙丘减到 2 座 → ③ 沼泽栈道断口从 3 处减到 1 处 → ④ 丛林 L1 灌木密度 ×0.6 → ⑤ 火山熔岩三态改两态 → ⑥ 城内建筑从 680 减到 420（用 Kit 重排）。
+<strong>绝对不能砍的三样</strong>：主塔视觉锚、雪线自动分层、栈道/索道/渡口这三类"过法"—— 砍了它们，11 个区会退化成 11 张换皮贴图，16km 就白做了。</div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section id="s12">
+<h2><span class="n">12</span>完整 AI 构建提示词库（可直接投喂 Claude / GPT / Midjourney / SD）</h2>
+<p>用法：<strong>PROMPT-0 是总纲</strong>，先投它拿到整体方案；然后按当前在做的事，把对应模块提示词<strong>连同本文档前面的表格</strong>一起投进去。所有提示词都写死了坐标、尺寸、路径，模型不需要猜，输出可直接落地。花括号 <code>{ }</code> 是待填变量。</p>
+
+<h3>12.0 PROMPT-0 · 总纲（一次生成整份世界构建方案）</h3>
+<pre class="ai"><button class="cop" onclick="cp(this)">复制</button><span class="c"># 角色</span>
+你是资深开放世界关卡总监 + 技术美术，熟悉 Unreal Engine 5.4+ 的 Landscape / World Partition /
+PCG / Lumen / Nanite / Water 系统，做过 3A 开放世界地形管线。
+
+<span class="c"># 任务</span>
+为一款第三人称奇幻动作 RPG 设计一张 <span class="n">16km × 16km</span> 的 UE5 大地图，输出一份可直接进入生产的
+构建方案。中央必须是巨大的王城，四周包含雪山、草地、荒漠、沙漠、湖泊、峡谷、河流、火山、
+沼泽、丛林、平原共 11 类地形。
+
+<span class="c"># 硬约束（违反任何一条即失败）</span>
+1. 单位统一用<strong>米</strong>，并注明 UE 中需 ×100 转为 uu；原点 (0,0) = 王城主堡塔尖基座。
+2. 每个分区必须给出：极坐标范围 (R km, φ 度，φ 以 +Y 北为 0° 顺时针)、中心坐标 (X,Y)、
+   面积 km²、占地百分比、高程区间 (Z 米)、坡度分档、3 个以上关键坐标桩。
+3. 连通必须给出：路网三级规格（宽度/最大坡度/转弯半径/总里程）、逐条路线的控制点坐标序列、
+   以及可用代码实现的路径生成公式（含弯道超高、坡度超限自动改线）。
+4. 河流必须按里程分段给性格：河宽/水深/流速三列数值 + 解析公式 + 蛇曲中线公式。
+5. 材质必须给：<span class="n">14</span> 层以内的 LandscapeLayerBlend 层序表（含 Blend Type 与驱动方式）、
+   每个材质的资产路径（/Game/_World/Material/MA_ 或 MI_ 开头）、关键参数数值、节点级
+   实现伪代码（至少覆盖熔岩壳自发光与沙丘波纹各向异性粗糙度两例）。
+6. 静态网格必须给：资产路径 /Game/_World/Mesh/SM_&lt;类别&gt;_&lt;名称&gt;_&lt;变体&gt;、尺寸、数量、
+   碰撞类型、LOD/剔除距离、是否 Nanite / ISMC / HLOD。
+7. 植被必须按「分区 × 层（地被/灌木/下木/冠层）」给：模型路径、密度（/m²）、立地规则
+   （坡度/海拔/湿度/朝向/距水/距路）、缩放范围、剔除距离。密度必须分档跳变，
+   禁止全图一个密度值。
+8. PCG 必须给节点级图：Get Landscape Data → Attribute Partition → 各 Biome 子图 →
+   Surface Sampler / Projection / Density Filter / Distance Filter / Slope Filter /
+   Transform Points / Self Pruning / Static Mesh Spawner，逐节点写出参数值，
+   并说明 4 条专用子图（丛林四层冠、沙丘迎风坡、沼泽枯木团簇、火山距离梯度）的差异。
+9. 必须给性能预算表（三角形、实例数、DrawCall、纹理驻留、采样器、动态光源、同屏 Niagara）、
+   World Partition Cell Size 与 Loading Range、HLOD 三级距离、Data Layer 清单。
+10. 必须给里程碑人日表与"按优先级裁剪顺序"。
+
+<span class="c"># 设计原则（必须贯彻，不要只罗列地形）</span>
+- 同心四环：城 → 农田带 → 丘陵野地 → 险地；坡度与海拔驱动生态，不手工刷边界。
+- 方位语义：北苦寒 / 东湿瘴 / 南燥热 / 西干旱，让王城成为气候十字路口。
+- 每个区域的"唯一玩法动词"不得重复（攀爬 / 垂直跳跃 / 路径悖论 / 缺水 / 限时事件 …）。
+- 王城主塔必须在 12km 外仍可见，作为全图唯一视觉锚与免费导航。
+- 反对"换皮草地"：每区必须有 3km 外可辨认的剪影符号。
+
+<span class="c"># 输出格式</span>
+Markdown，含：① 世界拓扑俯视示意图（SVG 或 ASCII）② 分区极坐标总表
+③ 逐区详尽规格（尺寸/高程/坐标/内容密度/材质/网格/植被/玩法）
+④ 高程合成与坡度/湿度/温度场公式 ⑤ 路网与路径公式 ⑥ 材质层序与自建材质清单
+⑦ 网格资产表 ⑧ 植被配方表 ⑨ PCG 节点图 ⑩ 性能与流送 ⑪ 里程碑
+⑫ 校验清单。中文输出，数值一律给具体数字，禁止"适中""适量""若干"这类词。
+</pre>
+
+<h3>12.1 PROMPT-1 · 地形与高程生成</h3>
+<pre class="ai"><button class="cop" onclick="cp(this)">复制</button><span class="c"># 上下文</span>
+UE5.4，Landscape 8129×8129 quads，Scale (200,200,400)，即 16km×16km、Z 量程 ±1020m，
+原点=王城。分区（极坐标 R km / φ 度，φ 以 +Y 为 0° 顺时针）：
+雪山 R4.6-8.0 φ300-70（主脊沿 y=+5.8~6.6km，7 峰，主峰 (−0.6,+6.4,+960)）；
+峡谷 R3.4-6.6 φ232-300（主峡深 180m、谷底宽 40-90m、壁 74-88°，中线 7 个控制点）；
+荒漠 R2.7-6.4 φ252-330（3 座 mesa，顶面 +210/+246/+178m）；
+沙漠 R4.6-7.9 φ168-252（横向沙丘高 24-46m 间距 180-260m、星状丘 4 座高 60-88m，
+  风向 217°，迎风坡 8-12°、背风 30-34°）；
+湖群 R2.6-5.2 φ18-96（主湖长轴 2.1km 短轴 1.2km 深 48m，水面 Z=+12）；
+沼泽 R3.2-6.4 φ72-132（盆状，Z −14~+22）；
+丛林 R3.4-7.0 φ48-108（三级台地 +120/+260/+420m）；
+火山 R5.4-7.9 φ122-186（锥底径 4.6km 高 780m，破火山口 Ø820m 深 240m）；
+草地 R1.7-4.6 φ150-245（Z +34~+180，长波起伏波长 400-900m）；
+农田带 R0.85-1.7（坡度 &lt;3°，Z +18~+30）。
+
+<span class="c"># 任务</span>
+写一份 Python（numpy + scipy）高度图生成脚本，输出 4096×4096 16bit PNG，要求：
+1. 用 ridged-multifractal 噪声做雪山主脊（octaves=6, lacunarity=2.03, gain=0.48,
+   折叠后 ^2.2 收紧脊线），高斯型 dome 函数叠加 7 座峰与火山锥（火山 k=1.9，
+   破火山口用负 dome）。
+2. 峡谷用「到折线距离」的高斯下切：h -= 200*exp(-(d/0.16)²)，d 单位 km。
+3. 沙丘用沿风向的非对称波（迎风缓 10°/背风陡 32°），振幅被低频噪声揉弯，禁止直线波纹。
+4. 台地与丛林用 step_quantize(fbm, levels=3) 做真实台阶，侧壁自然落到 60-110m。
+5. 必须包含水力侵蚀（24 次迭代，rain 0.55，k_erode 0.32，k_deposit 0.22）与
+   热风化坍塌（talus 34°，8 passes）保证坡度不超休止角。
+6. R&gt;7.7km 平滑抬升至 +900m 形成不可逾越的边界山墙；R&lt;0.85km 保持城台平坦。
+7. 同时导出三张 2048×2048 单通道 mask：T_Mask_Height（归一海拔）、
+   T_Mask_Slope（五档 0-5/5-18/18-30/30-55/&gt;55 度）、
+   T_Mask_MoistTemp（湿度：东湿+南燥+低地积水×雪山雨影；温度：22 − 0.0065*h
+   − 4*(y/8) + 火山热 + 沙海热），这三张图要同时被地形材质和 PCG 复用。
+8. 脚本要能一键重跑（&lt;60s），参数集中在文件头 Config 区，附中文注释。
+
+<span class="c"># 输出</span>
+完整可运行代码 + 每个函数的参数含义 + 导入 UE 的 Landscape 设置清单
+（Section/Component/Scale/Z 偏移/Collision LOD Bias）。
+</pre>
+
+<h3>12.2 PROMPT-2 · 地形材质与自动分层</h3>
+<pre class="ai"><button class="cop" onclick="cp(this)">复制</button><span class="c"># 上下文</span>
+UE5 地形主材质 /Game/_World/Material/MA_Landscape_Master，14 层 LandscapeLayerBlend，
+已开 Virtual Texture 与 Adaptable RVT，采样器预算严格 ≤14。三张控制图：
+T_Mask_Height / T_Mask_Slope / T_Mask_MoistTemp（各 2048² 单通道），
+雪线 620m，风向 (–0.79, 0.61)。
+
+<span class="c"># 任务</span>
+给出这个主材质的完整材质图设计（节点 → 连线 → 参数，用伪代码 + 节点清单表达），要求：
+1. 层序自下而上：Bedrock_Granite(Weight) → Soil_Loam(Height) → Grass_Meadow(Height) →
+   Grass_Alpine(Height) → Scree_Loose(Height) → Rock_Sandstone_Layered(Height) →
+   Rock_Basalt_Columnar(Height) → Sand_Dune_Ripple(Height) → Desert_Gravel_Armor(Height)
+   → Peat_Saturated(Alpha) → Ash_Fall_Drift(Alpha) → Road_Aggregate(Alpha) →
+   Ice_Glacial(Height) → Snow_WindCrust(Height + PixelDepthOffset)。
+   说明每层为什么用这个 Blend Type，并解释"薄覆盖层才用 Alpha"的理由。
+2. 自动层逻辑：雪用 height 阈值 + 90m 过渡 + 迎风坡吹薄（dot(N, WindDir)）；
+   碎石层由坡度 18-34° 自动升权；沙纹层由沙漠椭圆 mask × 坡度&lt;30° 控制；
+   砂岩三色层理用 WorldPosition.Z 驱动、周期 8-22m、噪声扰动层界、Blend 0.06 出锐利层线。
+3. 写出两个子图的节点级实现：
+   A. 熔岩壳：Voronoi 龟裂（cells=6，smoothstep 0.02→0.10）+ Blackbody 色温
+      （核心 1400K / 边缘 720K）+ 时间脉动 + FlowMap 流动 + WPO 鼓泡（近 60m 才开）
+      + Roughness 缝内 0.25 / 壳面 0.92。
+   B. 沙丘波纹：世界对齐三平面，大波 12m（PerlinWarp 揉弯）+ 中波 1.8m（正弦）
+      + 微粒 0.15m，法线用 BlendAngleCorrectedNormals 叠加；
+      Roughness 迎风 0.62 / 背风 0.88，BaseColor 同向偏浅，乘 MF_MacroVariation
+      （三频噪声 0.004/0.02/0.11，色差 0.92-1.06）破 km 级重复。
+4. 给出 MF_BiomeMask / MF_SlopeBlend / MF_Triplanar / MF_Wetness / MF_MacroVariation
+   五个材质函数的输入输出与内部节点。
+5. 给出 RVT 配置（页表 2048、12 层、场景 RVT Volume 覆盖范围与优先级）与
+   "哪些东西必须移到 Decal 而不能进 Layer Blend"的判据。
+6. 列出 Shader Complexity 优化清单：Shared:Wrap 采样器、法线打包
+   (Roughness/Height/AO 进一张)、StaticSwitch 关掉未用特性、避免 Lerp 长链。
+
+<span class="c"># 输出</span>
+节点清单表（节点类型 / 关键参数 / 上游→下游）+ 伪代码 + 采样器预算核算表 + 常见翻车点 5 条。
+</pre>
+
+<h3>12.3 PROMPT-3 · PCG 植被全图生成</h3>
+<pre class="ai"><button class="cop" onclick="cp(this)">复制</button><span class="c"># 上下文</span>
+UE5 PCG 插件，16 个 PCG Volume 各覆盖 4km×4km，Is Partitioned 开启，Seed 固定 20261121。
+Landscape 已提供 Height / Slope / LayerWeights，另有 T_Mask_MoistTemp 与
+道路样条数组（R1 宽 9m / R2 宽 4.5m）、河流样条 Spline_River_Main、3 条熔岩流样条、
+7 条沼泽栈道样条。植被总量预算：草 1420 万、灌木 380 万、乔木 42 万实例。
+
+<span class="c"># 任务</span>
+设计主图 PCG_Master_Biome 与 6 条子图（Meadow / Scrub / Dune / Jungle / Moor / Ash /
+Alpine / Snow）的完整节点图，逐节点给参数：
+1. 主图：Get Landscape Data → Attribute Partition（按 BiomeID 分 11 组）→ 各子图；
+   共用一批 Surface Sampler 点（PointsPerSqm 0.004，Extents 50，Looseness 0.85）
+   避免各子图重复采样，说明这么做省多少生成时间。
+2. 通用链：Projection(Project to Landscape，法线写 $Rotation) →
+   Density Filter(读 T_Mask_Density 做团簇) → Distance Filter(排除道路 ±(w/2+1.5m)、
+   水体 ±3m、建筑 Bounds×1.4、城村 Volume) → Slope Filter(每子图各自区间) →
+   Transform Points(Rot.Z 0-360，Scale 按物种范围，Align to Normal 0.35) →
+   Self Pruning(半径=冠幅×0.9) → Static Mesh Spawner(权重表 + FoliageType Override +
+   Cull Distance + NoCollision)。
+3. 四条专用子图的差异实现：
+   - Jungle 四层冠：采样 4 次，L3(0.0022) 的点用 Difference 节点挖掉 L0/L1 的点
+     （冠下不长阳生草）；路径 4m 内密度 ×0.35；超冠木 7 株手工点位优先覆盖。
+   - Dune：Attribute Math 算 SlopeFace=dot(N, WindDir)，迎风坡脚 ×2.2、
+     背风坡 ×0.1、脊线 ×0；Spinifex 只长 Slope 6-14°。
+   - Moor：栈道样条 Create Surface → Distance 1.2m 内硬删；枯木走 Cluster 图
+     （团中心噪声&gt;0.55，团半径 18-46m，株距 4-9m，Pitch 8-20°，无冠模型）。
+   - Ash：DistanceToSpline(熔岩流) + 到火山口距离 → Curve Remap 密度梯度
+     （0-120m→0，120-400→0.05，400-1200→0.3，1200-2600→1.0，>2600→0.6），
+     按距离换物种（苔→先锋草→火草→伤疤树）。
+4. 给每条链的调试方法：单节点 D 键看点分布、一次只开一层 Debug、
+   Invalidate/Stable Cache 策略、分帧预算 PCG.MaxGenerateTimePerFrame=4.0ms。
+5. 给出"PCG 与手工的边界"清单：哪些必须手工摆（hero 构图、路径可读性、
+   玩法必需位），哪些交给 PCG。
+6. 给出三档平台降级方案（PC / PS5 / Steam Deck）的密度与剔除距离对照表。
+
+<span class="c"># 输出</span>
+节点图（文本树形）+ 每节点参数表 + 各子图密度/过滤对照表 + 生成耗时预估 + 性能账。
+</pre>
+
+<h3>12.4 PROMPT-4 · 路网与连通生成</h3>
+<pre class="ai"><button class="cop" onclick="cp(this)">复制</button><span class="c"># 上下文</span>
+王城外径 Ø1700m，四门在 (0,±850)、(±850,0)。8 条放射干道 R1（宽 9m，最大坡 8°，
+转弯半径 ≥35m）、内环 R=2.66km（16.7km）、外环 R=6.2km（34km）、
+R2 支路宽 4.5m 坡 ≤14°、R3 小径宽 1.2-2m 坡 ≤26°。总里程约 212km。
+
+<span class="c"># 任务</span>
+1. 为 8 条放射干道各给出完整控制点序列（起点城门 → 终点区入口，含高程 Z），
+   要求沿路高程单调可走、无 &gt;8° 坡段，并标出必须插回头弯的位置与半径。
+2. 给出路面条带生成算法：每 4m 一截面、横向 7 采样点、宽度按 R1Mask 插值 4.5→9m、
+   弯道超高 bank = clamp(-Curvature*v²/g, ±0.08)、贴地 +12cm 防 Z-fighting、
+   路肩下沉 0.25m 并混碎石材质过渡。
+3. 给出坡度超限自动改线逻辑（插 Hairpin，半径 max(12, w*3.5)，弯前 20m 放路桩）。
+4. 给出"过法"设计：雪山之字坡道（长 4.8km，均坡 14°，最陡 26°，每 120m 避难屋）、
+   峡谷岩桥与绳索段、沼泽栈道 4.2km（宽 1.8m，高出水面 0.9m，桩每 3.6m，
+   故意断 3 处逼迫游泳或绕行 600m）、丛林树冠栈道、索道 1.5km、渡口与船线。
+5. 给出通行预算表：步行 5.4、马上干道 28、马越野 14、马车 11、船 18(顺流 24) km/h，
+   算出城→各区的最小耗时，并论证"15 分钟内必到下一 biome"这条节奏是否成立；
+   若不成立给出调整方案（改 Scale 或改路网拓扑）。
+6. 输出路网样条资产清单（/Game/_World/Spline/Spline_Road_R1_01 …）与
+   PCGExclusionSplines 引用方式。
+
+<span class="c"># 输出</span>
+逐条路线的坐标表 + 生成伪代码 + 坡度剖面校核表 + 节奏论证。
+</pre>
+
+<h3>12.5 PROMPT-5 · 单区域美术细化（以火山为例，替换 { } 复用 11 次）</h3>
+<pre class="ai"><button class="cop" onclick="cp(this)">复制</button><span class="c"># 任务</span>
+细化 UE5 大地图中的 <span class="n">{EMBER 烬火火山}</span> 区域，让它达到"3km 外一眼认出、进去能玩 40 分钟"
+的水准。区域规格（不可改）：极坐标 R5.4-7.9km φ122-186°，锥底径 Ø4.6km、高 780m、
+锥坡 18-24°，破火山口 Ø820m 深 240m，内熔岩湖 Ø380m（壳面 720K / 裂缝 1350K），
+3 条熔岩流宽 60-180m 长 1.2-2.6m 厚 8-20m，下风向 217° 铺 2.8km 火山灰毯。
+
+<span class="c"># 请输出</span>
+1. <strong>构图</strong>：3 个远眺机位（坐标 + 朝向 + 视野内应出现的元素），
+   5 个可拍照 hero 位（坐标、前景/中景/远景分层、光线时刻）。
+2. <strong>地标</strong>：观测站废墟 (+4.95,−4.35,+486)、黑曜石峡谷 (+5.40,−6.20) 长 700m、
+   硫磺喷气孔群 (+3.55,−5.85) 14 个 —— 给出每个的 mesh 组合方案
+   （路径 /Game/_World/Mesh/SM_*，数量、尺寸、旋转、随机种子），
+   要求"由 5-8 个基础件组合出 20 种不同外观"，禁止复制粘贴。
+3. <strong>路线</strong>：上山 2 条（安全坡道均坡 ≤14° / 险道需绳索）、下山 1 条熔岩管隧道
+   （长 520m，含 3 个段落节奏：狭窄—开阔洞厅—坠落出口），逐段给坐标与长度。
+4. <strong>材质</strong>：活熔岩 / 冷壳 / 玄武岩柱节理 / 黑曜石镜面 / 火山灰毯 五种，
+   给 MI_ 路径与参数数值（EmissiveMul、FlowSpeed、Roughness、Voronoi 尺度、
+   ClearCoat），并说明熔岩与灰毯交界如何过渡不出现硬边。
+5. <strong>植被演替</strong>：按到熔岩距离分 4 圈（0-400m 零、400-1200m 耐火苔、
+   1200-2200m 先锋草本+火草、2200m+ 伤疤树），给密度与 PCG 过滤表达式。
+6. <strong>玩法与事件</strong>：熔岩推进事件三态（预告/活跃/冷却，Data Layer 切换、
+   每 12 分钟改流路）、热伤害体积参数（每秒伤害、护甲减免、安全窗口）、
+   可采集物（火山玻璃，只在冷却态出现，坐标 6 处）。
+7. <strong>视听</strong>：点光源亮度曲线（8000→22000 流明，脉动周期）、
+   ExponentialHeightFog 局部参数、Niagara（灰烬上升、喷气柱、热扭曲）、
+   音频（地鸣低频 40Hz、爆裂随机间隔 8-20s、越靠近越闷）。
+8. <strong>性能</strong>：本区同屏预算（Nanite 三角形、植被实例、动态光源 ≤12、
+   Niagara ≤5），以及从 8km 外看过来时启用哪一级 HLOD。
+
+<span class="c"># 风格</span>
+写实的、地质学上说得通的火山（参考埃特纳/冰岛 Fagradalsfjall），
+不要卡通熔岩；色调以黑灰 + 橙红为主，阴影偏青紫形成冷暖对比。中文输出，全部给具体数值。
+</pre>
+
+<h3>12.6 PROMPT-6 · 概念图 / 参考图生成（MJ v7 / SDXL 通用）</h3>
+<pre class="ai"><button class="cop" onclick="cp(this)">复制</button><span class="c">=== A. 全图俯瞰（世界地图感）===</button>
+top-down aerial view of a 16x16 km fantasy open world, a gigantic walled medieval
+capital city exactly at the center, twelve-sided defensive wall with four monumental
+gatehouses, a huge cathedral spire and one colossal castle keep towering above
+the skyline; concentric rings around the city: tilled farmland and vineyard terraces,
+then rolling grassy steppe with scattered oaks; four cardinal biomes — glittering
+snow-covered mountain range with glaciers to the north, dark tropical rainforest
+with a stepped mesa and waterfalls to the east, a volcanic cone with glowing lava
+flows and an ash plain to the southeast, pale sand dunes and salt flats with a
+green oasis to the southwest, a red sandstone canyon with natural rock bridges to
+the northwest, a black cypress swamp with fog to the east, a deep blue glacial lake
+with pine forest to the northeast; a wide braided river winding from the glaciers
+through the lake, through the city, meandering into the swamp; stone roads
+radiating from the city gates, a ring road; realistic satellite-photography look,
+late afternoon golden light, long shadows, volumetric haze, ultra detailed,
+geologically plausible erosion, 8k, no text, no UI
+
+<span class="c">=== B. 王城主塔仰视（视觉锚）===</button>
+low angle view, a colossal medieval castle keep 600 meters tall, pale limestone and
+sandstone masonry, gothic buttresses, bronze roof, standing on a raised citadel
+terrace 42 meters above the city, a walled city of dense gabled slate roofs
+spreading 1.7 km around it, twelve-sided curtain wall 24 meters high with towers,
+a wide river with stone arch bridges and a canal entering the city, market square
+with crowds below, golden hour side light, atmospheric perspective, dust motes,
+photorealistic, Unreal Engine 5 render, Lumen global illumination, Nanite detail,
+cinematic wide angle 24mm, no text
+
+<span class="c">=== C. 雪山—湖群（北）===</button>
+alpine valley, jagged granitic snow ridge with seven peaks, wind-packed snow crust
+on windward slopes, blue glacial ice with crevasses, a valley glacier ending in a
+boulder moraine, three clear glacial lakes with pine forest growing right to the
+waterline, fallen logs in the water, calm mirror reflection, cold 8200K light,
+thin blowing snow, photoreal, UE5, 35mm
+
+<span class="c">=== D. 赤岩峡谷（西北）===</button>
+180 meter deep red sandstone canyon, striated layers of rust-red, ochre and pale
+cream bands 8 to 22 meters thick, near-vertical 80 degree walls with vertical
+erosion streaks, a dry wash on the floor, a natural rock arch 30 meters span high
+above, late morning hard sun, deep shadow, dust haze, a single twisted juniper on
+the rim for scale, photorealistic, UE5 Nanite, 24mm
+
+<span class="c">=== E. 沙海（西南）===</button>
+endless sand sea, transverse dunes 40 meters high spaced 200 meters apart, long
+gentle windward slopes and steep 32 degree slip faces, star dunes as landmarks,
+ripple texture in the sand, sparse spinifex tufts only at dune toes, a small palm
+oasis far below with a single leaning palm in the foreground, a half-buried temple
+column and a sand-stranded wooden ship hull, blazing noon, heat refraction shimmer,
+big sky, photoreal, UE5, anamorphic
+
+<span class="c">=== F. 墨瘴沼泽（东）===</button>
+blackwater swamp, still tea-colored water, 1800 bleached dead trees standing
+leaning 8 to 20 degrees out of the water with no canopy, bald cypresses with knee
+roots, floating peat islands, boardwalk on rotting piles disappearing into fog,
+ground fog only 4 meters thick, a half-sunken bell tower showing 14 meters of
+spire, desaturated green-grey palette, vignette, ominous, photoreal, UE5, 35mm
+
+<span class="c">=== G. 雷鸣丛林（东）===</button>
+tropical rainforest with four vertical layers, emergent ceiba trees 60 meters tall
+as landmarks, closed canopy 30 meters up with no sky visible, huge buttress roots,
+hanging lianas, orchids and bromeliads on trunks, a 38 meter waterfall dropping
+over a basalt terrace, light shafts through the canopy onto leaf litter, humid
+green haze, rain beginning, photoreal, UE5 Lumen, 24mm
+
+<span class="c">=== H. 烬火火山（东南）===</button>
+a 780 meter stratovolcano, 18-24 degree slopes, a 800 meter summit crater with a
+glowing lava lake, crust at dull red 720K and fissures at bright orange 1350K,
+three lava tongues 100 meters wide pouring down the flank over black cooled crust,
+hexagonal basalt columns, fumarole steam jets, a 2.8 km ash plain downwind, a few
+orange fireweed flowers in the foreground, observation post ruins on the ridge,
+dark ash-grey sky, strong orange bounce light, photoreal, UE5, 24mm
+
+<span class="c">=== 通用负面词 ===</button>
+text, watermark, UI, minimap, cartoon, stylized, low poly, oversaturated neon,
+floating rocks, impossible geometry, blurry, jpg artifacts
+</pre>
+<div class="note"><b>概念图用法：</b>A 图定世界感（给团队和甲方看的那一张），B–H 七张是<strong>各区的"色彩签名"基准</strong>，挂在美术工位上当色卡。MJ 加 <code>--ar 16:9 --style raw --v 7</code>，SDXL 建议配 <code>Juggernaut XL / RealVisXL</code> + <code>ControlNet depth</code>（用 UE 里截的灰盒深度图做引导，出来的构图能和实际场景对齐）。</div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section id="s13">
+<h2><span class="n">13</span>校验清单与已知风险</h2>
+
+<h3>13.1 发布前 42 项自检（勾不完不许进 P8）</h3>
+<div class="grid2">
+<div class="card"><h5>地形与材质（10）</h5>
+<p>
+☐ 全图飞行巡检 40 分钟，零地形裂缝 / 零 LOD 跳变<br>
+☐ 11 区交界无"台阶缝"，过渡带 ≥60m<br>
+☐ 雪线 620m 处过渡带 90m，无硬边<br>
+☐ 沙丘背风坡全部 ≤34°（休止角）<br>
+☐ 峡谷壁 ≥70° 处已由 SM_Cliff 网格接管<br>
+☐ 熔岩/水体与地形交界无缝、无 Z-fighting<br>
+☐ 全图材质采样器 ≤14（Shader Complexity 无红区）<br>
+☐ 4K 贴图无 km 级重复（MacroVariation 已生效）<br>
+☐ RVT 页无闪烁，快速移动时无黑块<br>
+☐ 地形碰撞 LOD Bias=1，远端不参与物理
+</p></div>
+<div class="card"><h5>水文与连通（8）</h5>
+<p>
+☐ 河面零穿地、零断流（含雨季/旱季两态）<br>
+☐ 河岸堤高始终高于水面 ≥1.2m<br>
+☐ 瀑布跌水无漏光、水雾体积不穿墙<br>
+☐ 8 条干道逐段坡度 ≤8°，回头弯有路桩<br>
+☐ 栈道/索道/渡口/攀爬点全部可完成通关<br>
+☐ 沼泽 3 处断口可绕行，无软锁<br>
+☐ 从任意区回城路径 ≥2 条（不唯一）<br>
+☐ 骑马城→最远区 ≤25min（实测非估算）
+</p></div>
+<div class="card"><h5>植被与 PCG（8）</h5>
+<p>
+☐ 道路中线 ±(w/2+1.5m) 植被清零<br>
+☐ 建筑 Bounds×1.4 内无穿模植被<br>
+☐ 乔冠之间无互穿（Self Pruning 已生效）<br>
+☐ 雪线以上零植被、熔岩 120m 内零植被<br>
+☐ 草 StartCull 35m 已生效（远看不"糊一片"）<br>
+☐ 两台机器固定 Seed 生成结果逐点一致<br>
+☐ Stable Cache 命中，二次开图 &lt;60s<br>
+☐ 手工 hero 位未被 PCG 覆盖/清除
+</p></div>
+<div class="card"><h5>性能与流送（8）</h5>
+<p>
+☐ Steam Deck 1080p 最低画质 30fps 稳定<br>
+☐ PS5 60fps，城内最坏视角不掉 55<br>
+☐ 驻留内存 ≤3.5GB（城内最坏情况）<br>
+☐ 同屏 DrawCall ≤2400、植被实例 ≤22 万<br>
+☐ 动态点光源 ≤90，无遗漏 Emissive 冒充<br>
+☐ HLOD 三级切换无 pop（600m/1.8km/5km）<br>
+☐ 传送/快速移动无 &gt;3 帧卡顿<br>
+☐ Data Layer 切换无 Spawn 尖峰
+</p></div>
+<div class="card"><h5>视听与体验（8）</h5>
+<p>
+☐ 11 区色彩签名盲测可分辨（≥9/11）<br>
+☐ 主塔在 12km 外可见且不被雾吃掉<br>
+☐ 每区 3km 外剪影符号可辨认<br>
+☐ 音频并发峰值 &lt;48，虚拟化已开<br>
+☐ 瀑布 3km 可闻（丛林导航可用）<br>
+☐ 自动曝光已锁，洞窟进出不闪瞎<br>
+☐ 每区 ≥3 个可拍照构图点<br>
+☐ 每区唯一玩法动词不与其他区重复
+</p></div>
+<div class="card"><h5>工程与协作（8）</h5>
+<p>
+☐ 无蓝图引用 /Game/Megascans 原始路径<br>
+☐ 所有第三方资产已改名入 /Game/_World<br>
+☐ Redirector 已 Fix Up，无悬空引用<br>
+☐ 命名规范 MA_/MI_/MF_/SM_/FT_/PCG_ 全合规<br>
+☐ PCG 图有版本注释与责任人字段<br>
+☐ 高度图与三张 Mask 有唯一 owner 与变更记录<br>
+☐ 里程碑 P0–P8 的验收指标逐条签字<br>
+☐ 裁剪清单已排优先级（§11 六条）
+</p></div>
+</div>
+
+<h3>13.2 八个已知风险与预案</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>风险</th><th>触发信号</th><th>预案</th></tr></thead>
+<tbody>
+<tr><td>植被总量失控，编辑器和打包都炸</td><td>PCG 生成 &gt;40min，或包体 &gt;40GB</td><td>先降草密度到 ×0.6 且 EndCull 65m；仍不行就把 90m 外的草完全交给地表材质 + Decal，不再有实例</td></tr>
+<tr><td>14 层材质在低端 GPU 上编译超时 / 掉帧</td><td>Shader 编译 &gt;3s，或 DX11 下 &lt;25fps</td><td>做 <code>MA_Landscape_Low</code> 变体：合并 Grass 两层、去掉 Alpine 层、熔岩改 Decal，层数控到 9；<code>Scalability</code> 按平台切主材质</td></tr>
+<tr><td>水面穿地 / 河道被地形截断</td><td>改过地形后河面出现破洞</td><td>地形定稿后才建 Water；每次改地形必跑 <code>Rebuild Water</code>；把河谷区域标为"冻结区"，改动需审批</td></tr>
+<tr><td>第三方 Kit 风格混乱，城不像一座城</td><td>并排看三栋楼像三个游戏</td><td>只留 1 套主力 Kit，其余全部重贴自建 <code>MI_Arch_*</code>；统一屋顶坡度 45°、窗洞比例 2:3、石材色温 4800K</td></tr>
+<tr><td>16km 空、跑图累，"风景很好但没事干"</td><td>playtest 反馈"骑了 10 分钟没遇到东西"</td><td>强制节拍：沿 8 条干道每 <span class="num">800–1200m</span> 必放一个"注意力物件"（废墟/巨石/栈桥/事件），PCG 用 <code>PointsFromSpline</code> 每 1km 保底撒一个 hero 点</td></tr>
+<tr><td>浮点与流送抖动（远处建筑果冻抖）</td><td>城外 10km 看城墙边缘抖动</td><td>确认 LWC 未关；超大网格（城墙/主塔）拆成 ≤50m 分段并各自原点居中；关闭远距离的骨骼网格插值</td></tr>
+<tr><td>多人在同一块地形上手刷，版本冲突</td><td>频繁 .uasset 二进制冲突</td><td>地形只走高度图 + Mask 文件（文本化可 diff），Landscape 编辑权限收归一人为 owner，其余人只调 PCG 曲线与 DataAsset</td></tr>
+<tr><td>雪线/沙纹这类"自动规则"在局部不合理</td><td>雪出现在背风谷底、沙纹爬上崖壁</td><td>自动层只做 85%，另留一张 <code>T_Mask_ArtisticOverride</code>（手刷修正图）在材质里最后乘一道，允许美术局部推翻规则</td></tr>
+</tbody></table></div>
+
+<div class="note ok"><b>一句话总结这份方案：</b>11 个区不是 11 张贴图，而是<strong>三张控制图（海拔 / 坡度 / 湿度温度）喂给两套系统（地形材质 + PCG 植被）后自然长出来的结果</strong>；你只需要维护高度图和那三张 Mask，地形、材质边界、植被分布就会自动保持一致 —— 这才是 16km 地图能做完、还能改的原因。</div>
+</section>
+
+<footer id="src">
+<p><strong>数据来源与参考：</strong>Unreal Engine 官方文档（Landscape Technical Guide 推荐尺寸表、地形材质图层混合、PCG Overview、World Partition）· Quixel / Fab Megascans 资产库（Sandstone Desert 合集、Megaplants）· 社区实践（大世界 Cell 尺寸与内存预算、地形材质层复杂度控制）。<a class="ref" href="#src"><a class="ref" href="#src">[S1]</a></a>–<a class="ref" href="#src"><a class="ref" href="#src">[S7]</a></a> 对应文内角标，均为 Engine 版本相关的通用结论，实际以你所用 UE 版本的官方文档为准。</p>
+<p><strong>使用须知：</strong>① 所有 <code>/Game/_World/…</code> 路径为本方案约定的自有资产落点，可直接建；② <code>/Game/Megascans/…</code> 为 Bridge/Fab 默认导入落点，<strong>导入后请统一 Move 并重命名到 <code>/Game/_World/Megascans/…</code></strong>，路径中的具体资产名请以内容浏览器实际结果为准；③ 所有坐标单位为米，写入 UE 时 ×100；④ 尺寸、密度、预算为设计基线，需按目标平台与 playtest 数据二次标定。</p>
+<p style="color:var(--dim)">UE5 Open World Design Spec · 「环山之城 Aethelgard」v1.0 · 16km × 16km · 11 biomes · 14 material layers · 163.84 km²</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+function cp(btn){
+  var pre = btn.parentNode;
+  var t = pre.innerText.replace(/^复制\s*/, '');
+  navigator.clipboard.writeText(t).then(function(){
+    var o = btn.innerText; btn.innerText = '已复制 ✓';
+    setTimeout(function(){ btn.innerText = o; }, 1400);
+  });
+}
+</script>
+</body>
+</html>
