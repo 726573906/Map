@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenWorld_16K_CentralCapital 地形生成与资产配置",
+  "version": 1,
+  "world": {
+    "sizeMeters": 16384.0,
+    "resolution": 8129,
+    "heightMinMeters": -150.0,
+    "heightMaxMeters": 1500.0,
+    "elevationClampMin": -140.0,
+    "elevationClampMax": 1500.0,
+    "baseElevation": 48.0,
+    "baseRipple": { "amplitude": 12.0, "freqX": 0.0017, "freqY": 0.0013 },
+    "pcgSeed": 20261121,
+    "coordinate": "X 向北，Y 向东；图像上=北，左=西"
+  },
+  "output": {
+    "directory": "GeneratedTerrainMaps",
+    "heightFile": "T_Heightmap_16K.png",
+    "moistureFile": "T_Moisture_16K.png",
+    "temperatureFile": "T_Temperature_16K.png",
+    "assetManifestFile": "terrain_assets_manifest.csv",
+    "readmeFile": "README.txt"
+  },
+  "regions": [
+    {
+      "id": "B00", "name": "王城", "center": [0, 0], "radius": 900, "size": [1800, 1800], "rotationDeg": -1,
+      "elevation": [40, 120], "slopeMaxDeg": 3, "moisture": 0.35, "temperatureC": 14,
+      "treeDensityPerSqm": 0, "shrubDensityPerSqm": 0, "grassDensityPerSqm": 0,
+      "treeScale": [1, 1], "exclusionRadius": 0,
+      "assets": {
+        "materialSet": "City", "dataLayer": "DL_Biome_Capital",
+        "tree": "SM_Tree_Linden", "shrub": "SM_Hedge_Box", "grass": "SM_Flower_Bed",
+        "meshes": ["SM_Capital_Spire", "SM_Palace_Main", "SM_Wall_Seg_20m", "SM_Gatehouse", "SM_House_T1", "SM_House_T2", "SM_House_T3", "SM_House_T4", "SM_Shop_A", "SM_Shop_B", "SM_Shop_C", "SM_Dock_Wood"]
+      }
+    },
+    {
+      "id": "B01", "name": "农田平原", "center": [-1400, -1400], "radius": 1980, "size": [2000, 2400], "rotationDeg": 315,
+      "elevation": [45, 70], "slopeMaxDeg": 4, "moisture": 0.55, "temperatureC": 15,
+      "treeDensityPerSqm": 0.006, "shrubDensityPerSqm": 0.02, "grassDensityPerSqm": 4,
+      "treeScale": [0.9, 1.2], "exclusionRadius": 12,
+      "assets": {
+        "materialSet": "Farmland", "dataLayer": "DL_Biome_Grassland",
+        "tree": "SM_Tree_Oak", "shrub": "SM_Shrub_Bramble", "grass": "Crop_Wheat",
+        "meshes": ["SM_Windmill", "SM_Farmhouse", "SM_Haystack", "SM_Fence_Wood", "SM_Irrigation_Ditch", "SM_Scarecrow"]
+      }
+    },
+    {
+      "id": "B02", "name": "翠河草甸", "center": [1500, -900], "radius": 1750, "size": [2200, 1800], "rotationDeg": 329,
+      "elevation": [42, 95], "slopeMaxDeg": 7, "moisture": 0.72, "temperatureC": 14,
+      "treeDensityPerSqm": 0.008, "shrubDensityPerSqm": 0.05, "grassDensityPerSqm": 25,
+      "treeScale": [0.85, 1.25], "exclusionRadius": 10,
+      "assets": {
+        "materialSet": "Wetland", "dataLayer": "DL_Biome_Wetland",
+        "tree": "SM_Tree_Birch", "shrub": "SM_Shrub_Bramble", "grass": "Grass_MeadowMix",
+        "meshes": ["SM_Bridge_Wood_24m", "SM_Barn_Open", "SM_Cairn", "SM_Log_Fallen"]
+      }
+    },
+    {
+      "id": "B03", "name": "疏林丘陵", "center": [1900, 700], "radius": 2025, "size": [2400, 2000], "rotationDeg": 20,
+      "elevation": [60, 180], "slopeMaxDeg": 14, "moisture": 0.5, "temperatureC": 13,
+      "treeDensityPerSqm": 0.033, "shrubDensityPerSqm": 8, "grassDensityPerSqm": 12,
+      "treeScale": [0.8, 1.3], "exclusionRadius": 10,
+      "assets": {
+        "materialSet": "Grassland", "dataLayer": "DL_Biome_Grassland",
+        "tree": "SM_Tree_Oak", "shrub": "SM_Shrub_Gorse", "grass": "SM_Fern_Bracken",
+        "meshes": ["SM_Boulder_Sandstone", "SM_Ruin_Wall_Low", "SM_Watchtower_Wood"]
+      }
+    },
+    {
+      "id": "B04", "name": "河谷湿地", "center": [-600, 1900], "radius": 1992, "size": [1600, 2600], "rotationDeg": 108,
+      "elevation": [38, 55], "slopeMaxDeg": 4, "moisture": 0.85, "temperatureC": 14,
+      "treeDensityPerSqm": 0.02, "shrubDensityPerSqm": 0.06, "grassDensityPerSqm": 40,
+      "treeScale": [0.9, 1.2], "exclusionRadius": 8,
+      "assets": {
+        "materialSet": "Wetland", "dataLayer": "DL_Biome_Wetland",
+        "tree": "SM_Tree_Willow", "shrub": "SM_Reed_Common", "grass": "SM_Grass_Sedge",
+        "meshes": ["SM_Boardwalk_8m", "SM_FishHut", "SM_Piling_Wood", "SM_Skiff_Wreck"]
+      }
+    },
+    {
+      "id": "B05", "name": "霜牙雪山", "center": [3700, -300], "radius": 3712, "size": [2600, 3400], "rotationDeg": 355,
+      "elevation": [320, 1480], "slopeMaxDeg": 55, "moisture": 0.62, "temperatureC": -4,
+      "treeDensityPerSqm": 0.14, "shrubDensityPerSqm": 0.01, "grassDensityPerSqm": 2,
+      "treeScale": [0.7, 1.15], "exclusionRadius": 10,
+      "assets": {
+        "materialSet": "Alpine", "dataLayer": "DL_Biome_Alpine",
+        "tree": "SM_Tree_Spruce_Snow", "shrub": "SM_Shrub_Juniper", "grass": "SM_Moss_Rock",
+        "meshes": ["SM_Rock_Peak_A", "SM_Rock_Peak_B", "SM_Ice_Serac", "MI_Ice_Crevasse"]
+      }
+    },
+    {
+      "id": "B06", "name": "黑松针林", "center": [3300, -2900], "radius": 4394, "size": [2400, 2200], "rotationDeg": 317,
+      "elevation": [200, 520], "slopeMaxDeg": 28, "moisture": 0.68, "temperatureC": 6,
+      "treeDensityPerSqm": 0.22, "shrubDensityPerSqm": 18, "grassDensityPerSqm": 25,
+      "treeScale": [0.85, 1.3], "exclusionRadius": 10,
+      "assets": {
+        "materialSet": "Conifer", "dataLayer": "DL_Biome_Conifer",
+        "tree": "SM_Tree_Pine_Tall", "shrub": "SM_Shrub_Bilberry", "grass": "SM_Fern_Bracken",
+        "meshes": ["SM_Snag_Pine", "SM_Log_Mossy", "SM_Den_Mound", "SM_Stone_Circle"]
+      }
+    },
+    {
+      "id": "B07", "name": "翡翠雨林", "center": [2900, 3500], "radius": 4548, "size": [3000, 2800], "rotationDeg": 50,
+      "elevation": [90, 420], "slopeMaxDeg": 30, "moisture": 0.92, "temperatureC": 26,
+      "treeDensityPerSqm": 0.09, "shrubDensityPerSqm": 3, "grassDensityPerSqm": 15,
+      "treeScale": [0.9, 1.4], "exclusionRadius": 12,
+      "assets": {
+        "materialSet": "Jungle", "dataLayer": "DL_Biome_Jungle",
+        "tree": "SM_Tree_Rain_Canopy", "shrub": "SM_Fern_Giant", "grass": "SM_Leaf_Monstera",
+        "meshes": ["SM_Strangler_Fig", "SM_TreeFern_Trunk", "SM_Ruin_Step", "SM_Vine_Bridge"]
+      }
+    },
+    {
+      "id": "B08", "name": "千岛湖泊", "center": [-3100, 2900], "radius": 4246, "size": [3200, 3000], "rotationDeg": 137,
+      "elevation": [20, 60], "slopeMaxDeg": 10, "moisture": 0.78, "temperatureC": 15,
+      "treeDensityPerSqm": 0.04, "shrubDensityPerSqm": 22, "grassDensityPerSqm": 30,
+      "treeScale": [0.85, 1.25], "exclusionRadius": 8,
+      "assets": {
+        "materialSet": "Wetland", "dataLayer": "DL_Biome_Wetland",
+        "tree": "SM_Tree_Willow", "shrub": "SM_Reed_Common", "grass": "SM_WaterLily",
+        "meshes": ["SM_Dock_Stone", "SM_Driftwood", "SM_Menhir", "SM_Net_Rack"]
+      }
+    },
+    {
+      "id": "B09", "name": "赤峡峡谷", "center": [-3900, 900], "radius": 4003, "size": [3400, 1800], "rotationDeg": 167,
+      "elevation": [140, 640], "slopeMaxDeg": 88, "moisture": 0.28, "temperatureC": 19,
+      "treeDensityPerSqm": 0.008, "shrubDensityPerSqm": 0.03, "grassDensityPerSqm": 8,
+      "treeScale": [0.8, 1.2], "exclusionRadius": 10,
+      "assets": {
+        "materialSet": "Arid", "dataLayer": "DL_Biome_Arid",
+        "tree": "SM_Tree_Cottonwood", "shrub": "SM_Shrub_CanyonScrub", "grass": "SM_Grass_Desert",
+        "meshes": ["SM_Cliff_Mesa_40m", "SM_Hoodoo_Spire", "SM_Arch_Natural", "SM_Cliffwalk_Iron"]
+      }
+    },
+    {
+      "id": "B10", "name": "幽瘴沼泽", "center": [-1800, 3700], "radius": 4118, "size": [2600, 2400], "rotationDeg": 116,
+      "elevation": [30, 75], "slopeMaxDeg": 6, "moisture": 0.95, "temperatureC": 18,
+      "treeDensityPerSqm": 0.05, "shrubDensityPerSqm": 0.02, "grassDensityPerSqm": 45,
+      "treeScale": [1, 1.5], "exclusionRadius": 8,
+      "assets": {
+        "materialSet": "Wetland", "dataLayer": "DL_Biome_Wetland",
+        "tree": "SM_Tree_Cypress_Bald", "shrub": "SM_Shrub_Mangrove", "grass": "SM_Grass_Sedge",
+        "meshes": ["SM_Tree_Swamp_Dead", "SM_Buttress_Root", "SM_SpanishMoss_Clump", "SM_Floating_Mat", "SM_Boardwalk_Rotten"]
+      }
+    },
+    {
+      "id": "B11", "name": "金穗草原", "center": [1500, 4200], "radius": 4460, "size": [3600, 2600], "rotationDeg": 70,
+      "elevation": [70, 210], "slopeMaxDeg": 12, "moisture": 0.42, "temperatureC": 22,
+      "treeDensityPerSqm": 0.013, "shrubDensityPerSqm": 12, "grassDensityPerSqm": 18,
+      "treeScale": [0.9, 1.45], "exclusionRadius": 8,
+      "assets": {
+        "materialSet": "Grassland", "dataLayer": "DL_Biome_Grassland",
+        "tree": "SM_Tree_Acacia", "shrub": "SM_Shrub_Thornbush", "grass": "Grass_SavannaTall",
+        "meshes": ["SM_Termite_Mound", "SM_Rock_Pavement", "MI_Trail_Worn"]
+      }
+    },
+    {
+      "id": "B12", "name": "碎岩荒漠", "center": [5300, -2000], "radius": 5665, "size": [3000, 2800], "rotationDeg": 339,
+      "elevation": [150, 380], "slopeMaxDeg": 35, "moisture": 0.12, "temperatureC": 24,
+      "treeDensityPerSqm": 0, "shrubDensityPerSqm": 0.4, "grassDensityPerSqm": 4,
+      "treeScale": [0.8, 1.2], "exclusionRadius": 6,
+      "assets": {
+        "materialSet": "Arid", "dataLayer": "DL_Biome_Arid",
+        "tree": "SM_Tree_Dead_Stripped", "shrub": "SM_Shrub_Creosote", "grass": "SM_Grass_Desert",
+        "meshes": ["SM_Yardang", "SM_Scree_Cone", "SM_Wreck_Caravan"]
+      }
+    },
+    {
+      "id": "B13", "name": "鸣沙沙漠", "center": [6200, 2600], "radius": 6723, "size": [3800, 3400], "rotationDeg": 23,
+      "elevation": [60, 340], "slopeMaxDeg": 32, "moisture": 0.08, "temperatureC": 29,
+      "treeDensityPerSqm": 0.003, "shrubDensityPerSqm": 0.15, "grassDensityPerSqm": 30,
+      "treeScale": [0.85, 1.3], "exclusionRadius": 6,
+      "assets": {
+        "materialSet": "Arid", "dataLayer": "DL_Biome_Arid",
+        "tree": "SM_Tree_Palm_Date", "shrub": "SM_Shrub_Sagebrush", "grass": "SM_Grass_SandReed",
+        "meshes": ["SM_GrassTuft_Base", "SM_Snag_Bleached", "SM_Tent_Nomad", "SM_Well_Stone"]
+      }
+    },
+    {
+      "id": "B14", "name": "焦土火山", "center": [2900, -5600], "radius": 6302, "size": [3200, 3200], "rotationDeg": 297,
+      "elevation": [280, 1150], "slopeMaxDeg": 40, "moisture": 0.15, "temperatureC": 21,
+      "treeDensityPerSqm": 0.016, "shrubDensityPerSqm": 0.05, "grassDensityPerSqm": 0,
+      "treeScale": [0.7, 1.1], "exclusionRadius": 15,
+      "assets": {
+        "materialSet": "Volcanic", "dataLayer": "DL_Biome_Volcanic",
+        "tree": "SM_Tree_Snag_Charred", "shrub": "SM_Shrub_AshTolerant", "grass": "None",
+        "meshes": ["SM_Basalt_Colonnade", "SM_Fumarole", "SM_Sulfur_Crust", "SM_LavaTube_Mouth"]
+      }
+    },
+    {
+      "id": "B15", "name": "永冻苔原", "center": [-5200, -3400], "radius": 6214, "size": [3400, 3000], "rotationDeg": 213,
+      "elevation": [180, 560], "slopeMaxDeg": 8, "moisture": 0.58, "temperatureC": -8,
+      "treeDensityPerSqm": 0, "shrubDensityPerSqm": 8, "grassDensityPerSqm": 55,
+      "treeScale": [0.7, 1], "exclusionRadius": 6,
+      "assets": {
+        "materialSet": "Tundra", "dataLayer": "DL_Biome_Tundra",
+        "tree": "None", "shrub": "SM_Shrub_DwarfWillow", "grass": "SM_Moss_Reindeer",
+        "meshes": ["SM_Erratic_Boulder", "SM_Cairn_Stack", "SM_Bone_Carcass"]
+      }
+    },
+    {
+      "id": "B16", "name": "红岩台地", "center": [-3600, -5400], "radius": 6488, "size": [3000, 3200], "rotationDeg": 236,
+      "elevation": [220, 780], "slopeMaxDeg": 85, "moisture": 0.18, "temperatureC": 23,
+      "treeDensityPerSqm": 0.01, "shrubDensityPerSqm": 6, "grassDensityPerSqm": 5,
+      "treeScale": [0.8, 1.25], "exclusionRadius": 8,
+      "assets": {
+        "materialSet": "Arid", "dataLayer": "DL_Biome_Arid",
+        "tree": "SM_Tree_Juniper_Utah", "shrub": "SM_Shrub_Sagebrush", "grass": "SM_Grass_Desert",
+        "meshes": ["SM_Cliff_Mesa_60m", "SM_Balancing_Rock", "SM_Petroglyph_Panel"]
+      }
+    },
+    {
+      "id": "B17", "name": "边界屏障", "center": [0, 0], "radius": 8192, "size": [200, 200], "rotationDeg": -1,
+      "elevation": [400, 2600], "slopeMaxDeg": 90, "moisture": 0.4, "temperatureC": 10,
+      "treeDensityPerSqm": 0, "shrubDensityPerSqm": 0, "grassDensityPerSqm": 0,
+      "treeScale": [1, 1], "exclusionRadius": 0,
+      "assets": {
+        "materialSet": "Boundary", "dataLayer": "DL_AlwaysLoaded",
+        "tree": "None", "shrub": "None", "grass": "None",
+        "meshes": ["MI_Boundary_Haze"]
+      }
+    }
+  ],
+  "heightFeatures": [
+    { "type": "gaussian", "region": "B03", "cx": 1250, "cy": 500, "sx": 95, "sy": 95, "amplitude": 125 },
+    { "type": "gaussian", "region": "B03", "cx": 1700, "cy": 850, "sx": 80, "sy": 80, "amplitude": 125 },
+    { "type": "gaussian", "region": "B03", "cx": 2200, "cy": 550, "sx": 105, "sy": 105, "amplitude": 125 },
+    { "type": "gaussian", "region": "B03", "cx": 1450, "cy": 1150, "sx": 75, "sy": 75, "amplitude": 125 },
+    { "type": "gaussian", "region": "B03", "cx": 2450, "cy": 1050, "sx": 90, "sy": 90, "amplitude": 125 },
+    { "type": "gaussian", "region": "B03", "cx": 1800, "cy": 300, "sx": 70, "sy": 70, "amplitude": 125 },
+    { "type": "gaussian", "region": "B03", "cx": 2650, "cy": 800, "sx": 65, "sy": 65, "amplitude": 125 },
+
+    { "type": "gaussian", "region": "B05", "cx": 3700, "cy": -300, "sx": 820, "sy": 1060, "amplitude": 1140 },
+    { "type": "gaussian", "region": "B05", "cx": 3150, "cy": -900, "sx": 420, "sy": 650, "amplitude": 360 },
+    { "type": "gaussian", "region": "B05", "cx": 4100, "cy": 250, "sx": 430, "sy": 560, "amplitude": 310 },
+    { "type": "gaussian", "region": "B05", "cx": 3000, "cy": 250, "sx": 360, "sy": 500, "amplitude": 250 },
+
+    { "type": "gaussian", "region": "B09", "cx": -3900, "cy": 900, "sx": 1550, "sy": 700, "amplitude": 650 },
+    { "type": "expBand", "region": "B09", "cx": -3900, "cy": 900, "sx": 1750, "sy": 170, "amplitude": -390 },
+
+    { "type": "gaussian", "region": "B08", "cx": -3100, "cy": 2900, "sx": 1700, "sy": 1450, "amplitude": -120 },
+    { "type": "gaussian", "region": "B08", "cx": -3900, "cy": 2700, "sx": 120, "sy": 110, "amplitude": 65 },
+    { "type": "gaussian", "region": "B08", "cx": -3650, "cy": 2851.5, "sx": 120, "sy": 110, "amplitude": 65 },
+    { "type": "gaussian", "region": "B08", "cx": -3400, "cy": 2863.7, "sx": 120, "sy": 110, "amplitude": 65 },
+    { "type": "gaussian", "region": "B08", "cx": -3150, "cy": 2725.4, "sx": 120, "sy": 110, "amplitude": 65 },
+    { "type": "gaussian", "region": "B08", "cx": -2900, "cy": 2563.8, "sx": 120, "sy": 110, "amplitude": 65 },
+    { "type": "gaussian", "region": "B08", "cx": -2650, "cy": 2527.4, "sx": 120, "sy": 110, "amplitude": 65 },
+    { "type": "gaussian", "region": "B08", "cx": -2400, "cy": 2649.7, "sx": 120, "sy": 110, "amplitude": 65 },
+
+    { "type": "gaussian", "region": "B10", "cx": -1800, "cy": 3700, "sx": 1350, "sy": 1200, "amplitude": -22 },
+
+    { "type": "dunes", "region": "B13", "cx": 6200, "cy": 2600, "sx": 2050, "sy": 1800, "base": 52, "amplitude": 48, "freqX": 0.00055, "freqY": 0.0045 },
+    { "type": "gaussian", "region": "B13", "cx": 6650, "cy": 2900, "sx": 650, "sy": 560, "amplitude": 145 },
+    { "type": "gaussian", "region": "B13", "cx": 5850, "cy": 2100, "sx": 520, "sy": 500, "amplitude": 115 },
+
+    { "type": "volcano", "region": "B14", "cx": 2900, "cy": -5600, "radius": 1700, "amplitude": 1080, "power": 1.55 },
+    { "type": "gaussian", "region": "B14", "cx": 2900, "cy": -5600, "sx": 430, "sy": 430, "amplitude": -155 },
+    { "type": "gaussian", "region": "B14", "cx": 2250, "cy": -5650, "sx": 550, "sy": 700, "amplitude": 95 },
+
+    { "type": "gaussian", "region": "B15", "cx": -5200, "cy": -3400, "sx": 1550, "sy": 1400, "amplitude": 45 },
+    { "type": "gaussian", "region": "B16", "cx": -3600, "cy": -5400, "sx": 1450, "sy": 1300, "amplitude": 170 },
+    { "type": "gaussian", "region": "B16", "cx": -4200, "cy": -5000, "sx": 430, "sy": 500, "amplitude": 105 },
+    { "type": "gaussian", "region": "B16", "cx": -3000, "cy": -5850, "sx": 500, "sy": 420, "amplitude": 120 }
+  ],
+  "moisture": {
+    "base": 0.28,
+    "northGradient": 0.20,
+    "eastGradient": 0.22,
+    "noise": [
+      { "amplitude": 0.04, "freqX": 0.0021, "freqY": 0.0014 },
+      { "amplitude": 0.03, "freqX": 0.0, "freqY": 0.006 }
+    ],
+    "features": [
+      { "type": "gaussian", "region": "B10", "cx": -1800, "cy": 3700, "sx": 1350, "sy": 1200, "amplitude": 0.45 },
+      { "type": "gaussian", "region": "B07", "cx": 2900, "cy": 3500, "sx": 1800, "sy": 1700, "amplitude": 0.30 },
+      { "type": "gaussian", "region": "B08", "cx": -3100, "cy": 2900, "sx": 1750, "sy": 1500, "amplitude": 0.28 },
+      { "type": "expBand", "region": "River_Main", "cx": -1200, "cy": 900, "sx": 4200, "sy": 500, "amplitude": 0.15 },
+      { "type": "expBand", "region": "B14_Ash", "cx": 2900, "cy": -300, "sx": 3000, "sy": 900, "amplitude": 0.10 },
+      { "type": "gaussian", "region": "B13", "cx": 6200, "cy": 2600, "sx": 2200, "sy": 1950, "amplitude": -0.42 },
+      { "type": "gaussian", "region": "B12", "cx": 5300, "cy": -2000, "sx": 1700, "sy": 1550, "amplitude": -0.30 },
+      { "type": "gaussian", "region": "B14", "cx": 2900, "cy": -5600, "sx": 1750, "sy": 1750, "amplitude": -0.18 }
+    ],
+    "heightPenaltyAbove": 850,
+    "heightPenaltyPerMeter": 0.00012
+  },
+  "temperature": {
+    "baseC": 24.0,
+    "northGradientPerMeter": -0.0025,
+    "eastGradientPerMeter": 0.0004,
+    "lapseRatePerMeter": -0.007,
+    "referenceElevation": 50.0,
+    "regional": [
+      { "type": "gaussian", "region": "B05", "cx": 3700, "cy": -300, "sx": 1500, "sy": 1700, "amplitude": -12 },
+      { "type": "gaussian", "region": "B15", "cx": -5200, "cy": -3400, "sx": 1800, "sy": 1500, "amplitude": -25 },
+      { "type": "gaussian", "region": "B13", "cx": 6200, "cy": 2600, "sx": 2200, "sy": 1900, "amplitude": 7 },
+      { "type": "gaussian", "region": "B14", "cx": 2900, "cy": -5600, "sx": 1800, "sy": 1800, "amplitude": 9 }
+    ],
+    "noise": [
+      { "amplitude": 1.2, "freqX": 0.0012, "freqY": -0.0011 }
+    ],
+    "normalizeMinC": -20.0,
+    "normalizeMaxC": 35.0
+  }
+}
