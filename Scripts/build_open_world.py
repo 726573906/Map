@@ -33,6 +33,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import math
 import os
 import sys
@@ -95,24 +96,30 @@ DUNE_FIELDS: List[Tuple[float, float, float, float, float]] = [
 # 沙丘带基底抬升（米）：让 B13 基面落在设计带 60-340m 内
 DUNE_BASE = 232.0
 
-# 主河样条（米），设计方案 §5.1
-RIVER_MAIN: List[Tuple[float, float, float, float]] = [
-    # x, y, 宽 m, 深 m
-    (3600.0,  -200.0, 10.0, 0.8),
-    (3100.0,   300.0, 12.0, 1.2),
-    (2600.0,   900.0, 16.0, 2.2),
-    (1400.0,  1150.0, 18.0, 2.6),
-    ( 200.0,  1300.0, 20.0, 2.8),
-    (-900.0,  1450.0, 24.0, 3.2),
-    (-1500.0, 1500.0, 28.0, 3.5),
-    (-1900.0, 2100.0, 30.0, 3.6),
-    (-2200.0, 2700.0, 30.0, 4.0),
-    (-2600.0, 3200.0, 26.0, 3.4),
-    (-2400.0, 3600.0, 22.0, 3.0),
-    (-1800.0, 3700.0, 20.0, 2.8),
-    (-1200.0, 4100.0, 22.0, 2.8),
-    (-600.0,  4600.0, 26.0, 3.0),
-]
+# 河流：读取 Config/terrain_config.json 的 rivers（2 主河 + 2 向心支流）
+CONFIG_PATH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Config", "terrain_config.json"))
+with open(CONFIG_PATH, encoding="utf-8") as _f:
+    _terrain_cfg = json.load(_f)
+
+# 配置里的 widthMeters 是地形影响宽度；样条宽按 /15 映射，深度按样条宽 0.12 估算。
+RIVERS: List[Dict[str, object]] = []
+for _r in _terrain_cfg.get("rivers", []):
+    _w = float(_r.get("widthMeters", 150.0)) / 15.0
+    _d = max(0.8, _w * 0.12)
+    _wps = [(float(p[0]), float(p[1])) for p in _r.get("waypoints", [])]
+    RIVERS.append({
+        "name": _r.get("name", ""),
+        "waypoints": _wps,
+        "width": _w,
+        "depth": _d,
+        "main": str(_r.get("name", "")).startswith("River_"),
+    })
+
+RIVER_SEGMENTS: List[Tuple[float, float, float, float, float, float]] = []
+for _r in RIVERS:
+    _wps = _r["waypoints"]
+    for _a, _b in zip(_wps, _wps[1:]):
+        RIVER_SEGMENTS.append((_a[0], _a[1], _b[0], _b[1], _r["width"], _r["depth"]))
 
 # 湖泊（米）：x, y, 半径 m, 水面高 m, 最深 m
 LAKES: List[Tuple[float, float, float, float, float]] = [
@@ -384,13 +391,11 @@ def dune_term(x: float, y: float, dx: float, dy: float, amp: float, wave: float,
 
 
 def river_cut(x: float, y: float) -> float:
-    """沿主河样条下切（米）"""
+    """沿配置中的全部河流样条下切（米）"""
     best = 1e18
     depth = 0.0
     width = 20.0
-    for i in range(len(RIVER_MAIN) - 1):
-        x1, y1, w1, d1 = RIVER_MAIN[i]
-        x2, y2, w2, d2 = RIVER_MAIN[i + 1]
+    for x1, y1, x2, y2, w1, d1 in RIVER_SEGMENTS:
         vx, vy = x2 - x1, y2 - y1
         seg_len2 = vx * vx + vy * vy
         if seg_len2 < 1e-9:
@@ -400,8 +405,8 @@ def river_cut(x: float, y: float) -> float:
         dist = math.hypot(x - px, y - py)
         if dist < best:
             best = dist
-            width = w1 + (w2 - w1) * t
-            depth = d1 + (d2 - d1) * t
+            width = w1
+            depth = d1
     return depth * math.exp(-((best / (0.6 * width)) ** 2))
 
 
@@ -982,20 +987,30 @@ def step_assets(biomes: Dict[str, Biome]) -> None:
 
 
 def step_water(biomes: Dict[str, Biome]) -> None:
-    """7.5 水系：主河 6 段 + 3 湖样条（WaterBody 需在水体关卡里手工指定样式，脚本给出位置与参数）"""
-    rows = ["# 主干河 River_Main 样条点（米）；WaterBodyRiver 沿此布点，段间共享 MI_Water_River",
-            "# x_m, y_m, width_m, depth_m, terrain_z_m, flow_speed_mps",
-            "# 流量守恒 Q≈450 m³/s，W∝Q^0.5、D∝Q^0.3（设计方案 §5.1）"]
-    prev = None
-    length = 0.0
-    for x, y, w, d in RIVER_MAIN:
-        z = get_terrain_z(x, y)
-        speed = clamp(450.0 / (w * max(d, 0.5)), 0.4, 6.0)
-        rows.append("%.1f, %.1f, %.1f, %.1f, %.1f, %.2f" % (x, y, w, d, z, speed))
-        if prev is not None:
-            length += math.hypot(x - prev[0], y - prev[1])
-        prev = (x, y)
-    rows.append("# 样条总长 ≈ %.2f km" % (length / 1000.0))
+    """7.5 水系：配置驱动的 2 主河 + 2 向心支流 + 3 湖样条（WaterBody 样式仍需在编辑器手工指定）"""
+    rows = ["# 水系样条（米）；来自 Config/terrain_config.json 的 rivers；WaterBodyRiver 沿此布点",
+            "# 每条河以 # River: 分段；x_m, y_m, width_m, depth_m, terrain_z_m, flow_speed_mps",
+            "# 配置 widthMeters /15 映射为样条宽，深度按样条宽 0.12 估算；主河 Q≈450、支流 Q≈150 m³/s"]
+    total_length = 0.0
+    for r in RIVERS:
+        name = str(r["name"])
+        wps = r["waypoints"]
+        w = float(r["width"])
+        d = float(r["depth"])
+        flow = 450.0 if r["main"] else 150.0
+        rows.append("# River: %s (%s)" % (name, "main" if r["main"] else "tributary"))
+        prev = None
+        length = 0.0
+        for x, y in wps:
+            z = get_terrain_z(x, y)
+            speed = clamp(flow / (w * max(d, 0.5)), 0.4, 6.0)
+            rows.append("%.1f, %.1f, %.1f, %.1f, %.1f, %.2f" % (x, y, w, d, z, speed))
+            if prev is not None:
+                length += math.hypot(x - prev[0], y - prev[1])
+            prev = (x, y)
+        rows.append("# %s 样条长 ≈ %.2f km" % (name, length / 1000.0))
+        total_length += length
+    rows.append("# 水系样条总长 ≈ %.2f km" % (total_length / 1000.0))
 
     rows.append("")
     rows.append("# 湖泊（WaterBodyLake）：x_m, y_m, radius_m, surface_z_m, deepest_m, 浊度")
@@ -1013,7 +1028,8 @@ def step_water(biomes: Dict[str, Biome]) -> None:
     path = os.path.join(DATA_DIR, "water_splines.csv")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(rows))
-    REPORT.add("water", "水系样条与参数已导出：%s（主河 ≈%.1f km，湖 %d 处）" % (path, length / 1000.0, len(LAKES)))
+    REPORT.add("water", "水系样条与参数已导出：%s（%d 条河，≈%.1f km，湖 %d 处）"
+               % (path, len(RIVERS), total_length / 1000.0, len(LAKES)))
     REPORT.warn("WaterBodyRiver / WaterBodyLake 的 Actor 需在编辑器水体模式里按 water_splines.csv 建，"
                 "脚本不代建（水体样式与流图需要人工调）")
 

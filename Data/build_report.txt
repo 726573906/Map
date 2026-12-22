@@ -25,7 +25,7 @@ B17    边界屏障                  0          0        0.0        400       26
 
 ------------------------------------------------------------------------------
 【地形函数实测】（脚本采样，与设计值偏差 >25% 需回头调参数）
-B00    实测高程      66 ~      76 m（设计 40~120）  实测坡度峰值   1.7°（上限 3°）  OK（0/9 点局部超限，属山脚过渡带，可接受）
+B00    实测高程      65 ~      76 m（设计 40~120）  实测坡度峰值   1.7°（上限 3°）  OK（0/9 点局部超限，属山脚过渡带，可接受）
 B01    实测高程      39 ~      55 m（设计 45~70）  实测坡度峰值   1.3°（上限 4°）  OK（0/9 点局部超限，属山脚过渡带，可接受）
 B02    实测高程      48 ~      88 m（设计 42~95）  实测坡度峰值   5.1°（上限 7°）  OK（0/9 点局部超限，属山脚过渡带，可接受）
 B03    实测高程      95 ~     243 m（设计 60~180）  实测坡度峰值  13.0°（上限 14°）  OK（0/9 点局部超限，属山脚过渡带，可接受）
@@ -67,45 +67,11 @@ B16    乔木    96000  灌木   576000  草/地被      46667
   簇粒度：灌丛 100㎡/实例、草 36㎡/实例；同屏峰值按 §8.1 估算 ≈22 万
   注：B06 针林单区灌丛占比最高，若该区掉帧，优先把它的 SHRUB_CLUSTER_AREA 提到 144㎡
 
-【警告汇总】28 条
-  - MI 未创建（离线或父材质缺失）：MI_Sand_Dune_Main
-  - MI 未创建（离线或父材质缺失）：MI_Lava_Main
-  - MI 未创建（离线或父材质缺失）：MI_Ash_Grey
-  - MI 未创建（离线或父材质缺失）：MI_Tundra_Moss
-  - MI 未创建（离线或父材质缺失）：MI_Water_Lake
-  - MI 未创建（离线或父材质缺失）：MI_Water_River
-  - MI 未创建（离线或父材质缺失）：MI_Water_Swamp
-  - MI 未创建（离线或父材质缺失）：MI_Rock_Granite_Cool
-  - MI 未创建（离线或父材质缺失）：MI_Rock_Sandstone_Red
-  - MI 未创建（离线或父材质缺失）：MI_Road_Cobble
-  - MI 未创建（离线或父材质缺失）：MI_Road_Dirt
-  - MI 未创建（离线或父材质缺失）：MI_Road_Gravel
-  - MI 未创建（离线或父材质缺失）：MI_Foliage_Default
-  - MI 未创建（离线或父材质缺失）：MI_Foliage_GrassTall
-  - MI 未创建（离线或父材质缺失）：MI_Boundary_Haze
-  - 母材质 M_Landscape_Master / M_Water_Master / M_Rock_Master / M_Road_Master / M_Foliage_Master 的节点图需按设计方案 §7.3 在编辑器内手工搭一次（Python 连线 API 跨版本不稳定）
-  - 占位：SM_Capital_Spire 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Capital_Spire）
-  - 占位：SM_Palace_Main 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Palace_Main）
-  - 占位：SM_Gatehouse_N 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_N）
-  - 占位：SM_Gatehouse_NE 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_NE）
-  - 占位：SM_Gatehouse_E 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_E）
-  - 占位：SM_Gatehouse_SE 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_SE）
-  - 占位：SM_Gatehouse_S 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_S）
-  - 占位：SM_Gatehouse_SW 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_SW）
-  - 占位：SM_Gatehouse_W 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_W）
-  - 占位：SM_Gatehouse_NW 尚未导入，已生成彩色方块（期望路径 /Game/_World/City/SM_Gatehouse_NW）
+【警告汇总】1 条
   - WaterBodyRiver / WaterBodyLake 的 Actor 需在编辑器水体模式里按 water_splines.csv 建，脚本不代建（水体样式与流图需要人工调）
-  - 道路 Actor（Landscape Splines / SplineMesh）需在编辑器里按 road_paths.csv 生成，脚本不代建（路面材质需 RVT 融边，人工调更稳）
 
 【步骤执行】
-  directories      已确保 37 个内容目录存在（/Game/_World）
-  landscape        离线模式：跳过 Landscape 创建（需在 UE 编辑器内执行）
-  heightmap_export 已导出地形三场采样：/data/workspace/Map/Data/heightmap_samples/terrain_fields_128m.csv（16641 点，步长 128m）
-  pcg_params       已导出 PCG 参数表：/data/workspace/Map/Data/pcg_biome_params.csv
-  materials        已创建/确认 0 个 Material Instance；层清单：/data/workspace/Map/Data/landscape_layers.txt
-  assets           王城地标 10 个 + 生态区锚点 48 个已布置（含贴地与坡度校验）
-  water            水系样条与参数已导出：/data/workspace/Map/Data/water_splines.csv（主河 ≈10.2 km，湖 3 处）
-  roads            路网已导出：/data/workspace/Map/Data/road_paths.csv（≈205.0 km，回头弯 19 处，隧道/栈桥 16 处）
+  water            水系样条与参数已导出：d:\A_UE\Game\AIGame\Map\Map\Data\water_splines.csv（4 条河，≈48.0 km，湖 3 处）
 
 ==============================================================================
  说明：本报告的地形数值来自脚本内的程序化高程函数（设计方案 §5.4），
