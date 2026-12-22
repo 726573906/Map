@@ -207,20 +207,21 @@ t, ts = maps["t"]
 
 # --- Config invariants for the current design --------------------------------
 report(len(regions) == 39, "区域实例数量", f"{len(regions)} 个（目标 39）")
-report(len(rivers) == 2, "河流数量", f"{len(rivers)} 条（2 主河，无短支流）")
+report(len(rivers) == 4, "河流数量", f"{len(rivers)} 条（2 主河 + 2 向心支流）")
 river_names = {r["name"] for r in rivers}
-expected_names = {"River_WestSnow", "River_NorthSnow"}
+expected_names = {"River_WestSnow", "River_NorthSnow", "Tributary_North", "Tributary_West"}
 report(river_names == expected_names, "河流命名", ", ".join(sorted(river_names)))
 
 main = [r for r in rivers if r["name"] in ("River_WestSnow", "River_NorthSnow")]
 report(len(main) == 2 and main[0]["waypoints"][0] == main[1]["waypoints"][0],
        "两条主河同源", f"共同起点 {main[0]['waypoints'][0] if main else 'N/A'}")
 
-center_dist = min(distance_to_segment(0.0, 0.0, s) for s in segments)
-report(center_dist > 900.0, "河流未到达王城中心",
-       f"河道距中心最近 {center_dist:.1f} m（王城半宽 900 m）")
-report(all(wp != [0, 0] for r in rivers for wp in r["waypoints"]),
-       "中心无河流途经点", "两条主河均不经过 (0, 0)")
+branches = [r for r in rivers if r["name"].startswith("Tributary_")]
+branch_dist = min(distance_to_segment(0.0, 0.0, s) for s in segments if s["name"].startswith("Tributary_"))
+report(branch_dist > 900.0, "向心支流未到达中心",
+       f"支流距中心最近 {branch_dist:.1f} m（王城半宽 900 m）")
+report(all(wp != [0, 0] for r in branches for wp in r["waypoints"]),
+       "支流无中心途经点", "两条支流均不经过 (0, 0)")
 
 sw = design["quadrants"]["southwest"]
 sw_cx, sw_cy = sw["center"]
@@ -246,7 +247,7 @@ boundaries = [r for r in regions if is_boundary(r)]
 report(len(boundaries) == 8, "边界山体带", f"{len(boundaries)} 条，覆盖四象限外侧")
 
 note = design["layers"][2]["note"]
-report("两条短支流已拆除" in note and "不到达中心" in note and "湖区内部无河流" in note,
+report("向中心支流" in note and "不到达中心" in note and "湖区内部无河流" in note,
        "河流设计说明", note)
 
 # --- Pixel-level regeneration comparison -------------------------------------
