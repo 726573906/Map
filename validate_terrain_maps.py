@@ -215,6 +215,8 @@ report(river_names == expected_names, "河流命名", ", ".join(sorted(river_nam
 main = [r for r in rivers if r["name"] in ("River_WestSnow", "River_NorthSnow")]
 report(len(main) == 2 and main[0]["waypoints"][0] == main[1]["waypoints"][0],
        "两条主河同源", f"共同起点 {main[0]['waypoints'][0] if main else 'N/A'}")
+main_dist = min(distance_to_segment(0.0, 0.0, s) for s in segments if s["name"].startswith("River_"))
+report(main_dist <= 1.0, "主河仍经过中心", f"主河距中心最近 {main_dist:.1f} m")
 
 branches = [r for r in rivers if r["name"].startswith("Tributary_")]
 branch_dist = min(distance_to_segment(0.0, 0.0, s) for s in segments if s["name"].startswith("Tributary_"))
@@ -247,7 +249,7 @@ boundaries = [r for r in regions if is_boundary(r)]
 report(len(boundaries) == 8, "边界山体带", f"{len(boundaries)} 条，覆盖四象限外侧")
 
 note = design["layers"][2]["note"]
-report("向中心支流" in note and "不到达中心" in note and "湖区内部无河流" in note,
+report("小幅度蜿蜒" in note and "向中心支流" in note and "不到达中心" in note and "湖区内部无河流" in note,
        "河流设计说明", note)
 
 # --- Pixel-level regeneration comparison -------------------------------------
