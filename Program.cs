@@ -19,11 +19,15 @@ string outputDir = Path.Combine(projectRoot, cfg.Output.Directory);
 Directory.CreateDirectory(outputDir);
 
 Console.WriteLine($"Config: {configPath}");
-Console.WriteLine($"Generating {size}x{size} terrain maps from config...");
+Console.WriteLine($"Generating {size}x{size} layered terrain maps from config...");
+Console.WriteLine($"Regions: {cfg.Regions.Count}, Rivers: {cfg.Rivers.Count}");
 
-GenerateMap(cfg.Output.HeightFile, MapKind.Height);
-GenerateMap(cfg.Output.MoistureFile, MapKind.Moisture);
-GenerateMap(cfg.Output.TemperatureFile, MapKind.Temperature);
+var baseRegion = cfg.Regions.FirstOrDefault(r => r.Id == "B11")
+                 ?? throw new InvalidDataException("配置缺少 B11 草坪基底。");
+var regionOrder = BuildRegionOrder(cfg.Regions);
+var riverSegments = BuildRiverSegments(cfg.Rivers);
+
+GenerateAll(regionOrder, riverSegments);
 WriteAssetManifest(Path.Combine(outputDir, cfg.Output.AssetManifestFile));
 WriteReadme(Path.Combine(outputDir, cfg.Output.ReadmeFile));
 Console.WriteLine("Done.");
@@ -44,129 +48,185 @@ static string FindConfig()
     throw new FileNotFoundException("未找到 Config/terrain_config.json。", candidates[0]);
 }
 
-void GenerateMap(string fileName, MapKind kind)
+static List<RegionConfig> BuildRegionOrder(List<RegionConfig> regions)
 {
-    string path = Path.Combine(outputDir, fileName);
-    var stats = new Stats();
-    using var fs = File.Create(path);
-    using var bw = new BinaryWriter(fs, Encoding.ASCII, leaveOpen: true);
-    Png16.Begin(bw, size, size);
-    byte[] row = new byte[1 + size * 2];
+    var rest = regions.Where(r => r.Id != "B11").ToList();
+    bool IsBoundary(RegionConfig r) => r.Role.Equals("boundary", StringComparison.OrdinalIgnoreCase);
+
+    var normal = rest.Where(r => !IsBoundary(r) && r.Id != "B00")
+                     .OrderByDescending(r => Math.Max(r.Size[0], r.Size[1]))
+                     .ToList();
+    var boundary = rest.Where(IsBoundary).OrderByDescending(r => Math.Max(r.Size[0], r.Size[1])).ToList();
+    var capital = rest.FirstOrDefault(r => r.Id == "B00");
+
+    var ordered = new List<RegionConfig>();
+    ordered.AddRange(normal);
+    ordered.AddRange(boundary);
+    if (capital != null) ordered.Add(capital);
+    return ordered;
+}
+
+static List<RiverSegment> BuildRiverSegments(List<RiverConfig> rivers)
+{
+    var segments = new List<RiverSegment>();
+    foreach (var river in rivers)
+    {
+        for (int i = 0; i < river.Waypoints.Count - 1; i++)
+        {
+            double[] a = river.Waypoints[i];
+            double[] b = river.Waypoints[i + 1];
+            segments.Add(new RiverSegment(a[0], a[1], b[0], b[1], river.WidthMeters));
+        }
+    }
+    return segments;
+}
+
+void GenerateAll(List<RegionConfig> regionOrder, List<RiverSegment> rivers)
+{
+    var statsH = new Stats();
+    var statsM = new Stats();
+    var statsT = new Stats();
+
+    using var fh = File.Create(Path.Combine(outputDir, cfg.Output.HeightFile));
+    using var fm = File.Create(Path.Combine(outputDir, cfg.Output.MoistureFile));
+    using var ft = File.Create(Path.Combine(outputDir, cfg.Output.TemperatureFile));
+    using var bwH = new BinaryWriter(fh, Encoding.ASCII, leaveOpen: true);
+    using var bwM = new BinaryWriter(fm, Encoding.ASCII, leaveOpen: true);
+    using var bwT = new BinaryWriter(ft, Encoding.ASCII, leaveOpen: true);
+    var pngH = new Png16Writer(bwH, size, size);
+    var pngM = new Png16Writer(bwM, size, size);
+    var pngT = new Png16Writer(bwT, size, size);
+
+    byte[] rowH = new byte[1 + size * 2];
+    byte[] rowM = new byte[1 + size * 2];
+    byte[] rowT = new byte[1 + size * 2];
+    rowH[0] = rowM[0] = rowT[0] = 0;
 
     for (int r = 0; r < size; r++)
     {
-        double x = world / 2.0 - r * world / (size - 1); // top=north
-        row[0] = 0;
+        double x = world / 2.0 - r * world / (size - 1);
         for (int c = 0; c < size; c++)
         {
-            double y = -world / 2.0 + c * world / (size - 1); // left=west
-            double h = HeightMeters(x, y, cfg);
-            double value = kind switch
-            {
-                MapKind.Height => Clamp01((h - cfg.World.HeightMinMeters) / (cfg.World.HeightMaxMeters - cfg.World.HeightMinMeters)),
-                MapKind.Moisture => Moisture01(x, y, h, cfg),
-                _ => Temperature01(x, y, h, cfg)
-            };
-            ushort sample = (ushort)Math.Round(Clamp01(value) * 65535.0);
-            int k = 1 + c * 2;
-            row[k] = (byte)(sample >> 8);
-            row[k + 1] = (byte)sample;
-            stats.Add(value);
+            double y = -world / 2.0 + c * world / (size - 1);
+            var (h, m, t) = SamplePixel(x, y, regionOrder, rivers);
+
+            WriteUshort(rowH, c, NormalizeHeight(h));
+            WriteUshort(rowM, c, Clamp01(m));
+            WriteUshort(rowT, c, t);
+
+            statsH.Add(h);
+            statsM.Add(m);
+            statsT.Add(t);
         }
-        Png16.WriteData(bw, row);
-        if (r % 512 == 0) Console.WriteLine($"{kind}: row {r}/{size}");
+        pngH.WriteRow(rowH);
+        pngM.WriteRow(rowM);
+        pngT.WriteRow(rowT);
+        if (r % 512 == 0) Console.WriteLine($"row {r}/{size}");
     }
 
-    Png16.End(bw);
-    string statsPath = Path.Combine(outputDir, Path.GetFileNameWithoutExtension(fileName) + ".stats.txt");
-    File.WriteAllText(statsPath, stats.ToString());
-    Console.WriteLine($"Saved {path} | {stats}");
+    pngH.Finish(); pngM.Finish(); pngT.Finish();
+    File.WriteAllText(Path.Combine(outputDir, "T_Heightmap_16K.stats.txt"), statsH.ToString());
+    File.WriteAllText(Path.Combine(outputDir, "T_Moisture_16K.stats.txt"), statsM.ToString());
+    File.WriteAllText(Path.Combine(outputDir, "T_Temperature_16K.stats.txt"), statsT.ToString());
+    Console.WriteLine($"Saved {cfg.Output.HeightFile} | {statsH}");
+    Console.WriteLine($"Saved {cfg.Output.MoistureFile} | {statsM}");
+    Console.WriteLine($"Saved {cfg.Output.TemperatureFile} | {statsT}");
 }
 
-static double HeightMeters(double x, double y, TerrainConfig config)
+(double H, double M, double T) SamplePixel(
+    double x,
+    double y,
+    List<RegionConfig> regionOrder,
+    List<RiverSegment> rivers)
 {
-    var w = config.World;
-    double h = w.BaseElevation
-               + w.BaseRipple.Amplitude * Math.Sin(x * w.BaseRipple.FreqX) * Math.Sin(y * w.BaseRipple.FreqY);
-    foreach (var feature in config.HeightFeatures)
-        h += FeatureValue(x, y, h, feature);
-    return Math.Clamp(h, w.ElevationClampMin, w.ElevationClampMax);
-}
-
-static double Moisture01(double x, double y, double h, TerrainConfig config)
-{
-    var m = config.Moisture;
-    double half = config.World.SizeMeters / 2.0;
-    double v = m.Base + m.NorthGradient * ((x + half) / config.World.SizeMeters)
-                     + m.EastGradient * ((y + half) / config.World.SizeMeters);
-    foreach (var noise in m.Noise)
-        v += noise.Amplitude * Math.Sin(x * noise.FreqX + y * noise.FreqY);
-    foreach (var feature in m.Features)
-        v += FeatureValue(x, y, h, feature);
-    if (h > m.HeightPenaltyAbove)
-        v -= (h - m.HeightPenaltyAbove) * m.HeightPenaltyPerMeter;
-    return Clamp01(v);
-}
-
-static double Temperature01(double x, double y, double h, TerrainConfig config)
-{
-    var t = config.Temperature;
-    double tempC = t.BaseC
-                   + t.NorthGradientPerMeter * x
-                   + t.EastGradientPerMeter * y
-                   + t.LapseRatePerMeter * (h - t.ReferenceElevation);
-    foreach (var feature in t.Regional)
-        tempC += FeatureValue(x, y, h, feature);
-    foreach (var noise in t.Noise)
-        tempC += noise.Amplitude * Math.Sin(x * noise.FreqX + y * noise.FreqY);
-    double span = t.NormalizeMaxC - t.NormalizeMinC;
-    return Clamp01((tempC - t.NormalizeMinC) / span);
-}
-
-static double FeatureValue(double x, double y, double h, FeatureConfig f)
-{
-    return f.Type switch
+    RegionConfig? picked = null;
+    foreach (var region in regionOrder)
     {
-        "gaussian" => f.Amplitude * Gaussian(x, y, f),
-        "expBand" => f.Amplitude * ExpBand(x, y, f),
-        "dunes" => Gaussian(x, y, f) * (f.Base + f.Amplitude * (0.5 + 0.5 * Math.Sin(y * f.FreqY + x * f.FreqX))),
-        "volcano" => Volcano(x, y, f),
-        _ => 0.0
-    };
+        if (Contains(region, x, y)) picked = region;
+    }
+    var src = picked ?? baseRegion;
+
+    double minH = src.Elevation.Length > 0 ? src.Elevation[0] : 50;
+    double maxH = src.Elevation.Length > 1 ? src.Elevation[1] : minH + 20;
+    double span = Math.Max(1.0, maxH - minH);
+    double h = (minH + maxH) / 2.0
+               + 0.16 * span * Math.Sin(x * 0.0031) * Math.Cos(y * 0.0027);
+
+    double m = src.Moisture + 0.04 * Math.Sin(x * 0.0021 + y * 0.0014);
+    double wet = 0.0;
+
+    foreach (var seg in rivers)
+    {
+        if (x < seg.MinX - seg.Width || x > seg.MaxX + seg.Width ||
+            y < seg.MinY - seg.Width || y > seg.MaxY + seg.Width) continue;
+        double d = DistanceToSegment(x, y, seg);
+        double influence = seg.Width * 3.0;
+        if (d < influence)
+        {
+            double k = 1.0 - d / influence;
+            h -= 55.0 * k;
+            wet = Math.Max(wet, 0.30 * k);
+        }
+    }
+
+    m += wet;
+    double tempC = src.TemperatureC
+                   - 0.006 * (h - 50.0)
+                   + 0.8 * Math.Sin(x * 0.0012 - y * 0.0011);
+    double t = Clamp01((tempC + 20.0) / 55.0);
+
+    return (
+        Math.Clamp(h, cfg.World.ElevationClampMin, cfg.World.ElevationClampMax),
+        Clamp01(m),
+        t
+    );
 }
 
-static double Gaussian(double x, double y, FeatureConfig f)
+static bool Contains(RegionConfig r, double x, double y)
 {
-    if (f.Sx == 0 || f.Sy == 0) return 0;
-    return Math.Exp(-0.5 * (Pow2((x - f.Cx) / f.Sx) + Pow2((y - f.Cy) / f.Sy)));
+    if (r.Size.Length < 2) return false;
+    double hx = r.Size[0] / 2.0;
+    double hy = r.Size[1] / 2.0;
+    return Math.Abs(x - r.Center[0]) <= hx && Math.Abs(y - r.Center[1]) <= hy;
 }
 
-static double ExpBand(double x, double y, FeatureConfig f)
+static double DistanceToSegment(double x, double y, RiverSegment s)
 {
-    if (f.Sx == 0 || f.Sy == 0) return 0;
-    return Math.Exp(-Pow2((y - f.Cy) / f.Sy)) * Math.Exp(-Pow2((x - f.Cx) / f.Sx));
+    double dx = s.X1 - s.X0;
+    double dy = s.Y1 - s.Y0;
+    double len2 = dx * dx + dy * dy;
+    if (len2 == 0) return Math.Sqrt(Math.Pow(x - s.X0, 2) + Math.Pow(y - s.Y0, 2));
+    double t = Math.Clamp(((x - s.X0) * dx + (y - s.Y0) * dy) / len2, 0.0, 1.0);
+    double px = s.X0 + t * dx;
+    double py = s.Y0 + t * dy;
+    return Math.Sqrt(Math.Pow(x - px, 2) + Math.Pow(y - py, 2));
 }
 
-static double Volcano(double x, double y, FeatureConfig f)
+double NormalizeHeight(double h) =>
+    Clamp01((h - cfg.World.HeightMinMeters) / (cfg.World.HeightMaxMeters - cfg.World.HeightMinMeters));
+
+static void WriteUshort(byte[] row, int column, double value01)
 {
-    if (f.Radius == 0) return 0;
-    double vr = Math.Sqrt(Pow2((x - f.Cx) / f.Radius) + Pow2((y - f.Cy) / f.Radius));
-    return vr < 1.0 ? f.Amplitude * Math.Pow(1.0 - vr, f.Power) : 0.0;
+    ushort sample = (ushort)Math.Round(Clamp01(value01) * 65535.0);
+    int k = 1 + column * 2;
+    row[k] = (byte)(sample >> 8);
+    row[k + 1] = (byte)sample;
 }
 
-static double Pow2(double v) => v * v;
 static double Clamp01(double v) => Math.Clamp(v, 0.0, 1.0);
 
 void WriteAssetManifest(string path)
 {
     var sb = new StringBuilder();
-    sb.AppendLine("BiomeID,BiomeName,CenterX_m,CenterY_m,ElevMin_m,ElevMax_m,MaterialSet,DataLayer,PrimaryTree,Shrub,Grass,Meshes");
+    sb.AppendLine("BiomeID,BiomeName,CenterX_m,CenterY_m,SizeX_m,SizeY_m,Role,ElevMin_m,ElevMax_m,MaterialSet,DataLayer,PrimaryTree,Shrub,Grass,Meshes");
     foreach (var region in cfg.Regions)
     {
         string meshes = string.Join("|", region.Assets.Meshes);
-        sb.AppendLine(string.Join(',',
+        sb.AppendLine(string.Join(",",
             Csv(region.Id), Csv(region.Name),
             Csv(region.Center[0].ToString("F1")), Csv(region.Center[1].ToString("F1")),
+            Csv(region.Size[0].ToString("F1")), Csv(region.Size[1].ToString("F1")),
+            Csv(string.IsNullOrEmpty(region.Role) ? "normal" : region.Role),
             Csv(region.Elevation[0].ToString("F1")), Csv(region.Elevation[1].ToString("F1")),
             Csv(region.Assets.MaterialSet), Csv(region.Assets.DataLayer),
             Csv(region.Assets.Tree), Csv(region.Assets.Shrub), Csv(region.Assets.Grass), Csv(meshes)));
@@ -182,12 +242,13 @@ static string Csv(string value) => value.Contains(',') || value.Contains('"')
 void WriteReadme(string path)
 {
     var sb = new StringBuilder();
-    sb.AppendLine($"Generated from Config/terrain_config.json (version {cfg.Version}).");
+    sb.AppendLine($"Generated from Config/terrain_config.json (version {cfg.Version}) using layered square layout.");
     sb.AppendLine($"Resolution: {size}x{size}.");
     sb.AppendLine($"Height: 16-bit grayscale, meters normalized to {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0}m.");
     sb.AppendLine("Moisture/Temperature: 16-bit linear grayscale normalized 0..1.");
     sb.AppendLine("Coordinate mapping: image left=west, right=east, top=north, bottom=south.");
-    sb.AppendLine($"Asset manifest: {cfg.Output.AssetManifestFile} ({cfg.Regions.Count} regions).");
+    sb.AppendLine($"Regions: {cfg.Regions.Count}, Rivers: {cfg.Rivers.Count}.");
+    sb.AppendLine($"Asset manifest: {cfg.Output.AssetManifestFile}.");
     File.WriteAllText(path, sb.ToString());
 }
 
@@ -197,9 +258,7 @@ sealed class TerrainConfig
     public WorldConfig World { get; set; } = new();
     public OutputConfig Output { get; set; } = new();
     public List<RegionConfig> Regions { get; set; } = new();
-    public List<FeatureConfig> HeightFeatures { get; set; } = new();
-    public MoistureConfig Moisture { get; set; } = new();
-    public TemperatureConfig Temperature { get; set; } = new();
+    public List<RiverConfig> Rivers { get; set; } = new();
 }
 
 sealed class WorldConfig
@@ -210,17 +269,8 @@ sealed class WorldConfig
     public double HeightMaxMeters { get; set; }
     public double ElevationClampMin { get; set; }
     public double ElevationClampMax { get; set; }
-    public double BaseElevation { get; set; }
-    public RippleConfig BaseRipple { get; set; } = new();
     public int PcgSeed { get; set; }
     public string Coordinate { get; set; } = "";
-}
-
-sealed class RippleConfig
-{
-    public double Amplitude { get; set; }
-    public double FreqX { get; set; }
-    public double FreqY { get; set; }
 }
 
 sealed class OutputConfig
@@ -251,6 +301,8 @@ sealed class RegionConfig
     public double[] TreeScale { get; set; } = new double[2];
     public double ExclusionRadius { get; set; }
     public RegionAssets Assets { get; set; } = new();
+    public string Role { get; set; } = "";
+    public string BoundaryRole { get; set; } = "";
 }
 
 sealed class RegionAssets
@@ -263,51 +315,31 @@ sealed class RegionAssets
     public List<string> Meshes { get; set; } = new();
 }
 
-sealed class FeatureConfig
+sealed class RiverConfig
 {
-    public string Type { get; set; } = "";
-    public string Region { get; set; } = "";
-    public double Cx { get; set; }
-    public double Cy { get; set; }
-    public double Sx { get; set; }
-    public double Sy { get; set; }
-    public double Amplitude { get; set; }
-    public double Radius { get; set; }
-    public double Power { get; set; }
-    public double Base { get; set; }
-    public double FreqX { get; set; }
-    public double FreqY { get; set; }
+    public string Name { get; set; } = "";
+    public List<double[]> Waypoints { get; set; } = new();
+    public double WidthMeters { get; set; }
 }
 
-sealed class NoiseConfig
+sealed class RiverSegment
 {
-    public double Amplitude { get; set; }
-    public double FreqX { get; set; }
-    public double FreqY { get; set; }
-}
+    public double X0 { get; }
+    public double Y0 { get; }
+    public double X1 { get; }
+    public double Y1 { get; }
+    public double Width { get; }
+    public double MinX { get; }
+    public double MaxX { get; }
+    public double MinY { get; }
+    public double MaxY { get; }
 
-sealed class MoistureConfig
-{
-    public double Base { get; set; }
-    public double NorthGradient { get; set; }
-    public double EastGradient { get; set; }
-    public List<NoiseConfig> Noise { get; set; } = new();
-    public List<FeatureConfig> Features { get; set; } = new();
-    public double HeightPenaltyAbove { get; set; }
-    public double HeightPenaltyPerMeter { get; set; }
-}
-
-sealed class TemperatureConfig
-{
-    public double BaseC { get; set; }
-    public double NorthGradientPerMeter { get; set; }
-    public double EastGradientPerMeter { get; set; }
-    public double LapseRatePerMeter { get; set; }
-    public double ReferenceElevation { get; set; }
-    public List<FeatureConfig> Regional { get; set; } = new();
-    public List<NoiseConfig> Noise { get; set; } = new();
-    public double NormalizeMinC { get; set; }
-    public double NormalizeMaxC { get; set; }
+    public RiverSegment(double x0, double y0, double x1, double y1, double width)
+    {
+        X0 = x0; Y0 = y0; X1 = x1; Y1 = y1; Width = width;
+        MinX = Math.Min(x0, x1); MaxX = Math.Max(x0, x1);
+        MinY = Math.Min(y0, y1); MaxY = Math.Max(y0, y1);
+    }
 }
 
 sealed class Stats
@@ -318,44 +350,44 @@ sealed class Stats
     public override string ToString() => $"min={Min:F6}, max={Max:F6}, mean={Sum / Count:F6}, samples={Count}";
 }
 
-static class Png16
+sealed class Png16Writer
 {
     static readonly uint[] Table = BuildTable();
-    static MemoryStream? Compressed;
-    static ZLibStream? Zlib;
+    readonly BinaryWriter _w;
+    readonly MemoryStream _compressed = new();
+    readonly ZLibStream _zlib;
 
-    public static void Begin(BinaryWriter w, int width, int height)
+    public Png16Writer(BinaryWriter w, int width, int height)
     {
-        w.Write(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
+        _w = w;
+        _w.Write(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
         byte[] ihdr = new byte[13];
         WriteBE(ihdr, 0, (uint)width); WriteBE(ihdr, 4, (uint)height);
         ihdr[8] = 16; ihdr[9] = 0; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
-        Chunk(w, "IHDR", ihdr);
-        Compressed = new MemoryStream();
-        Zlib = new ZLibStream(Compressed, CompressionLevel.Optimal, leaveOpen: true);
+        Chunk("IHDR", ihdr);
+        _zlib = new ZLibStream(_compressed, CompressionLevel.Optimal, leaveOpen: true);
     }
 
-    public static void WriteData(BinaryWriter w, byte[] row)
+    public void WriteRow(byte[] row) => _zlib.Write(row, 0, row.Length);
+
+    public void Finish()
     {
-        Zlib!.Write(row, 0, row.Length);
+        _zlib.Dispose();
+        Chunk("IDAT", _compressed.ToArray());
+        _compressed.Dispose();
+        Chunk("IEND", Array.Empty<byte>());
     }
 
-    public static void End(BinaryWriter w)
+    void Chunk(string type, byte[] data)
     {
-        Zlib!.Dispose();
-        Chunk(w, "IDAT", Compressed!.ToArray());
-        Compressed.Dispose(); Compressed = null; Zlib = null;
-        Chunk(w, "IEND", Array.Empty<byte>());
-    }
-
-    static void Chunk(BinaryWriter w, string type, byte[] data)
-    {
-        w.Write(ToBE((uint)data.Length));
-        byte[] t = Encoding.ASCII.GetBytes(type); w.Write(t); w.Write(data);
+        _w.Write(ToBE((uint)data.Length));
+        byte[] t = Encoding.ASCII.GetBytes(type);
+        _w.Write(t);
+        _w.Write(data);
         byte[] crcIn = new byte[t.Length + data.Length];
         Buffer.BlockCopy(t, 0, crcIn, 0, t.Length);
         Buffer.BlockCopy(data, 0, crcIn, t.Length, data.Length);
-        w.Write(ToBE(Crc(crcIn)));
+        _w.Write(ToBE(Crc(crcIn)));
     }
 
     static uint Crc(byte[] bytes) { uint c = 0xffffffff; foreach (byte b in bytes) c = Table[(c ^ b) & 0xff] ^ (c >> 8); return c ^ 0xffffffff; }
@@ -363,5 +395,3 @@ static class Png16
     static byte[] ToBE(uint v) { var b = new byte[4]; WriteBE(b, 0, v); return b; }
     static void WriteBE(byte[] b, int o, uint v) { b[o] = (byte)(v >> 24); b[o + 1] = (byte)(v >> 16); b[o + 2] = (byte)(v >> 8); b[o + 3] = (byte)v; }
 }
-
-enum MapKind { Height, Moisture, Temperature }
