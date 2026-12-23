@@ -1,0 +1,17 @@
+﻿BiomeID,BiomeName,PCGGraph,TreeKeys,ShrubKeys,GroundKeys,SupplementKeys,TreeDensityPerSqm,MinDistance_m,MinScale,MaxScale,MaxSlopeDeg,EndCullCm,RoadExclusion_m,BuildingExclusion_m,RiverBankExclusion_m,Seed
+B11,金穗草原,PCG_Sub_Grassland,SM_Tree_Acacia,SM_Shrub_Thornbush,Grass_SavannaTall,SM_Grass_Transition_Meadow,0.013,1.6,0.9,1.45,12.0,3500.0,8.0,14,9,20261121
+B01,农田平原,PCG_Sub_Grassland,SM_Tree_Oak,SM_Shrub_Bramble,Crop_Wheat,SM_Grass_Transition_Meadow|SM_Tree_Oak_VariantB,0.006,1.6,0.9,1.2,4.0,18000.0,12.0,14,9,20261121
+B05,霜牙雪山,PCG_Sub_Alpine,SM_Tree_Spruce_Snow,SM_Shrub_Juniper,SM_Moss_Rock,SM_Tree_Spruce_Snow_VariantB,0.14,3.5,0.7,1.15,55.0,18000.0,10.0,14,9,20261121
+B15,永冻苔原,PCG_Sub_Alpine,,SM_Shrub_DwarfWillow,SM_Moss_Reindeer,SM_Tree_Spruce_Snow_VariantB,0.0,1.6,0.7,1.0,8.0,3500.0,6,14,9,20261121
+B06,黑松针林,PCG_Sub_Conifer,SM_Tree_Pine_Tall,SM_Shrub_Bilberry,SM_Fern_Bracken,SM_Tree_Pine_Tall_VariantB,0.22,3.5,0.85,1.3,28.0,3500.0,10.0,14,9,20261121
+B16,红岩台地,PCG_Sub_Arid,SM_Tree_Juniper_Utah,SM_Shrub_Sagebrush,SM_Grass_Desert,SM_Grass_Transition_Dry,0.01,1.6,0.8,1.25,85.0,6000.0,8.0,14,9,20261121
+B14,焦土火山,PCG_Sub_Volcanic,SM_Tree_Snag_Charred,SM_Shrub_AshTolerant,,,0.016,1.6,0.7,1.1,40.0,18000.0,15.0,14,9,20261121
+B09,赤峡峡谷,PCG_Sub_Arid,SM_Tree_Cottonwood,SM_Shrub_CanyonScrub,SM_Grass_Desert,SM_Grass_Transition_Dry,0.008,1.6,0.8,1.2,88.0,18000.0,10.0,14,9,20261121
+B13,鸣沙沙漠,PCG_Sub_Arid,SM_Tree_Palm_Date,SM_Shrub_Sagebrush,SM_Grass_SandReed,SM_Grass_Transition_Dry,0.003,1.6,0.85,1.3,32.0,3500.0,6,14,9,20261121
+B12,碎岩荒漠,PCG_Sub_Arid,SM_Tree_Dead_Stripped,SM_Shrub_Creosote,SM_Grass_Desert,SM_Grass_Transition_Dry,0.0,1.6,0.8,1.2,35.0,18000.0,6,14,9,20261121
+B02,翠河草甸,PCG_Sub_Wetland,SM_Tree_Birch,SM_Shrub_Bramble,Grass_MeadowMix,SM_Grass_Transition_Meadow|SM_Tree_Willow_VariantB,0.008,1.6,0.85,1.25,7.0,3500.0,10.0,14,9,20261121
+B07,翡翠雨林,PCG_Sub_Jungle,SM_Tree_Rain_Canopy,SM_Fern_Giant,SM_Leaf_Monstera,SM_Tree_Rain_Canopy_VariantB,0.09,3.5,0.9,1.4,30.0,18000.0,12.0,14,9,20261121
+B03,疏林丘陵,PCG_Sub_Conifer,SM_Tree_Oak,SM_Shrub_Gorse,SM_Fern_Bracken,SM_Tree_Oak_VariantB|SM_Grass_Transition_Meadow,0.033,1.6,0.8,1.3,14.0,6000.0,10.0,14,9,20261121
+B08,千岛湖泊,PCG_Sub_Wetland,SM_Tree_Willow,SM_Reed_Common,SM_WaterLily,SM_Tree_Willow_VariantB|SM_Reed_Bank_Cluster|SM_Rock_Riprap_Small,0.04,1.6,0.85,1.25,10.0,3500.0,8.0,14,4,20261121
+B10,幽瘴沼泽,PCG_Sub_Wetland,SM_Tree_Cypress_Bald,SM_Shrub_Mangrove,SM_Grass_Sedge,SM_Reed_Bank_Cluster,0.05,1.6,1.0,1.5,6.0,3500.0,8.0,14,4,20261121
+B04,河谷湿地,PCG_Sub_Wetland,SM_Tree_Willow,SM_Reed_Common,SM_Grass_Sedge,SM_Tree_Willow_VariantB|SM_Reed_Bank_Cluster|SM_Rock_Riprap_Small,0.02,1.6,0.9,1.2,4.0,3500.0,8.0,14,4,20261121

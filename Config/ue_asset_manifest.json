@@ -1,13 +1,14 @@
 {
-  "version": 1,
-  "title": "UE 资产路径配置清单 · OpenWorld_16K_CentralCapital",
-  "generatedFrom": "Config/terrain_config.json + Scripts/build_open_world.py",
+  "version": 2,
+  "title": "UE 资产路径配置清单 · OpenWorld_16K_CentralCapital v2",
+  "generatedFrom": "Config/terrain_config.json v2 + Scripts/build_asset_registry.py",
   "contentRoot": "/Game/_World",
   "placeholderRoot": "/Game/_World/_Placeholder",
   "usage": [
-    "按 biomeRequirements[BiomeID].assets 查看每个地形需要的资产 Key（tree/shrub/grass/meshes）",
-    "在 assets[].uePath 与 sharedAssets[].uePath 填入真实 UE 资产路径；uePath 为空时脚本使用 _Placeholder 下的同名占位物",
-    "完成填写后把对应条目 status 改为 ready；路径变更后只需改本文件，不改 Config/terrain_config.json"
+    "所有场景资产使用逻辑 key，不在关卡蓝图中硬编码 /Game 路径",
+    "把真实 UE 对象路径填入 assets[].uePath；脚本按 uePath → suggestedPath → placeholderPath 回退",
+    "道路/植被/城镇包分别通过 sceneAssetPackages.roads / vegetation / towns 查询",
+    "路径变更只修改本文件并运行 Scripts/validate_asset_registry.py"
   ],
   "categoryDirs": {
     "tree": "/Game/_World/Vegetation/Trees",
@@ -20,13 +21,23 @@
     "masterMaterial": "/Game/_World/Materials/Master",
     "texture": "/Game/_World/Materials/Textures",
     "water": "/Game/_World/Water",
-    "road": "/Game/_World/Roads"
+    "road": "/Game/_World/Roads",
+    "town": "/Game/_World/Towns",
+    "fx": "/Game/_World/FX",
+    "audio": "/Game/_World/Audio",
+    "pcg": "/Game/_World/PCG"
   },
   "summary": {
     "biomeTypes": 17,
     "regionInstances": 39,
-    "uniqueAssets": 122,
-    "sharedAssets": 28
+    "uniqueAssets": 167,
+    "sharedAssets": 28,
+    "version": 2,
+    "scenePackages": {
+      "roads": 15,
+      "vegetation": 11,
+      "towns": 19
+    }
   },
   "assets": [
     {
@@ -66,308 +77,6 @@
       "status": "pending"
     },
     {
-      "key": "MI_Ice_Crevasse",
-      "category": "prop",
-      "type": "MaterialInstance",
-      "usedByBiomes": [
-        "B05"
-      ],
-      "instanceRefs": 8,
-      "suggestedPath": "/Game/_World/Props/MI_Ice_Crevasse",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "MI_Trail_Worn",
-      "category": "prop",
-      "type": "MaterialInstance",
-      "usedByBiomes": [
-        "B11"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/MI_Trail_Worn",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Arch_Natural",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B09"
-      ],
-      "instanceRefs": 4,
-      "suggestedPath": "/Game/_World/Rock/SM_Arch_Natural",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Balancing_Rock",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B09",
-        "B16"
-      ],
-      "instanceRefs": 7,
-      "suggestedPath": "/Game/_World/Rock/SM_Balancing_Rock",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Barn_Open",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B02"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Barn_Open",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Basalt_Colonnade",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B14"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Rock/SM_Basalt_Colonnade",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Boardwalk_8m",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B04"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/Props/SM_Boardwalk_8m",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Boardwalk_Rotten",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B10"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Boardwalk_Rotten",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Bone_Carcass",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B15"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/Props/SM_Bone_Carcass",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Boulder_Sandstone",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B03"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Rock/SM_Boulder_Sandstone",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Bridge_Wood_24m",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B02"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Bridge_Wood_24m",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Buttress_Root",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B10"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Buttress_Root",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Cairn",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B02"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Cairn",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Cairn_Stack",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B15"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/Props/SM_Cairn_Stack",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Capital_Spire",
-      "category": "landmark",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B00"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/City/SM_Capital_Spire",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Cliff_Mesa_40m",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B09"
-      ],
-      "instanceRefs": 4,
-      "suggestedPath": "/Game/_World/Rock/SM_Cliff_Mesa_40m",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Cliff_Mesa_60m",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B09",
-        "B16"
-      ],
-      "instanceRefs": 7,
-      "suggestedPath": "/Game/_World/Rock/SM_Cliff_Mesa_60m",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Cliffwalk_Iron",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B09"
-      ],
-      "instanceRefs": 4,
-      "suggestedPath": "/Game/_World/Rock/SM_Cliffwalk_Iron",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Den_Mound",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B06"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Den_Mound",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Dock_Stone",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B08"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Dock_Stone",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Dock_Wood",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B00"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Dock_Wood",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Driftwood",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B08"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Driftwood",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Erratic_Boulder",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B15"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/Rock/SM_Erratic_Boulder",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Farmhouse",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B01"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Farmhouse",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Fence_Wood",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B01"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Fence_Wood",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
       "key": "SM_Fern_Bracken",
       "category": "grass",
       "type": "StaticMesh",
@@ -377,42 +86,6 @@
       ],
       "instanceRefs": 2,
       "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Fern_Bracken",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Fern_Giant",
-      "category": "shrub",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B07"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Vegetation/Shrubs/SM_Fern_Giant",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_FishHut",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B04"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/Props/SM_FishHut",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Floating_Mat",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B10"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Floating_Mat",
       "uePath": "",
       "status": "pending"
     },
@@ -429,14 +102,101 @@
       "status": "pending"
     },
     {
-      "key": "SM_Fumarole",
-      "category": "prop",
+      "key": "SM_Grass_Desert",
+      "category": "grass",
       "type": "StaticMesh",
       "usedByBiomes": [
-        "B14"
+        "B09",
+        "B12",
+        "B16"
+      ],
+      "instanceRefs": 12,
+      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Grass_Desert",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Grass_SandReed",
+      "category": "grass",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B13"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Grass_SandReed",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Grass_Sedge",
+      "category": "grass",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B04",
+        "B10"
       ],
       "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Props/SM_Fumarole",
+      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Grass_Sedge",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Leaf_Monstera",
+      "category": "grass",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B07"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Leaf_Monstera",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Moss_Reindeer",
+      "category": "grass",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B15"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Moss_Reindeer",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Moss_Rock",
+      "category": "grass",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B05"
+      ],
+      "instanceRefs": 8,
+      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Moss_Rock",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_WaterLily",
+      "category": "grass",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B08"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_WaterLily",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Capital_Spire",
+      "category": "landmark",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B00"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/City/SM_Capital_Spire",
       "uePath": "",
       "status": "pending"
     },
@@ -549,93 +309,6 @@
       "status": "pending"
     },
     {
-      "key": "SM_GrassTuft_Base",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B13"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_GrassTuft_Base",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Grass_Desert",
-      "category": "grass",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B09",
-        "B12",
-        "B16"
-      ],
-      "instanceRefs": 12,
-      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Grass_Desert",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Grass_SandReed",
-      "category": "grass",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B13"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Grass_SandReed",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Grass_Sedge",
-      "category": "grass",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B04",
-        "B10"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Grass_Sedge",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Haystack",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B01"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Haystack",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Hedge_Box",
-      "category": "shrub",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B00"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Vegetation/Shrubs/SM_Hedge_Box",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Hoodoo_Spire",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B09"
-      ],
-      "instanceRefs": 4,
-      "suggestedPath": "/Game/_World/Rock/SM_Hoodoo_Spire",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
       "key": "SM_House_T1",
       "category": "landmark",
       "type": "StaticMesh",
@@ -684,6 +357,342 @@
       "status": "pending"
     },
     {
+      "key": "SM_Palace_Main",
+      "category": "landmark",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B00"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/City/SM_Palace_Main",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Shop_A",
+      "category": "landmark",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B00"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/City/SM_Shop_A",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Shop_B",
+      "category": "landmark",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B00"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/City/SM_Shop_B",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Shop_C",
+      "category": "landmark",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B00"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/City/SM_Shop_C",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Wall_Seg_20m",
+      "category": "landmark",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B00"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/City/SM_Wall_Seg_20m",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "PCG_Road_Exclusion",
+      "category": "pcg",
+      "type": "Blueprint",
+      "package": "road",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/PCG/PCG_Road_Exclusion",
+      "placeholderPath": "/Game/_World/_Placeholder/PCG_Road_Exclusion",
+      "status": "pending",
+      "required": true,
+      "notes": "road/water/building exclusion graph"
+    },
+    {
+      "key": "PCG_Sub_Transition_Blend",
+      "category": "pcg",
+      "type": "Blueprint",
+      "package": "transition",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/PCG/PCG_Sub_Transition_Blend",
+      "placeholderPath": "/Game/_World/_Placeholder/PCG_Sub_Transition_Blend",
+      "status": "pending",
+      "required": true,
+      "notes": "cross-biome density fade graph"
+    },
+    {
+      "key": "MI_Ice_Crevasse",
+      "category": "prop",
+      "type": "MaterialInstance",
+      "usedByBiomes": [
+        "B05"
+      ],
+      "instanceRefs": 8,
+      "suggestedPath": "/Game/_World/Props/MI_Ice_Crevasse",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "MI_Trail_Worn",
+      "category": "prop",
+      "type": "MaterialInstance",
+      "usedByBiomes": [
+        "B11"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/MI_Trail_Worn",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Barn_Open",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B02"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Barn_Open",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Boardwalk_8m",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B04"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/Props/SM_Boardwalk_8m",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Boardwalk_Rotten",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B10"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Boardwalk_Rotten",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Bone_Carcass",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B15"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/Props/SM_Bone_Carcass",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Bridge_Wood_24m",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B02"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Bridge_Wood_24m",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Buttress_Root",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B10"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Buttress_Root",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Cairn",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B02"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Cairn",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Cairn_Stack",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B15"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/Props/SM_Cairn_Stack",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Den_Mound",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B06"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Den_Mound",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Dock_Stone",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B08"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Dock_Stone",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Dock_Wood",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B00"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Dock_Wood",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Driftwood",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B08"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Driftwood",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Farmhouse",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B01"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Farmhouse",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Fence_Wood",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B01"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Fence_Wood",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_FishHut",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B04"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/Props/SM_FishHut",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Floating_Mat",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B10"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Floating_Mat",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Fumarole",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B14"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Props/SM_Fumarole",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_GrassTuft_Base",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B13"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_GrassTuft_Base",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Haystack",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B01"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Haystack",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
       "key": "SM_Ice_Serac",
       "category": "prop",
       "type": "StaticMesh",
@@ -716,18 +725,6 @@
       ],
       "instanceRefs": 3,
       "suggestedPath": "/Game/_World/Props/SM_LavaTube_Mouth",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Leaf_Monstera",
-      "category": "grass",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B07"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Leaf_Monstera",
       "uePath": "",
       "status": "pending"
     },
@@ -768,30 +765,6 @@
       "status": "pending"
     },
     {
-      "key": "SM_Moss_Reindeer",
-      "category": "grass",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B15"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Moss_Reindeer",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Moss_Rock",
-      "category": "grass",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B05"
-      ],
-      "instanceRefs": 8,
-      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_Moss_Rock",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
       "key": "SM_Net_Rack",
       "category": "prop",
       "type": "StaticMesh",
@@ -800,18 +773,6 @@
       ],
       "instanceRefs": 1,
       "suggestedPath": "/Game/_World/Props/SM_Net_Rack",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Palace_Main",
-      "category": "landmark",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B00"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/City/SM_Palace_Main",
       "uePath": "",
       "status": "pending"
     },
@@ -837,55 +798,6 @@
       ],
       "instanceRefs": 2,
       "suggestedPath": "/Game/_World/Props/SM_Piling_Wood",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Reed_Common",
-      "category": "shrub",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B04",
-        "B08"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Vegetation/Shrubs/SM_Reed_Common",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Rock_Pavement",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B11"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Rock/SM_Rock_Pavement",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Rock_Peak_A",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B05"
-      ],
-      "instanceRefs": 8,
-      "suggestedPath": "/Game/_World/Rock/SM_Rock_Peak_A",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
-      "key": "SM_Rock_Peak_B",
-      "category": "rock",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B05"
-      ],
-      "instanceRefs": 8,
-      "suggestedPath": "/Game/_World/Rock/SM_Rock_Peak_B",
       "uePath": "",
       "status": "pending"
     },
@@ -926,6 +838,512 @@
       "status": "pending"
     },
     {
+      "key": "SM_Skiff_Wreck",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B04"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/Props/SM_Skiff_Wreck",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Snag_Bleached",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B13"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Snag_Bleached",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Snag_Pine",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B06"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Snag_Pine",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_SpanishMoss_Clump",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B10"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_SpanishMoss_Clump",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Stone_Circle",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B06"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Stone_Circle",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Strangler_Fig",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B07"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Props/SM_Strangler_Fig",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Sulfur_Crust",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B14"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Props/SM_Sulfur_Crust",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Tent_Nomad",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B13"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Tent_Nomad",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Termite_Mound",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B11"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Termite_Mound",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_TreeFern_Trunk",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B07"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Props/SM_TreeFern_Trunk",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Tree_Swamp_Dead",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B10"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Tree_Swamp_Dead",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Vine_Bridge",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B07"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Props/SM_Vine_Bridge",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Watchtower_Wood",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B03"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Watchtower_Wood",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Well_Stone",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B13"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Well_Stone",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Windmill",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B01"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Windmill",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Wreck_Caravan",
+      "category": "prop",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B12"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Props/SM_Wreck_Caravan",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "MI_Road_Edge_Dust",
+      "category": "road",
+      "type": "MaterialInstance",
+      "package": "decals",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/MI_Road_Edge_Dust",
+      "placeholderPath": "/Game/_World/_Placeholder/MI_Road_Edge_Dust",
+      "status": "pending",
+      "required": true,
+      "notes": "dry road edge blend for arid routes"
+    },
+    {
+      "key": "MI_Road_Rut_Decal",
+      "category": "road",
+      "type": "MaterialInstance",
+      "package": "decals",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/MI_Road_Rut_Decal",
+      "placeholderPath": "/Game/_World/_Placeholder/MI_Road_Rut_Decal",
+      "status": "pending",
+      "required": true,
+      "notes": "road wear decal; reads RVT"
+    },
+    {
+      "key": "SM_Road_Boardwalk_8m",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "wetland",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Boardwalk_8m",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Boardwalk_8m",
+      "status": "pending",
+      "required": true,
+      "notes": "modular wetland boardwalk; snap every 8m"
+    },
+    {
+      "key": "SM_Road_Bridge_Stone_32m",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "bridge",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Bridge_Stone_32m",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Bridge_Stone_32m",
+      "status": "pending",
+      "required": true,
+      "notes": "32m stone bridge for main river crossings"
+    },
+    {
+      "key": "SM_Road_Bridge_Wood_24m",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "bridge",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Bridge_Wood_24m",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Bridge_Wood_24m",
+      "status": "pending",
+      "required": true,
+      "notes": "24m wood bridge for grassland tributaries"
+    },
+    {
+      "key": "SM_Road_Cobble_Straight",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "main_city",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Cobble_Straight",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Cobble_Straight",
+      "status": "pending",
+      "required": true,
+      "notes": "8m cobble road segment; RVT-ready"
+    },
+    {
+      "key": "SM_Road_Dirt_Straight",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "secondary",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Dirt_Straight",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Dirt_Straight",
+      "status": "pending",
+      "required": true,
+      "notes": "5m dirt segment for farm and forest routes"
+    },
+    {
+      "key": "SM_Road_Gravel_Straight",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "main_gravel",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Gravel_Straight",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Gravel_Straight",
+      "status": "pending",
+      "required": true,
+      "notes": "8m gravel segment for Royal roads"
+    },
+    {
+      "key": "SM_Road_Guardrail_Stone",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "safety",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Guardrail_Stone",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Guardrail_Stone",
+      "status": "pending",
+      "required": true,
+      "notes": "stone guardrail for city approaches"
+    },
+    {
+      "key": "SM_Road_Guardrail_Wood",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "safety",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Guardrail_Wood",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Guardrail_Wood",
+      "status": "pending",
+      "required": true,
+      "notes": "wood guardrail for river and forest routes"
+    },
+    {
+      "key": "SM_Road_Milestone",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "dressing",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Milestone",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Milestone",
+      "status": "pending",
+      "required": true,
+      "notes": "500m route marker; left/right variants optional"
+    },
+    {
+      "key": "SM_Road_Signpost",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "dressing",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Signpost",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Signpost",
+      "status": "pending",
+      "required": true,
+      "notes": "junction sign; text supplied by data table"
+    },
+    {
+      "key": "SM_Road_Trestle_20m",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "cliff",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Trestle_20m",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Trestle_20m",
+      "status": "pending",
+      "required": true,
+      "notes": "20m trestle for canyon/mesa gaps"
+    },
+    {
+      "key": "SM_Road_Tunnel_Mouth",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "cliff",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Road_Tunnel_Mouth",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Tunnel_Mouth",
+      "status": "pending",
+      "required": true,
+      "notes": "tunnel entrance paired with TUNNEL_OR_CUT markers"
+    },
+    {
+      "key": "SM_Arch_Natural",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B09"
+      ],
+      "instanceRefs": 4,
+      "suggestedPath": "/Game/_World/Rock/SM_Arch_Natural",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Balancing_Rock",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B09",
+        "B16"
+      ],
+      "instanceRefs": 7,
+      "suggestedPath": "/Game/_World/Rock/SM_Balancing_Rock",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Basalt_Colonnade",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B14"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Rock/SM_Basalt_Colonnade",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Boulder_Sandstone",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B03"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Rock/SM_Boulder_Sandstone",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Cliff_Mesa_40m",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B09"
+      ],
+      "instanceRefs": 4,
+      "suggestedPath": "/Game/_World/Rock/SM_Cliff_Mesa_40m",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Cliff_Mesa_60m",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B09",
+        "B16"
+      ],
+      "instanceRefs": 7,
+      "suggestedPath": "/Game/_World/Rock/SM_Cliff_Mesa_60m",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Cliffwalk_Iron",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B09"
+      ],
+      "instanceRefs": 4,
+      "suggestedPath": "/Game/_World/Rock/SM_Cliffwalk_Iron",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Erratic_Boulder",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B15"
+      ],
+      "instanceRefs": 2,
+      "suggestedPath": "/Game/_World/Rock/SM_Erratic_Boulder",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Hoodoo_Spire",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B09"
+      ],
+      "instanceRefs": 4,
+      "suggestedPath": "/Game/_World/Rock/SM_Hoodoo_Spire",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Rock_Pavement",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B11"
+      ],
+      "instanceRefs": 1,
+      "suggestedPath": "/Game/_World/Rock/SM_Rock_Pavement",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Rock_Peak_A",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B05"
+      ],
+      "instanceRefs": 8,
+      "suggestedPath": "/Game/_World/Rock/SM_Rock_Peak_A",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Rock_Peak_B",
+      "category": "rock",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B05"
+      ],
+      "instanceRefs": 8,
+      "suggestedPath": "/Game/_World/Rock/SM_Rock_Peak_B",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
       "key": "SM_Scree_Cone",
       "category": "rock",
       "type": "StaticMesh",
@@ -938,38 +1356,51 @@
       "status": "pending"
     },
     {
-      "key": "SM_Shop_A",
-      "category": "landmark",
+      "key": "SM_Yardang",
+      "category": "rock",
       "type": "StaticMesh",
       "usedByBiomes": [
-        "B00"
+        "B12"
       ],
       "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/City/SM_Shop_A",
+      "suggestedPath": "/Game/_World/Rock/SM_Yardang",
       "uePath": "",
       "status": "pending"
     },
     {
-      "key": "SM_Shop_B",
-      "category": "landmark",
+      "key": "SM_Fern_Giant",
+      "category": "shrub",
       "type": "StaticMesh",
       "usedByBiomes": [
-        "B00"
+        "B07"
       ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/City/SM_Shop_B",
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Vegetation/Shrubs/SM_Fern_Giant",
       "uePath": "",
       "status": "pending"
     },
     {
-      "key": "SM_Shop_C",
-      "category": "landmark",
+      "key": "SM_Hedge_Box",
+      "category": "shrub",
       "type": "StaticMesh",
       "usedByBiomes": [
         "B00"
       ],
       "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/City/SM_Shop_C",
+      "suggestedPath": "/Game/_World/Vegetation/Shrubs/SM_Hedge_Box",
+      "uePath": "",
+      "status": "pending"
+    },
+    {
+      "key": "SM_Reed_Common",
+      "category": "shrub",
+      "type": "StaticMesh",
+      "usedByBiomes": [
+        "B04",
+        "B08"
+      ],
+      "instanceRefs": 3,
+      "suggestedPath": "/Game/_World/Vegetation/Shrubs/SM_Reed_Common",
       "uePath": "",
       "status": "pending"
     },
@@ -1109,124 +1540,232 @@
       "status": "pending"
     },
     {
-      "key": "SM_Skiff_Wreck",
-      "category": "prop",
+      "key": "SM_Desert_Caravan_Camp",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B04"
-      ],
-      "instanceRefs": 2,
-      "suggestedPath": "/Game/_World/Props/SM_Skiff_Wreck",
+      "package": "desert",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Desert_Caravan_Camp",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Desert_Caravan_Camp",
+      "status": "pending",
+      "required": true,
+      "notes": "B12/B13 caravan camp"
     },
     {
-      "key": "SM_Snag_Bleached",
-      "category": "prop",
+      "key": "SM_Fish_Market",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B13"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Snag_Bleached",
+      "package": "lake_port",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Fish_Market",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Fish_Market",
+      "status": "pending",
+      "required": true,
+      "notes": "lake fishing market"
     },
     {
-      "key": "SM_Snag_Pine",
-      "category": "prop",
+      "key": "SM_Forest_Camp",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B06"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Snag_Pine",
+      "package": "forest",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Forest_Camp",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Forest_Camp",
+      "status": "pending",
+      "required": true,
+      "notes": "B06 camp / save point"
     },
     {
-      "key": "SM_SpanishMoss_Clump",
-      "category": "prop",
+      "key": "SM_Lake_Pier",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B10"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_SpanishMoss_Clump",
+      "package": "lake_port",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Lake_Pier",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Lake_Pier",
+      "status": "pending",
+      "required": true,
+      "notes": "lake pier module; waterline aligned"
     },
     {
-      "key": "SM_Stone_Circle",
-      "category": "prop",
+      "key": "SM_Mountain_Shelter",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B06"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Stone_Circle",
+      "package": "alpine",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Mountain_Shelter",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Mountain_Shelter",
+      "status": "pending",
+      "required": true,
+      "notes": "B05/B15 shelter and respawn point"
     },
     {
-      "key": "SM_Strangler_Fig",
-      "category": "prop",
+      "key": "SM_Swamp_Hut",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B07"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Props/SM_Strangler_Fig",
+      "package": "swamp",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Swamp_Hut",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Swamp_Hut",
+      "status": "pending",
+      "required": true,
+      "notes": "raised hut for B10"
     },
     {
-      "key": "SM_Sulfur_Crust",
-      "category": "prop",
+      "key": "SM_Town_Barracks",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B14"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Props/SM_Sulfur_Crust",
+      "package": "capital",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Barracks",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Barracks",
+      "status": "pending",
+      "required": true,
+      "notes": "guard barracks / quest hub"
     },
     {
-      "key": "SM_Tent_Nomad",
-      "category": "prop",
+      "key": "SM_Town_Dock_River",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B13"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Tent_Nomad",
+      "package": "river_port",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Dock_River",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Dock_River",
+      "status": "pending",
+      "required": true,
+      "notes": "river port module; keep 1325m+ from capital center"
     },
     {
-      "key": "SM_Termite_Mound",
-      "category": "prop",
+      "key": "SM_Town_Fountain",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B11"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Termite_Mound",
+      "package": "capital",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Fountain",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Fountain",
+      "status": "pending",
+      "required": true,
+      "notes": "central plaza landmark"
     },
     {
-      "key": "SM_TreeFern_Trunk",
-      "category": "prop",
+      "key": "SM_Town_Lamp",
+      "category": "town",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B07"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Props/SM_TreeFern_Trunk",
+      "package": "capital",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Lamp",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Lamp",
+      "status": "pending",
+      "required": true,
+      "notes": "street lamp with emissive and light socket"
+    },
+    {
+      "key": "SM_Town_Market_Stall",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "capital",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Market_Stall",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Market_Stall",
+      "status": "pending",
+      "required": true,
+      "notes": "market stall; 4 color variants recommended"
+    },
+    {
+      "key": "SM_Town_Plaza_Stone",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "capital",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Plaza_Stone",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Plaza_Stone",
+      "status": "pending",
+      "required": true,
+      "notes": "modular square; 20m tile"
+    },
+    {
+      "key": "SM_Town_Road_8m",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "capital",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Road_8m",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Road_8m",
+      "status": "pending",
+      "required": true,
+      "notes": "city street spline module"
+    },
+    {
+      "key": "SM_Town_Stable",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "capital",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Stable",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Stable",
+      "status": "pending",
+      "required": true,
+      "notes": "stable for horse/vehicle gameplay"
+    },
+    {
+      "key": "SM_Town_Well",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "village",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Town_Well",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Well",
+      "status": "pending",
+      "required": true,
+      "notes": "village water point"
+    },
+    {
+      "key": "SM_Village_Barn",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "village",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Village_Barn",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Village_Barn",
+      "status": "pending",
+      "required": true,
+      "notes": "barn for B01/B02"
+    },
+    {
+      "key": "SM_Village_Fence",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "village",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Village_Fence",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Village_Fence",
+      "status": "pending",
+      "required": true,
+      "notes": "snap fence segment 4m"
+    },
+    {
+      "key": "SM_Village_House_A",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "village",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Village_House_A",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Village_House_A",
+      "status": "pending",
+      "required": true,
+      "notes": "farm/grassland house"
+    },
+    {
+      "key": "SM_Village_House_B",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "village",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Village_House_B",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Village_House_B",
+      "status": "pending",
+      "required": true,
+      "notes": "wetland/forest house"
     },
     {
       "key": "SM_Tree_Acacia",
@@ -1387,18 +1926,6 @@
       "status": "pending"
     },
     {
-      "key": "SM_Tree_Swamp_Dead",
-      "category": "prop",
-      "type": "StaticMesh",
-      "usedByBiomes": [
-        "B10"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Tree_Swamp_Dead",
-      "uePath": "",
-      "status": "pending"
-    },
-    {
       "key": "SM_Tree_Willow",
       "category": "tree",
       "type": "StaticMesh",
@@ -1412,100 +1939,124 @@
       "status": "pending"
     },
     {
-      "key": "SM_Vine_Bridge",
-      "category": "prop",
+      "key": "SM_Grass_Transition_Dry",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B07"
-      ],
-      "instanceRefs": 3,
-      "suggestedPath": "/Game/_World/Props/SM_Vine_Bridge",
+      "package": "transition",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Grass_Transition_Dry",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Grass_Transition_Dry",
+      "status": "pending",
+      "required": true,
+      "notes": "shared dry grass for B12/B13/B16 blends"
     },
     {
-      "key": "SM_Wall_Seg_20m",
-      "category": "landmark",
+      "key": "SM_Grass_Transition_Meadow",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B00"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/City/SM_Wall_Seg_20m",
+      "package": "transition",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Grass_Transition_Meadow",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Grass_Transition_Meadow",
+      "status": "pending",
+      "required": true,
+      "notes": "shared grass for B01/B02/B11 blends"
     },
     {
-      "key": "SM_Watchtower_Wood",
-      "category": "prop",
+      "key": "SM_Reed_Bank_Cluster",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B03"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Watchtower_Wood",
+      "package": "water_edge",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Reed_Bank_Cluster",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Reed_Bank_Cluster",
+      "status": "pending",
+      "required": true,
+      "notes": "clustered reed card; excluded from water spline"
     },
     {
-      "key": "SM_WaterLily",
-      "category": "grass",
+      "key": "SM_Rock_Riprap_Small",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B08"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Vegetation/Grass/SM_WaterLily",
+      "package": "water_edge",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Riprap_Small",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Riprap_Small",
+      "status": "pending",
+      "required": true,
+      "notes": "small bank stones for river/lake transition"
     },
     {
-      "key": "SM_Well_Stone",
-      "category": "prop",
+      "key": "SM_Tree_Oak_VariantB",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B13"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Well_Stone",
+      "package": "B01_B03",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Oak_VariantB",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Oak_VariantB",
+      "status": "pending",
+      "required": true,
+      "notes": "second oak silhouette for farmland/foothill breakup"
     },
     {
-      "key": "SM_Windmill",
-      "category": "prop",
+      "key": "SM_Tree_Pine_Tall_VariantB",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B01"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Windmill",
+      "package": "B06",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Pine_Tall_VariantB",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Pine_Tall_VariantB",
+      "status": "pending",
+      "required": true,
+      "notes": "leaning pine for forest edge"
     },
     {
-      "key": "SM_Wreck_Caravan",
-      "category": "prop",
+      "key": "SM_Tree_Rain_Canopy_VariantB",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B12"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Props/SM_Wreck_Caravan",
+      "package": "B07",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Rain_Canopy_VariantB",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Rain_Canopy_VariantB",
+      "status": "pending",
+      "required": true,
+      "notes": "broad canopy variant for three-layer jungle"
     },
     {
-      "key": "SM_Yardang",
-      "category": "rock",
+      "key": "SM_Tree_Spruce_Snow_VariantB",
+      "category": "vegetation",
       "type": "StaticMesh",
-      "usedByBiomes": [
-        "B12"
-      ],
-      "instanceRefs": 1,
-      "suggestedPath": "/Game/_World/Rock/SM_Yardang",
+      "package": "B05_B15",
       "uePath": "",
-      "status": "pending"
+      "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Spruce_Snow_VariantB",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Spruce_Snow_VariantB",
+      "status": "pending",
+      "required": true,
+      "notes": "short wind-bent spruce for treeline"
+    },
+    {
+      "key": "SM_Tree_Willow_VariantB",
+      "category": "vegetation",
+      "type": "StaticMesh",
+      "package": "B04_B08",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Willow_VariantB",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Willow_VariantB",
+      "status": "pending",
+      "required": true,
+      "notes": "low willow for shore readability"
+    },
+    {
+      "key": "NS_Road_Dust",
+      "category": "vfx",
+      "type": "Blueprint",
+      "package": "dressing",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/FX/NS_Road_Dust",
+      "placeholderPath": "/Game/_World/_Placeholder/NS_Road_Dust",
+      "status": "pending",
+      "required": false,
+      "notes": "dust puff spawned by horse/cart traversal"
     }
   ],
   "sharedAssets": [
@@ -2183,5 +2734,566 @@
         ]
       }
     }
+  },
+  "pathPolicy": {
+    "sourceField": "uePath",
+    "fallbackOrder": [
+      "uePath",
+      "suggestedPath",
+      "placeholderPath"
+    ],
+    "emptyUePathMeans": "use suggestedPath when a real asset exists, otherwise use placeholderPath",
+    "neverEdit": [
+      "Config/terrain_config.json assets.*",
+      "Scripts/build_open_world.py hardcoded paths"
+    ]
+  },
+  "sceneAssetPackages": {
+    "roads": [
+      {
+        "key": "SM_Road_Cobble_Straight",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "main_city",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Cobble_Straight",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Cobble_Straight",
+        "status": "pending",
+        "required": true,
+        "notes": "8m cobble road segment; RVT-ready"
+      },
+      {
+        "key": "SM_Road_Gravel_Straight",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "main_gravel",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Gravel_Straight",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Gravel_Straight",
+        "status": "pending",
+        "required": true,
+        "notes": "8m gravel segment for Royal roads"
+      },
+      {
+        "key": "SM_Road_Dirt_Straight",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "secondary",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Dirt_Straight",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Dirt_Straight",
+        "status": "pending",
+        "required": true,
+        "notes": "5m dirt segment for farm and forest routes"
+      },
+      {
+        "key": "SM_Road_Bridge_Stone_32m",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "bridge",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Bridge_Stone_32m",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Bridge_Stone_32m",
+        "status": "pending",
+        "required": true,
+        "notes": "32m stone bridge for main river crossings"
+      },
+      {
+        "key": "SM_Road_Bridge_Wood_24m",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "bridge",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Bridge_Wood_24m",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Bridge_Wood_24m",
+        "status": "pending",
+        "required": true,
+        "notes": "24m wood bridge for grassland tributaries"
+      },
+      {
+        "key": "SM_Road_Boardwalk_8m",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "wetland",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Boardwalk_8m",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Boardwalk_8m",
+        "status": "pending",
+        "required": true,
+        "notes": "modular wetland boardwalk; snap every 8m"
+      },
+      {
+        "key": "SM_Road_Trestle_20m",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "cliff",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Trestle_20m",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Trestle_20m",
+        "status": "pending",
+        "required": true,
+        "notes": "20m trestle for canyon/mesa gaps"
+      },
+      {
+        "key": "SM_Road_Tunnel_Mouth",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "cliff",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Tunnel_Mouth",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Tunnel_Mouth",
+        "status": "pending",
+        "required": true,
+        "notes": "tunnel entrance paired with TUNNEL_OR_CUT markers"
+      },
+      {
+        "key": "SM_Road_Guardrail_Wood",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "safety",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Guardrail_Wood",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Guardrail_Wood",
+        "status": "pending",
+        "required": true,
+        "notes": "wood guardrail for river and forest routes"
+      },
+      {
+        "key": "SM_Road_Guardrail_Stone",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "safety",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Guardrail_Stone",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Guardrail_Stone",
+        "status": "pending",
+        "required": true,
+        "notes": "stone guardrail for city approaches"
+      },
+      {
+        "key": "SM_Road_Milestone",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "dressing",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Milestone",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Milestone",
+        "status": "pending",
+        "required": true,
+        "notes": "500m route marker; left/right variants optional"
+      },
+      {
+        "key": "SM_Road_Signpost",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "dressing",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Road_Signpost",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Road_Signpost",
+        "status": "pending",
+        "required": true,
+        "notes": "junction sign; text supplied by data table"
+      },
+      {
+        "key": "MI_Road_Rut_Decal",
+        "category": "road",
+        "type": "MaterialInstance",
+        "package": "decals",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/MI_Road_Rut_Decal",
+        "placeholderPath": "/Game/_World/_Placeholder/MI_Road_Rut_Decal",
+        "status": "pending",
+        "required": true,
+        "notes": "road wear decal; reads RVT"
+      },
+      {
+        "key": "MI_Road_Edge_Dust",
+        "category": "road",
+        "type": "MaterialInstance",
+        "package": "decals",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/MI_Road_Edge_Dust",
+        "placeholderPath": "/Game/_World/_Placeholder/MI_Road_Edge_Dust",
+        "status": "pending",
+        "required": true,
+        "notes": "dry road edge blend for arid routes"
+      },
+      {
+        "key": "NS_Road_Dust",
+        "category": "vfx",
+        "type": "Blueprint",
+        "package": "dressing",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/FX/NS_Road_Dust",
+        "placeholderPath": "/Game/_World/_Placeholder/NS_Road_Dust",
+        "status": "pending",
+        "required": false,
+        "notes": "dust puff spawned by horse/cart traversal"
+      }
+    ],
+    "vegetation": [
+      {
+        "key": "SM_Tree_Oak_VariantB",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "B01_B03",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Oak_VariantB",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Oak_VariantB",
+        "status": "pending",
+        "required": true,
+        "notes": "second oak silhouette for farmland/foothill breakup"
+      },
+      {
+        "key": "SM_Tree_Spruce_Snow_VariantB",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "B05_B15",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Spruce_Snow_VariantB",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Spruce_Snow_VariantB",
+        "status": "pending",
+        "required": true,
+        "notes": "short wind-bent spruce for treeline"
+      },
+      {
+        "key": "SM_Tree_Pine_Tall_VariantB",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "B06",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Pine_Tall_VariantB",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Pine_Tall_VariantB",
+        "status": "pending",
+        "required": true,
+        "notes": "leaning pine for forest edge"
+      },
+      {
+        "key": "SM_Tree_Rain_Canopy_VariantB",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "B07",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Rain_Canopy_VariantB",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Rain_Canopy_VariantB",
+        "status": "pending",
+        "required": true,
+        "notes": "broad canopy variant for three-layer jungle"
+      },
+      {
+        "key": "SM_Tree_Willow_VariantB",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "B04_B08",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Tree_Willow_VariantB",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Tree_Willow_VariantB",
+        "status": "pending",
+        "required": true,
+        "notes": "low willow for shore readability"
+      },
+      {
+        "key": "SM_Grass_Transition_Meadow",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "transition",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Grass_Transition_Meadow",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Grass_Transition_Meadow",
+        "status": "pending",
+        "required": true,
+        "notes": "shared grass for B01/B02/B11 blends"
+      },
+      {
+        "key": "SM_Grass_Transition_Dry",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "transition",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Grass_Transition_Dry",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Grass_Transition_Dry",
+        "status": "pending",
+        "required": true,
+        "notes": "shared dry grass for B12/B13/B16 blends"
+      },
+      {
+        "key": "SM_Reed_Bank_Cluster",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "water_edge",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Reed_Bank_Cluster",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Reed_Bank_Cluster",
+        "status": "pending",
+        "required": true,
+        "notes": "clustered reed card; excluded from water spline"
+      },
+      {
+        "key": "SM_Rock_Riprap_Small",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "water_edge",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Riprap_Small",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Riprap_Small",
+        "status": "pending",
+        "required": true,
+        "notes": "small bank stones for river/lake transition"
+      },
+      {
+        "key": "PCG_Sub_Transition_Blend",
+        "category": "pcg",
+        "type": "Blueprint",
+        "package": "transition",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/PCG/PCG_Sub_Transition_Blend",
+        "placeholderPath": "/Game/_World/_Placeholder/PCG_Sub_Transition_Blend",
+        "status": "pending",
+        "required": true,
+        "notes": "cross-biome density fade graph"
+      },
+      {
+        "key": "PCG_Road_Exclusion",
+        "category": "pcg",
+        "type": "Blueprint",
+        "package": "road",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/PCG/PCG_Road_Exclusion",
+        "placeholderPath": "/Game/_World/_Placeholder/PCG_Road_Exclusion",
+        "status": "pending",
+        "required": true,
+        "notes": "road/water/building exclusion graph"
+      }
+    ],
+    "towns": [
+      {
+        "key": "SM_Town_Road_8m",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "capital",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Road_8m",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Road_8m",
+        "status": "pending",
+        "required": true,
+        "notes": "city street spline module"
+      },
+      {
+        "key": "SM_Town_Plaza_Stone",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "capital",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Plaza_Stone",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Plaza_Stone",
+        "status": "pending",
+        "required": true,
+        "notes": "modular square; 20m tile"
+      },
+      {
+        "key": "SM_Town_Market_Stall",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "capital",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Market_Stall",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Market_Stall",
+        "status": "pending",
+        "required": true,
+        "notes": "market stall; 4 color variants recommended"
+      },
+      {
+        "key": "SM_Town_Lamp",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "capital",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Lamp",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Lamp",
+        "status": "pending",
+        "required": true,
+        "notes": "street lamp with emissive and light socket"
+      },
+      {
+        "key": "SM_Town_Fountain",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "capital",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Fountain",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Fountain",
+        "status": "pending",
+        "required": true,
+        "notes": "central plaza landmark"
+      },
+      {
+        "key": "SM_Town_Stable",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "capital",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Stable",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Stable",
+        "status": "pending",
+        "required": true,
+        "notes": "stable for horse/vehicle gameplay"
+      },
+      {
+        "key": "SM_Town_Barracks",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "capital",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Barracks",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Barracks",
+        "status": "pending",
+        "required": true,
+        "notes": "guard barracks / quest hub"
+      },
+      {
+        "key": "SM_Town_Dock_River",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "river_port",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Dock_River",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Dock_River",
+        "status": "pending",
+        "required": true,
+        "notes": "river port module; keep 1325m+ from capital center"
+      },
+      {
+        "key": "SM_Town_Well",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "village",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Town_Well",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Town_Well",
+        "status": "pending",
+        "required": true,
+        "notes": "village water point"
+      },
+      {
+        "key": "SM_Village_House_A",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "village",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Village_House_A",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Village_House_A",
+        "status": "pending",
+        "required": true,
+        "notes": "farm/grassland house"
+      },
+      {
+        "key": "SM_Village_House_B",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "village",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Village_House_B",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Village_House_B",
+        "status": "pending",
+        "required": true,
+        "notes": "wetland/forest house"
+      },
+      {
+        "key": "SM_Village_Barn",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "village",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Village_Barn",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Village_Barn",
+        "status": "pending",
+        "required": true,
+        "notes": "barn for B01/B02"
+      },
+      {
+        "key": "SM_Village_Fence",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "village",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Village_Fence",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Village_Fence",
+        "status": "pending",
+        "required": true,
+        "notes": "snap fence segment 4m"
+      },
+      {
+        "key": "SM_Lake_Pier",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "lake_port",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Lake_Pier",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Lake_Pier",
+        "status": "pending",
+        "required": true,
+        "notes": "lake pier module; waterline aligned"
+      },
+      {
+        "key": "SM_Fish_Market",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "lake_port",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Fish_Market",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Fish_Market",
+        "status": "pending",
+        "required": true,
+        "notes": "lake fishing market"
+      },
+      {
+        "key": "SM_Swamp_Hut",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "swamp",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Swamp_Hut",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Swamp_Hut",
+        "status": "pending",
+        "required": true,
+        "notes": "raised hut for B10"
+      },
+      {
+        "key": "SM_Forest_Camp",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "forest",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Forest_Camp",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Forest_Camp",
+        "status": "pending",
+        "required": true,
+        "notes": "B06 camp / save point"
+      },
+      {
+        "key": "SM_Desert_Caravan_Camp",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "desert",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Desert_Caravan_Camp",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Desert_Caravan_Camp",
+        "status": "pending",
+        "required": true,
+        "notes": "B12/B13 caravan camp"
+      },
+      {
+        "key": "SM_Mountain_Shelter",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "alpine",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Mountain_Shelter",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Mountain_Shelter",
+        "status": "pending",
+        "required": true,
+        "notes": "B05/B15 shelter and respawn point"
+      }
+    ]
   }
 }

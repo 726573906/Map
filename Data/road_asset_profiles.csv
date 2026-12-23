@@ -1,0 +1,8 @@
+﻿RoadID,Type,Width_m,MaxGradePct,SurfaceMaterialKey,SurfaceMeshKey,StructureKey,GuardrailKey,TreeExclusion_m,GrassExclusion_m,Notes
+Royal_Northwest,main,8,8,MI_Road_Gravel,SM_Road_Gravel_Straight,SM_Road_Bridge_Wood_24m,SM_Road_Guardrail_Wood,11,3.5,forest approach; use wood guardrails
+Royal_Northeast,main,8,8,MI_Road_Gravel,SM_Road_Gravel_Straight,SM_Road_Bridge_Stone_32m,SM_Road_Guardrail_Wood,11,3.5,meadow ceremonial route
+Royal_Southeast,main,8,8,MI_Road_Cobble,SM_Road_Cobble_Straight,SM_Road_Bridge_Stone_32m,SM_Road_Guardrail_Stone,11,3.5,capital-to-lake trade road
+Royal_Southwest,main,8,8,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Trestle_20m,SM_Road_Guardrail_Wood,11,3.5,dry plateau caravan road
+Greenbelt_Loop,secondary,5.5,12,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Bridge_Wood_24m,SM_Road_Guardrail_Wood,8,2.5,early-game farm loop
+Lake_North_Shore,secondary,5,12,MI_Road_Gravel,SM_Road_Gravel_Straight,SM_Road_Boardwalk_8m,SM_Road_Guardrail_Wood,8,2.5,shore route; boardwalk below moisture .78 threshold
+Ashland_Scenic,secondary,5,12,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Trestle_20m,SM_Road_Guardrail_Wood,8,2.5,optional high-risk overlook

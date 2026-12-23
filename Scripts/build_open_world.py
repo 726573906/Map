@@ -101,17 +101,73 @@ CONFIG_PATH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__fi
 with open(CONFIG_PATH, encoding="utf-8") as _f:
     _terrain_cfg = json.load(_f)
 
-# 配置里的 widthMeters 是地形影响宽度；样条宽按 /15 映射，深度按样条宽 0.12 估算。
+ASSET_MANIFEST_PATH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Config", "ue_asset_manifest.json"))
+SCENE_CONFIG_PATH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Config", "scene_build_config.json"))
+try:
+    with open(ASSET_MANIFEST_PATH, encoding="utf-8") as _f:
+        _asset_manifest = json.load(_f)
+except Exception:
+    _asset_manifest = {"assets": [], "sharedAssets": [], "placeholderRoot": PLACEHOLDER_DIR}
+
+_ASSET_INDEX = {}
+for _entry in _asset_manifest.get("assets", []) + _asset_manifest.get("sharedAssets", []):
+    if _entry.get("key"):
+        _ASSET_INDEX[_entry["key"]] = _entry
+for _package in _asset_manifest.get("sceneAssetPackages", {}).values():
+    for _entry in _package:
+        if _entry.get("key"):
+            _ASSET_INDEX[_entry["key"]] = _entry
+
+
+def resolve_asset_path(key: str, category: str = "prop") -> str:
+    """Resolve a logical asset key through the editable manifest.
+
+    The scene code only stores keys. Artists can replace a path in
+    Config/ue_asset_manifest.json without editing layout or gameplay scripts.
+    """
+    entry = _ASSET_INDEX.get(key, {})
+    for field in ("uePath", "suggestedPath", "placeholderPath"):
+        value = str(entry.get(field, "") or "").strip()
+        if value:
+            return value
+    return "%s/%s" % ({"tree": CONTENT_ROOT + "/Vegetation/Trees",
+                       "shrub": CONTENT_ROOT + "/Vegetation/Shrubs",
+                       "grass": CONTENT_ROOT + "/Vegetation/Grass",
+                       "road": CONTENT_ROOT + "/Roads",
+                       "town": CONTENT_ROOT + "/Towns",
+                       "rock": CONTENT_ROOT + "/Rock"}.get(category, CONTENT_ROOT + "/Props"), key)
+
+
+def asset_registry_summary() -> str:
+    packages = _asset_manifest.get("sceneAssetPackages", {})
+    return "assets=%d, roads=%d, vegetation=%d, towns=%d" % (
+        len(_asset_manifest.get("assets", [])), len(packages.get("roads", [])),
+        len(packages.get("vegetation", [])), len(packages.get("towns", [])))
+
+
+def load_scene_build_config() -> Dict[str, object]:
+    try:
+        with open(SCENE_CONFIG_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as exc:
+        log_warning("找不到 v2 场景装配配置：%s" % exc)
+        return {}
+
+# v2: widthMeters 是实际水面宽度；valleyWidthMeters 是河谷影响宽度，depthMeters 是河床深度。
 RIVERS: List[Dict[str, object]] = []
 for _r in _terrain_cfg.get("rivers", []):
-    _w = float(_r.get("widthMeters", 150.0)) / 15.0
-    _d = max(0.8, _w * 0.12)
+    _w = float(_r.get("widthMeters", 40.0))
+    _valley = float(_r.get("valleyWidthMeters", max(120.0, _w * 5.0)))
+    _d = float(_r.get("depthMeters", 8.0))
     _wps = [(float(p[0]), float(p[1])) for p in _r.get("waypoints", [])]
     RIVERS.append({
         "name": _r.get("name", ""),
+        "role": _r.get("role", "main"),
         "waypoints": _wps,
         "width": _w,
+        "valley_width": _valley,
         "depth": _d,
+        "surface": [float(v) for v in _r.get("surfaceMeters", [])],
         "main": str(_r.get("name", "")).startswith("River_"),
     })
 
@@ -458,12 +514,61 @@ SHRUB_CLUSTER_AREA = 100.0   # 每 100㎡（10m×10m）灌丛合并为 1 个簇�
 GRASS_CLUSTER_AREA = 36.0    # 每 36㎡（6m×6m）草地合并为 1 个草簇卡
 VEGETATION_BUDGET  = 19.4e6  # 全图实例预算（设计方案 §8.1）
 
+# C# 生成器导出的统一 128m 采样场。UE 占位物、水体与道路全部从这里查询，
+# 避免 Python 端再次维护一套会逐渐过期的地形公式。
+_FIELD_PATH = os.path.join(DATA_DIR, "terrain_fields_128m.csv")
+_FIELD_GRID = None
+
+
+def _load_generated_field():
+    global _FIELD_GRID
+    if _FIELD_GRID is not None:
+        return _FIELD_GRID
+    if not os.path.exists(_FIELD_PATH):
+        return None
+    rows = []
+    with open(_FIELD_PATH, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            rows.append(row)
+    if not rows:
+        return None
+    n = max(int(r["ix"]) for r in rows) + 1
+    fields = {"height": [[0.0] * n for _ in range(n)],
+              "moisture": [[0.0] * n for _ in range(n)],
+              "temperature": [[0.0] * n for _ in range(n)]}
+    for r in rows:
+        ix, iy = int(r["ix"]), int(r["iy"])
+        fields["height"][ix][iy] = float(r["height_m"])
+        fields["moisture"][ix][iy] = float(r["moisture_01"])
+        fields["temperature"][ix][iy] = float(r["temperature_c"])
+    _FIELD_GRID = (n, fields)
+    return _FIELD_GRID
+
+
+def _sample_generated_field(x: float, y: float, name: str):
+    loaded = _load_generated_field()
+    if loaded is None:
+        return None
+    n, fields = loaded
+    gx = clamp((x + HALF_M) / WORLD_SIZE_M * (n - 1), 0.0, n - 1.0)
+    gy = clamp((y + HALF_M) / WORLD_SIZE_M * (n - 1), 0.0, n - 1.0)
+    x0, y0 = int(math.floor(gx)), int(math.floor(gy))
+    x1, y1 = min(n - 1, x0 + 1), min(n - 1, y0 + 1)
+    tx, ty = gx - x0, gy - y0
+    a = fields[name][x0][y0] * (1.0 - tx) + fields[name][x1][y0] * tx
+    b = fields[name][x0][y1] * (1.0 - tx) + fields[name][x1][y1] * tx
+    return a * (1.0 - ty) + b * ty
+
 
 def get_terrain_z(x: float, y: float) -> float:
     """
     统一地形高程函数（米）。所有摆放必须调用它贴地，禁止硬编码 Z。
     H = 基面 + 山脊 + 丘 + 沙丘 - 河下切 - 湖盆 + 噪声
     """
+    generated = _sample_generated_field(x, y, "height")
+    if generated is not None:
+        return generated
+    # 兼容回退：只有尚未运行 C# 生成器时才使用旧占位公式。
     # 展平残差抑制：先算展平权重，用它同步压掉大尺度噪声在缓坡区的贡献。
     # 只靠末尾的 lerp 不够 —— 噪声在展平区内仍带着自身斜率，会把 4-7° 上限的平原顶穿。
     _flat0, _ = _flatten_envelope(x, y)
@@ -566,6 +671,9 @@ def get_slope_deg(x: float, y: float) -> float:
 
 def moisture_at(x: float, y: float) -> float:
     """湿度场：东高西低、南（沼泽）高、北中、火山/沙漠低，设计方案 §1.2"""
+    generated = _sample_generated_field(x, y, "moisture")
+    if generated is not None:
+        return generated
     base = 0.5 + 0.28 * math.sin(math.radians(35.0)) * (y / HALF_M)       # 东湿
     base += 0.12 * (1.0 - x / HALF_M) * 0.5                                # 北略湿
     base += 0.22 * gaussian_hill(x, y, -1800.0, 3700.0, 1.0, 1400.0)       # 沼泽
@@ -579,6 +687,9 @@ def moisture_at(x: float, y: float) -> float:
 
 def temperature_at(x: float, y: float) -> float:
     """温度场（℃）：随海拔每 100 m 降 0.6℃，叠加纬度梯度，设计方案 §1.2"""
+    generated = _sample_generated_field(x, y, "temperature")
+    if generated is not None:
+        return generated
     h = get_terrain_z(x, y)
     base = 24.0 - 0.006 * max(h, 0.0) * 100.0 / 100.0 * 1.0   # 每米 -0.006℃ = 每 100m -0.6℃
     base += 6.0 * (y / HALF_M)          # 南暖北冷
@@ -774,11 +885,18 @@ def step_directories(biomes: Dict[str, Biome]) -> None:
         CONTENT_ROOT + "/Landscape",
         CONTENT_ROOT + "/Water",
         CONTENT_ROOT + "/Roads",
+        CONTENT_ROOT + "/Roads/Bridges",
+        CONTENT_ROOT + "/Roads/Dressing",
         CONTENT_ROOT + "/City",
+        CONTENT_ROOT + "/Towns/Capital",
+        CONTENT_ROOT + "/Towns/Villages",
+        CONTENT_ROOT + "/Towns/Ports",
+        CONTENT_ROOT + "/Towns/Camps",
         CONTENT_ROOT + "/Rock",
-        CONTENT_ROOT + "/Foliage/Tree",
-        CONTENT_ROOT + "/Foliage/Shrub",
-        CONTENT_ROOT + "/Foliage/Grass",
+        CONTENT_ROOT + "/Vegetation/Trees",
+        CONTENT_ROOT + "/Vegetation/Shrubs",
+        CONTENT_ROOT + "/Vegetation/Grass",
+        CONTENT_ROOT + "/Vegetation/Collections",
         CONTENT_ROOT + "/Props",
         CONTENT_ROOT + "/VFX",
         CONTENT_ROOT + "/Audio",
@@ -945,7 +1063,7 @@ def step_assets(biomes: Dict[str, Biome]) -> None:
     """7.4 王城地标 + 各区生物群落锚点占位（真资产导入后按同名替换即可）"""
     for name, x, y, z, scale, color in CAPITAL_ACTORS:
         label = name + "_Placeholder"
-        mesh_path = CONTENT_ROOT + "/City/" + name
+        mesh_path = resolve_asset_path(name, "town")
         if not BRIDGE.spawn_from_path(mesh_path, label, (x * 100, y * 100, z * 100), (scale,) * 3):
             col = COLOR_MAP.get(color, (0.6, 0.6, 0.6))
             BRIDGE.spawn_cube(label, (x * 100, y * 100, z * 100 + 400), (800 * scale, 800 * scale, 1600 * scale), col)
@@ -981,13 +1099,32 @@ def step_assets(biomes: Dict[str, Biome]) -> None:
                     log("  · 提示：" + msg + " —— 陡坡区，锚点已尽量退避，剩余超差属正常")
                 else:
                     REPORT.warn(msg)
+    # v2 外围聚落锚点：只生成一个代表性资产/占位体，不自动铺完整建筑，
+    # 以免重复执行时污染关卡。完整资产键和半径见 scene_build_config.json。
+    scene_cfg = load_scene_build_config()
+    settlement_count = 0
+    for sid, settlement in scene_cfg.get("settlements", {}).items():
+        if sid == "Capital":
+            continue
+        x, y = settlement["center"]
+        z = get_terrain_z(float(x), float(y))
+        keys = settlement.get("assetKeys", [])
+        key = keys[0] if keys else "SM_Village_House_A"
+        label = "Settlement_%s_Anchor" % sid
+        path = resolve_asset_path(key, "town")
+        if not BRIDGE.spawn_from_path(path, label, (x * 100, y * 100, z * 100), (1.0, 1.0, 1.0)):
+            BRIDGE.spawn_cube(label, (x * 100, y * 100, z * 100 + 300), (600.0, 600.0, 600.0), COLOR_MAP["gold"])
+        settlement_count += 1
     BRIDGE.save_all_dirty()
-    REPORT.add("assets", "王城地标 %d 个 + 生态区锚点 %d 个已布置（含贴地与坡度校验）"
-               % (len(CAPITAL_ACTORS), REPORT.spawned))
+    REPORT.add("assets", "王城地标 %d 个 + 外围聚落锚点 %d 个 + 生态区锚点已布置（含贴地与坡度校验）"
+               % (len(CAPITAL_ACTORS), settlement_count))
 
 
 def step_water(biomes: Dict[str, Biome]) -> None:
     """7.5 水系：配置驱动的 2 主河 + 2 向心支流 + 3 湖样条（WaterBody 样式仍需在编辑器手工指定）"""
+    if int(_terrain_cfg.get("version", 1)) >= 2 and os.path.exists(os.path.join(DATA_DIR, "water_splines.csv")):
+        REPORT.add("water", "v2 水系已由统一 C# 地形生成器导出；保留现有 water_splines.csv，避免旧公式覆盖")
+        return
     rows = ["# 水系样条（米）；来自 Config/terrain_config.json 的 rivers；WaterBodyRiver 沿此布点",
             "# 每条河以 # River: 分段；x_m, y_m, width_m, depth_m, terrain_z_m, flow_speed_mps",
             "# 配置 widthMeters /15 映射为样条宽，深度按样条宽 0.12 估算；主河 Q≈450、支流 Q≈150 m³/s"]
@@ -1055,6 +1192,9 @@ def ring_point(theta_deg: float, radius: float) -> Tuple[float, float]:
 
 def step_roads(biomes: Dict[str, Biome]) -> None:
     """7.6 路网：8 放射 + 双环，逐点贴地 + 坡度治理 + 回头弯标记"""
+    if int(_terrain_cfg.get("version", 1)) >= 2 and os.path.exists(os.path.join(DATA_DIR, "road_paths.csv")):
+        REPORT.add("roads", "v2 景观路网已由统一 C# 地形生成器导出；保留现有 road_paths.csv，避免旧双环路网覆盖")
+        return
     rows: List[str] = ["# 路网路径点（米）。Z 已按 get_terrain_z 贴地 +35cm",
                        "# RoadID, Type, Grade, SeqX_m, SeqY_m, Z_m, SlopePct, Width_cm, Action",
                        "# Action: KEEP | HAIRPIN(需插回头弯) | TUNNEL(空间不足改隧道/栈桥)"]

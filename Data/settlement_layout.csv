@@ -1,0 +1,10 @@
+﻿SettlementID,Type,CenterX_m,CenterY_m,Radius_m,PopulationBudget,DataLayer,RoadProfile,AssetKeys
+Capital,capital,0,0,900,120,DL_Biome_Capital,Royal_Southeast,SM_Wall_Seg_20m|SM_Gatehouse|SM_Palace_Main|SM_Capital_Spire|SM_Town_Barracks|SM_Town_Plaza_Stone|SM_Town_Market_Stall|SM_Town_Fountain|SM_Shop_A|SM_Shop_B|SM_Shop_C|SM_House_T1|SM_House_T2|SM_House_T3|SM_House_T4|SM_Town_Lamp|SM_Town_Stable|SM_Town_Well|SM_Town_Road_8m
+WestRiverPort,river_port,0,-1450,260,24,DL_Town_RiverPort,Greenbelt_Loop,SM_Town_Dock_River|SM_Dock_Wood|SM_Town_Market_Stall|SM_Village_House_B
+GreenfieldFarm,farm_village,1200,900,320,28,DL_Town_Farm,Greenbelt_Loop,SM_Farmhouse|SM_Village_House_A|SM_Village_Barn|SM_Windmill|SM_Village_Fence|SM_Town_Well
+BlackpineCamp,forest_camp,3300,-2200,180,12,DL_Town_ForestCamp,Royal_Northwest,SM_Forest_Camp|SM_Mountain_Shelter|SM_Town_Well
+MeadowHamlet,meadow_village,4300,3600,260,20,DL_Town_Meadow,Royal_Northeast,SM_Village_House_A|SM_Village_Barn|SM_Barn_Open|SM_Town_Well
+NorthLakePort,lake_port,-3000,3000,300,30,DL_Town_LakePort,Royal_Southeast,SM_Lake_Pier|SM_Fish_Market|SM_Dock_Stone|SM_Net_Rack|SM_Village_House_B
+SwampStiltVillage,swamp_village,-6100,3900,220,14,DL_Town_Swamp,Lake_North_Shore,SM_Swamp_Hut|SM_Road_Boardwalk_8m|SM_FishHut
+AshlandOutpost,plateau_outpost,-3900,-2200,180,10,DL_Town_Ashland,Royal_Southwest,SM_Desert_Caravan_Camp|SM_Watchtower_Wood|SM_Well_Stone
+AlpineRefuge,alpine_refuge,5000,-4500,140,6,DL_Town_Alpine,Royal_Northwest,SM_Mountain_Shelter|SM_Cairn_Stack

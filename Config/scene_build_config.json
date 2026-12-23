@@ -1,0 +1,914 @@
+{
+  "version": 2,
+  "title": "OpenWorld v2 scene construction config",
+  "assetRegistry": "Config/ue_asset_manifest.json",
+  "assetResolutionOrder": [
+    "uePath",
+    "suggestedPath",
+    "placeholderPath"
+  ],
+  "dataSources": {
+    "terrain": "Config/terrain_config.json",
+    "roads": "Data/road_paths.csv",
+    "water": "Data/water_splines.csv",
+    "pcg": "Data/pcg_biome_params.csv"
+  },
+  "roads": {
+    "profiles": {
+      "Royal_Northwest": {
+        "shoulderMeters": 1.25,
+        "maxGradePct": 8,
+        "speedMetersPerSec": 12,
+        "treeExclusionMeters": 11,
+        "grassExclusionMeters": 3.5,
+        "roadType": "main",
+        "widthMeters": 8,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Gravel",
+        "surfaceMeshKey": "SM_Road_Gravel_Straight",
+        "structureKey": "SM_Road_Bridge_Wood_24m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "forest approach; use wood guardrails"
+      },
+      "Royal_Northeast": {
+        "shoulderMeters": 1.25,
+        "maxGradePct": 8,
+        "speedMetersPerSec": 12,
+        "treeExclusionMeters": 11,
+        "grassExclusionMeters": 3.5,
+        "roadType": "main",
+        "widthMeters": 8,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Gravel",
+        "surfaceMeshKey": "SM_Road_Gravel_Straight",
+        "structureKey": "SM_Road_Bridge_Stone_32m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "meadow ceremonial route"
+      },
+      "Royal_Southeast": {
+        "shoulderMeters": 1.25,
+        "maxGradePct": 8,
+        "speedMetersPerSec": 12,
+        "treeExclusionMeters": 11,
+        "grassExclusionMeters": 3.5,
+        "roadType": "main",
+        "widthMeters": 8,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Cobble",
+        "surfaceMeshKey": "SM_Road_Cobble_Straight",
+        "structureKey": "SM_Road_Bridge_Stone_32m",
+        "guardrailKey": "SM_Road_Guardrail_Stone",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "capital-to-lake trade road"
+      },
+      "Royal_Southwest": {
+        "shoulderMeters": 1.25,
+        "maxGradePct": 8,
+        "speedMetersPerSec": 12,
+        "treeExclusionMeters": 11,
+        "grassExclusionMeters": 3.5,
+        "roadType": "main",
+        "widthMeters": 8,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Trestle_20m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "dry plateau caravan road"
+      },
+      "Greenbelt_Loop": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 5.5,
+        "closed": true,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Bridge_Wood_24m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "early-game farm loop"
+      },
+      "Lake_North_Shore": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 5,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Gravel",
+        "surfaceMeshKey": "SM_Road_Gravel_Straight",
+        "structureKey": "SM_Road_Boardwalk_8m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "shore route; boardwalk below moisture .78 threshold"
+      },
+      "Ashland_Scenic": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 5,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Trestle_20m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "optional high-risk overlook"
+      }
+    },
+    "global": {
+      "rvtBlend": true,
+      "nanite": true,
+      "collision": "BlockAll",
+      "navmesh": true,
+      "cutFillWarningMeters": 8
+    }
+  },
+  "vegetation": {
+    "profiles": {
+      "B11": {
+        "name": "金穗草原",
+        "pcgGraph": "PCG_Sub_Grassland",
+        "treeKeys": [
+          "SM_Tree_Acacia"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Thornbush"
+        ],
+        "groundKeys": [
+          "Grass_SavannaTall"
+        ],
+        "supplementKeys": [
+          "SM_Grass_Transition_Meadow"
+        ],
+        "treeDensityPerSqm": 0.013,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.9,
+          1.45
+        ],
+        "maxSlopeDegrees": 12.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 8.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B01": {
+        "name": "农田平原",
+        "pcgGraph": "PCG_Sub_Grassland",
+        "treeKeys": [
+          "SM_Tree_Oak"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Bramble"
+        ],
+        "groundKeys": [
+          "Crop_Wheat"
+        ],
+        "supplementKeys": [
+          "SM_Grass_Transition_Meadow",
+          "SM_Tree_Oak_VariantB"
+        ],
+        "treeDensityPerSqm": 0.006,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.9,
+          1.2
+        ],
+        "maxSlopeDegrees": 4.0,
+        "endCullCm": 18000.0,
+        "roadExclusionMeters": 12.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B05": {
+        "name": "霜牙雪山",
+        "pcgGraph": "PCG_Sub_Alpine",
+        "treeKeys": [
+          "SM_Tree_Spruce_Snow"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Juniper"
+        ],
+        "groundKeys": [
+          "SM_Moss_Rock"
+        ],
+        "supplementKeys": [
+          "SM_Tree_Spruce_Snow_VariantB"
+        ],
+        "treeDensityPerSqm": 0.14,
+        "treeMinDistanceMeters": 3.5,
+        "scaleRange": [
+          0.7,
+          1.15
+        ],
+        "maxSlopeDegrees": 55.0,
+        "endCullCm": 18000.0,
+        "roadExclusionMeters": 10.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B15": {
+        "name": "永冻苔原",
+        "pcgGraph": "PCG_Sub_Alpine",
+        "treeKeys": [],
+        "shrubKeys": [
+          "SM_Shrub_DwarfWillow"
+        ],
+        "groundKeys": [
+          "SM_Moss_Reindeer"
+        ],
+        "supplementKeys": [
+          "SM_Tree_Spruce_Snow_VariantB"
+        ],
+        "treeDensityPerSqm": 0.0,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.7,
+          1.0
+        ],
+        "maxSlopeDegrees": 8.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 6,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B06": {
+        "name": "黑松针林",
+        "pcgGraph": "PCG_Sub_Conifer",
+        "treeKeys": [
+          "SM_Tree_Pine_Tall"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Bilberry"
+        ],
+        "groundKeys": [
+          "SM_Fern_Bracken"
+        ],
+        "supplementKeys": [
+          "SM_Tree_Pine_Tall_VariantB"
+        ],
+        "treeDensityPerSqm": 0.22,
+        "treeMinDistanceMeters": 3.5,
+        "scaleRange": [
+          0.85,
+          1.3
+        ],
+        "maxSlopeDegrees": 28.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 10.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B16": {
+        "name": "红岩台地",
+        "pcgGraph": "PCG_Sub_Arid",
+        "treeKeys": [
+          "SM_Tree_Juniper_Utah"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Sagebrush"
+        ],
+        "groundKeys": [
+          "SM_Grass_Desert"
+        ],
+        "supplementKeys": [
+          "SM_Grass_Transition_Dry"
+        ],
+        "treeDensityPerSqm": 0.01,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.8,
+          1.25
+        ],
+        "maxSlopeDegrees": 85.0,
+        "endCullCm": 6000.0,
+        "roadExclusionMeters": 8.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B14": {
+        "name": "焦土火山",
+        "pcgGraph": "PCG_Sub_Volcanic",
+        "treeKeys": [
+          "SM_Tree_Snag_Charred"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_AshTolerant"
+        ],
+        "groundKeys": [],
+        "supplementKeys": [],
+        "treeDensityPerSqm": 0.016,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.7,
+          1.1
+        ],
+        "maxSlopeDegrees": 40.0,
+        "endCullCm": 18000.0,
+        "roadExclusionMeters": 15.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B09": {
+        "name": "赤峡峡谷",
+        "pcgGraph": "PCG_Sub_Arid",
+        "treeKeys": [
+          "SM_Tree_Cottonwood"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_CanyonScrub"
+        ],
+        "groundKeys": [
+          "SM_Grass_Desert"
+        ],
+        "supplementKeys": [
+          "SM_Grass_Transition_Dry"
+        ],
+        "treeDensityPerSqm": 0.008,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.8,
+          1.2
+        ],
+        "maxSlopeDegrees": 88.0,
+        "endCullCm": 18000.0,
+        "roadExclusionMeters": 10.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B13": {
+        "name": "鸣沙沙漠",
+        "pcgGraph": "PCG_Sub_Arid",
+        "treeKeys": [
+          "SM_Tree_Palm_Date"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Sagebrush"
+        ],
+        "groundKeys": [
+          "SM_Grass_SandReed"
+        ],
+        "supplementKeys": [
+          "SM_Grass_Transition_Dry"
+        ],
+        "treeDensityPerSqm": 0.003,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.85,
+          1.3
+        ],
+        "maxSlopeDegrees": 32.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 6,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B12": {
+        "name": "碎岩荒漠",
+        "pcgGraph": "PCG_Sub_Arid",
+        "treeKeys": [
+          "SM_Tree_Dead_Stripped"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Creosote"
+        ],
+        "groundKeys": [
+          "SM_Grass_Desert"
+        ],
+        "supplementKeys": [
+          "SM_Grass_Transition_Dry"
+        ],
+        "treeDensityPerSqm": 0.0,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.8,
+          1.2
+        ],
+        "maxSlopeDegrees": 35.0,
+        "endCullCm": 18000.0,
+        "roadExclusionMeters": 6,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B02": {
+        "name": "翠河草甸",
+        "pcgGraph": "PCG_Sub_Wetland",
+        "treeKeys": [
+          "SM_Tree_Birch"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Bramble"
+        ],
+        "groundKeys": [
+          "Grass_MeadowMix"
+        ],
+        "supplementKeys": [
+          "SM_Grass_Transition_Meadow",
+          "SM_Tree_Willow_VariantB"
+        ],
+        "treeDensityPerSqm": 0.008,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.85,
+          1.25
+        ],
+        "maxSlopeDegrees": 7.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 10.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B07": {
+        "name": "翡翠雨林",
+        "pcgGraph": "PCG_Sub_Jungle",
+        "treeKeys": [
+          "SM_Tree_Rain_Canopy"
+        ],
+        "shrubKeys": [
+          "SM_Fern_Giant"
+        ],
+        "groundKeys": [
+          "SM_Leaf_Monstera"
+        ],
+        "supplementKeys": [
+          "SM_Tree_Rain_Canopy_VariantB"
+        ],
+        "treeDensityPerSqm": 0.09,
+        "treeMinDistanceMeters": 3.5,
+        "scaleRange": [
+          0.9,
+          1.4
+        ],
+        "maxSlopeDegrees": 30.0,
+        "endCullCm": 18000.0,
+        "roadExclusionMeters": 12.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B03": {
+        "name": "疏林丘陵",
+        "pcgGraph": "PCG_Sub_Conifer",
+        "treeKeys": [
+          "SM_Tree_Oak"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Gorse"
+        ],
+        "groundKeys": [
+          "SM_Fern_Bracken"
+        ],
+        "supplementKeys": [
+          "SM_Tree_Oak_VariantB",
+          "SM_Grass_Transition_Meadow"
+        ],
+        "treeDensityPerSqm": 0.033,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.8,
+          1.3
+        ],
+        "maxSlopeDegrees": 14.0,
+        "endCullCm": 6000.0,
+        "roadExclusionMeters": 10.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 9,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B08": {
+        "name": "千岛湖泊",
+        "pcgGraph": "PCG_Sub_Wetland",
+        "treeKeys": [
+          "SM_Tree_Willow"
+        ],
+        "shrubKeys": [
+          "SM_Reed_Common"
+        ],
+        "groundKeys": [
+          "SM_WaterLily"
+        ],
+        "supplementKeys": [
+          "SM_Tree_Willow_VariantB",
+          "SM_Reed_Bank_Cluster",
+          "SM_Rock_Riprap_Small"
+        ],
+        "treeDensityPerSqm": 0.04,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.85,
+          1.25
+        ],
+        "maxSlopeDegrees": 10.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 8.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 4,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B10": {
+        "name": "幽瘴沼泽",
+        "pcgGraph": "PCG_Sub_Wetland",
+        "treeKeys": [
+          "SM_Tree_Cypress_Bald"
+        ],
+        "shrubKeys": [
+          "SM_Shrub_Mangrove"
+        ],
+        "groundKeys": [
+          "SM_Grass_Sedge"
+        ],
+        "supplementKeys": [
+          "SM_Reed_Bank_Cluster"
+        ],
+        "treeDensityPerSqm": 0.05,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          1.0,
+          1.5
+        ],
+        "maxSlopeDegrees": 6.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 8.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 4,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      },
+      "B04": {
+        "name": "河谷湿地",
+        "pcgGraph": "PCG_Sub_Wetland",
+        "treeKeys": [
+          "SM_Tree_Willow"
+        ],
+        "shrubKeys": [
+          "SM_Reed_Common"
+        ],
+        "groundKeys": [
+          "SM_Grass_Sedge"
+        ],
+        "supplementKeys": [
+          "SM_Tree_Willow_VariantB",
+          "SM_Reed_Bank_Cluster",
+          "SM_Rock_Riprap_Small"
+        ],
+        "treeDensityPerSqm": 0.02,
+        "treeMinDistanceMeters": 1.6,
+        "scaleRange": [
+          0.9,
+          1.2
+        ],
+        "maxSlopeDegrees": 4.0,
+        "endCullCm": 3500.0,
+        "roadExclusionMeters": 8.0,
+        "buildingExclusionMeters": 14,
+        "riverBankExclusionMeters": 4,
+        "clusterAreaSqm": {
+          "shrub": 100,
+          "grass": 36
+        },
+        "seed": 20261121
+      }
+    },
+    "global": {
+      "transitionGraphKey": "PCG_Sub_Transition_Blend",
+      "exclusionGraphKey": "PCG_Road_Exclusion",
+      "useHISM": true,
+      "alignLandscapeComponent": true
+    }
+  },
+  "settlements": {
+    "Capital": {
+      "type": "capital",
+      "center": [
+        0,
+        0
+      ],
+      "radiusMeters": 900,
+      "dataLayer": "DL_Biome_Capital",
+      "populationBudget": 120,
+      "districts": [
+        {
+          "name": "Royal",
+          "center": [
+            280,
+            0
+          ],
+          "radius": 280,
+          "keys": [
+            "SM_Palace_Main",
+            "SM_Capital_Spire",
+            "SM_Town_Barracks"
+          ]
+        },
+        {
+          "name": "Market",
+          "center": [
+            0,
+            160
+          ],
+          "radius": 260,
+          "keys": [
+            "SM_Town_Plaza_Stone",
+            "SM_Town_Market_Stall",
+            "SM_Town_Fountain",
+            "SM_Shop_A",
+            "SM_Shop_B",
+            "SM_Shop_C"
+          ]
+        },
+        {
+          "name": "Residential",
+          "center": [
+            -180,
+            260
+          ],
+          "radius": 340,
+          "keys": [
+            "SM_House_T1",
+            "SM_House_T2",
+            "SM_House_T3",
+            "SM_House_T4",
+            "SM_Town_Lamp"
+          ]
+        },
+        {
+          "name": "CraftAndStable",
+          "center": [
+            -220,
+            -260
+          ],
+          "radius": 260,
+          "keys": [
+            "SM_Town_Stable",
+            "SM_Town_Well",
+            "SM_Town_Road_8m"
+          ]
+        }
+      ],
+      "wallKeys": [
+        "SM_Wall_Seg_20m",
+        "SM_Gatehouse"
+      ],
+      "roadProfile": "Royal_Southeast"
+    },
+    "WestRiverPort": {
+      "type": "river_port",
+      "center": [
+        0,
+        -1450
+      ],
+      "radiusMeters": 260,
+      "dataLayer": "DL_Town_RiverPort",
+      "populationBudget": 24,
+      "assetKeys": [
+        "SM_Town_Dock_River",
+        "SM_Dock_Wood",
+        "SM_Town_Market_Stall",
+        "SM_Village_House_B"
+      ],
+      "roadProfile": "Greenbelt_Loop"
+    },
+    "GreenfieldFarm": {
+      "type": "farm_village",
+      "center": [
+        1200,
+        900
+      ],
+      "radiusMeters": 320,
+      "dataLayer": "DL_Town_Farm",
+      "populationBudget": 28,
+      "assetKeys": [
+        "SM_Farmhouse",
+        "SM_Village_House_A",
+        "SM_Village_Barn",
+        "SM_Windmill",
+        "SM_Village_Fence",
+        "SM_Town_Well"
+      ],
+      "roadProfile": "Greenbelt_Loop"
+    },
+    "BlackpineCamp": {
+      "type": "forest_camp",
+      "center": [
+        3300,
+        -2200
+      ],
+      "radiusMeters": 180,
+      "dataLayer": "DL_Town_ForestCamp",
+      "populationBudget": 12,
+      "assetKeys": [
+        "SM_Forest_Camp",
+        "SM_Mountain_Shelter",
+        "SM_Town_Well"
+      ],
+      "roadProfile": "Royal_Northwest"
+    },
+    "MeadowHamlet": {
+      "type": "meadow_village",
+      "center": [
+        4300,
+        3600
+      ],
+      "radiusMeters": 260,
+      "dataLayer": "DL_Town_Meadow",
+      "populationBudget": 20,
+      "assetKeys": [
+        "SM_Village_House_A",
+        "SM_Village_Barn",
+        "SM_Barn_Open",
+        "SM_Town_Well"
+      ],
+      "roadProfile": "Royal_Northeast"
+    },
+    "NorthLakePort": {
+      "type": "lake_port",
+      "center": [
+        -3000,
+        3000
+      ],
+      "radiusMeters": 300,
+      "dataLayer": "DL_Town_LakePort",
+      "populationBudget": 30,
+      "assetKeys": [
+        "SM_Lake_Pier",
+        "SM_Fish_Market",
+        "SM_Dock_Stone",
+        "SM_Net_Rack",
+        "SM_Village_House_B"
+      ],
+      "roadProfile": "Royal_Southeast"
+    },
+    "SwampStiltVillage": {
+      "type": "swamp_village",
+      "center": [
+        -6100,
+        3900
+      ],
+      "radiusMeters": 220,
+      "dataLayer": "DL_Town_Swamp",
+      "populationBudget": 14,
+      "assetKeys": [
+        "SM_Swamp_Hut",
+        "SM_Road_Boardwalk_8m",
+        "SM_FishHut"
+      ],
+      "roadProfile": "Lake_North_Shore"
+    },
+    "AshlandOutpost": {
+      "type": "plateau_outpost",
+      "center": [
+        -3900,
+        -2200
+      ],
+      "radiusMeters": 180,
+      "dataLayer": "DL_Town_Ashland",
+      "populationBudget": 10,
+      "assetKeys": [
+        "SM_Desert_Caravan_Camp",
+        "SM_Watchtower_Wood",
+        "SM_Well_Stone"
+      ],
+      "roadProfile": "Royal_Southwest"
+    },
+    "AlpineRefuge": {
+      "type": "alpine_refuge",
+      "center": [
+        5000,
+        -4500
+      ],
+      "radiusMeters": 140,
+      "dataLayer": "DL_Town_Alpine",
+      "populationBudget": 6,
+      "assetKeys": [
+        "SM_Mountain_Shelter",
+        "SM_Cairn_Stack"
+      ],
+      "roadProfile": "Royal_Northwest"
+    }
+  }
+}

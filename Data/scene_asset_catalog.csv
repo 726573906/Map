@@ -1,0 +1,196 @@
+﻿key,category,type,package,required,status,uePath,suggestedPath,placeholderPath,notes
+Crop_Wheat,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/Crop_Wheat,,
+Grass_MeadowMix,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/Grass_MeadowMix,,
+Grass_SavannaTall,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/Grass_SavannaTall,,
+SM_Fern_Bracken,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Fern_Bracken,,
+SM_Flower_Bed,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Flower_Bed,,
+SM_Grass_Desert,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Grass_Desert,,
+SM_Grass_SandReed,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Grass_SandReed,,
+SM_Grass_Sedge,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Grass_Sedge,,
+SM_Leaf_Monstera,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Leaf_Monstera,,
+SM_Moss_Reindeer,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Moss_Reindeer,,
+SM_Moss_Rock,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_Moss_Rock,,
+SM_WaterLily,grass,StaticMesh,,,pending,,/Game/_World/Vegetation/Grass/SM_WaterLily,,
+SM_Capital_Spire,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Capital_Spire,,
+SM_Gatehouse,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse,,
+SM_Gatehouse_E,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_E,,
+SM_Gatehouse_N,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_N,,
+SM_Gatehouse_NE,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_NE,,
+SM_Gatehouse_NW,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_NW,,
+SM_Gatehouse_S,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_S,,
+SM_Gatehouse_SE,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_SE,,
+SM_Gatehouse_SW,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_SW,,
+SM_Gatehouse_W,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Gatehouse_W,,
+SM_House_T1,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_House_T1,,
+SM_House_T2,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_House_T2,,
+SM_House_T3,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_House_T3,,
+SM_House_T4,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_House_T4,,
+SM_Palace_Main,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Palace_Main,,
+SM_Shop_A,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Shop_A,,
+SM_Shop_B,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Shop_B,,
+SM_Shop_C,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Shop_C,,
+SM_Wall_Seg_20m,landmark,StaticMesh,,,pending,,/Game/_World/City/SM_Wall_Seg_20m,,
+M_Foliage_Master,masterMaterial,Material,,,pending,,/Game/_World/Materials/Master/M_Foliage_Master,,
+M_Landscape_Master,masterMaterial,Material,,,pending,,/Game/_World/Materials/Master/M_Landscape_Master,,
+M_Road_Master,masterMaterial,Material,,,pending,,/Game/_World/Materials/Master/M_Road_Master,,
+M_Rock_Master,masterMaterial,Material,,,pending,,/Game/_World/Materials/Master/M_Rock_Master,,
+M_Water_Master,masterMaterial,Material,,,pending,,/Game/_World/Materials/Master/M_Water_Master,,
+MI_Ash_Grey,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Ash_Grey,,
+MI_Boundary_Haze,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Boundary_Haze,,
+MI_Foliage_Default,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Foliage_Default,,
+MI_Foliage_GrassTall,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Foliage_GrassTall,,
+MI_Lava_Main,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Lava_Main,,
+MI_Road_Cobble,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Road_Cobble,,
+MI_Road_Dirt,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Road_Dirt,,
+MI_Road_Gravel,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Road_Gravel,,
+MI_Rock_Granite_Cool,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Rock_Granite_Cool,,
+MI_Rock_Sandstone_Red,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Rock_Sandstone_Red,,
+MI_Sand_Dune_Main,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Sand_Dune_Main,,
+MI_Tundra_Moss,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Tundra_Moss,,
+MI_Water_Lake,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Water_Lake,,
+MI_Water_River,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Water_River,,
+MI_Water_Swamp,materialInstance,MaterialInstance,,,pending,,/Game/_World/Materials/Instances/MI_Water_Swamp,,
+PCG_Road_Exclusion,pcg,Blueprint,road,True,pending,,/Game/_World/PCG/PCG_Road_Exclusion,/Game/_World/_Placeholder/PCG_Road_Exclusion,road/water/building exclusion graph
+PCG_Sub_Transition_Blend,pcg,Blueprint,transition,True,pending,,/Game/_World/PCG/PCG_Sub_Transition_Blend,/Game/_World/_Placeholder/PCG_Sub_Transition_Blend,cross-biome density fade graph
+MI_Ice_Crevasse,prop,MaterialInstance,,,pending,,/Game/_World/Props/MI_Ice_Crevasse,,
+MI_Trail_Worn,prop,MaterialInstance,,,pending,,/Game/_World/Props/MI_Trail_Worn,,
+PCG_Biome_Main,prop,PCGGraph,,,pending,,/Game/_World/PCG/PCG_Biome_Main,,
+SM_Barn_Open,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Barn_Open,,
+SM_Boardwalk_8m,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Boardwalk_8m,,
+SM_Boardwalk_Rotten,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Boardwalk_Rotten,,
+SM_Bone_Carcass,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Bone_Carcass,,
+SM_Bridge_Wood_24m,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Bridge_Wood_24m,,
+SM_Buttress_Root,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Buttress_Root,,
+SM_Cairn,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Cairn,,
+SM_Cairn_Stack,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Cairn_Stack,,
+SM_Den_Mound,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Den_Mound,,
+SM_Dock_Stone,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Dock_Stone,,
+SM_Dock_Wood,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Dock_Wood,,
+SM_Driftwood,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Driftwood,,
+SM_Farmhouse,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Farmhouse,,
+SM_Fence_Wood,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Fence_Wood,,
+SM_FishHut,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_FishHut,,
+SM_Floating_Mat,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Floating_Mat,,
+SM_Fumarole,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Fumarole,,
+SM_GrassTuft_Base,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_GrassTuft_Base,,
+SM_Haystack,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Haystack,,
+SM_Ice_Serac,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Ice_Serac,,
+SM_Irrigation_Ditch,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Irrigation_Ditch,,
+SM_LavaTube_Mouth,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_LavaTube_Mouth,,
+SM_Log_Fallen,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Log_Fallen,,
+SM_Log_Mossy,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Log_Mossy,,
+SM_Menhir,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Menhir,,
+SM_Net_Rack,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Net_Rack,,
+SM_Petroglyph_Panel,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Petroglyph_Panel,,
+SM_Piling_Wood,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Piling_Wood,,
+SM_Ruin_Step,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Ruin_Step,,
+SM_Ruin_Wall_Low,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Ruin_Wall_Low,,
+SM_Scarecrow,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Scarecrow,,
+SM_Skiff_Wreck,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Skiff_Wreck,,
+SM_Snag_Bleached,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Snag_Bleached,,
+SM_Snag_Pine,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Snag_Pine,,
+SM_SpanishMoss_Clump,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_SpanishMoss_Clump,,
+SM_Stone_Circle,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Stone_Circle,,
+SM_Strangler_Fig,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Strangler_Fig,,
+SM_Sulfur_Crust,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Sulfur_Crust,,
+SM_Tent_Nomad,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Tent_Nomad,,
+SM_Termite_Mound,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Termite_Mound,,
+SM_TreeFern_Trunk,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_TreeFern_Trunk,,
+SM_Tree_Swamp_Dead,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Tree_Swamp_Dead,,
+SM_Vine_Bridge,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Vine_Bridge,,
+SM_Watchtower_Wood,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Watchtower_Wood,,
+SM_Well_Stone,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Well_Stone,,
+SM_Windmill,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Windmill,,
+SM_Wreck_Caravan,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Wreck_Caravan,,
+MI_Road_Edge_Dust,road,MaterialInstance,decals,True,pending,,/Game/_World/Roads/MI_Road_Edge_Dust,/Game/_World/_Placeholder/MI_Road_Edge_Dust,dry road edge blend for arid routes
+MI_Road_Rut_Decal,road,MaterialInstance,decals,True,pending,,/Game/_World/Roads/MI_Road_Rut_Decal,/Game/_World/_Placeholder/MI_Road_Rut_Decal,road wear decal; reads RVT
+SM_Road_Boardwalk_8m,road,StaticMesh,wetland,True,pending,,/Game/_World/Roads/SM_Road_Boardwalk_8m,/Game/_World/_Placeholder/SM_Road_Boardwalk_8m,modular wetland boardwalk; snap every 8m
+SM_Road_Bridge_Stone_32m,road,StaticMesh,bridge,True,pending,,/Game/_World/Roads/SM_Road_Bridge_Stone_32m,/Game/_World/_Placeholder/SM_Road_Bridge_Stone_32m,32m stone bridge for main river crossings
+SM_Road_Bridge_Wood_24m,road,StaticMesh,bridge,True,pending,,/Game/_World/Roads/SM_Road_Bridge_Wood_24m,/Game/_World/_Placeholder/SM_Road_Bridge_Wood_24m,24m wood bridge for grassland tributaries
+SM_Road_Cobble_Straight,road,StaticMesh,main_city,True,pending,,/Game/_World/Roads/SM_Road_Cobble_Straight,/Game/_World/_Placeholder/SM_Road_Cobble_Straight,8m cobble road segment; RVT-ready
+SM_Road_Dirt_Straight,road,StaticMesh,secondary,True,pending,,/Game/_World/Roads/SM_Road_Dirt_Straight,/Game/_World/_Placeholder/SM_Road_Dirt_Straight,5m dirt segment for farm and forest routes
+SM_Road_Gravel_Straight,road,StaticMesh,main_gravel,True,pending,,/Game/_World/Roads/SM_Road_Gravel_Straight,/Game/_World/_Placeholder/SM_Road_Gravel_Straight,8m gravel segment for Royal roads
+SM_Road_Guardrail_Stone,road,StaticMesh,safety,True,pending,,/Game/_World/Roads/SM_Road_Guardrail_Stone,/Game/_World/_Placeholder/SM_Road_Guardrail_Stone,stone guardrail for city approaches
+SM_Road_Guardrail_Wood,road,StaticMesh,safety,True,pending,,/Game/_World/Roads/SM_Road_Guardrail_Wood,/Game/_World/_Placeholder/SM_Road_Guardrail_Wood,wood guardrail for river and forest routes
+SM_Road_Milestone,road,StaticMesh,dressing,True,pending,,/Game/_World/Roads/SM_Road_Milestone,/Game/_World/_Placeholder/SM_Road_Milestone,500m route marker; left/right variants optional
+SM_Road_Signpost,road,StaticMesh,dressing,True,pending,,/Game/_World/Roads/SM_Road_Signpost,/Game/_World/_Placeholder/SM_Road_Signpost,junction sign; text supplied by data table
+SM_Road_Trestle_20m,road,StaticMesh,cliff,True,pending,,/Game/_World/Roads/SM_Road_Trestle_20m,/Game/_World/_Placeholder/SM_Road_Trestle_20m,20m trestle for canyon/mesa gaps
+SM_Road_Tunnel_Mouth,road,StaticMesh,cliff,True,pending,,/Game/_World/Roads/SM_Road_Tunnel_Mouth,/Game/_World/_Placeholder/SM_Road_Tunnel_Mouth,tunnel entrance paired with TUNNEL_OR_CUT markers
+SM_Arch_Natural,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Arch_Natural,,
+SM_Balancing_Rock,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Balancing_Rock,,
+SM_Basalt_Colonnade,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Basalt_Colonnade,,
+SM_Boulder_Sandstone,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Boulder_Sandstone,,
+SM_Cliff_Mesa_40m,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Cliff_Mesa_40m,,
+SM_Cliff_Mesa_60m,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Cliff_Mesa_60m,,
+SM_Cliffwalk_Iron,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Cliffwalk_Iron,,
+SM_Erratic_Boulder,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Erratic_Boulder,,
+SM_Hoodoo_Spire,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Hoodoo_Spire,,
+SM_Rock_Pavement,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Rock_Pavement,,
+SM_Rock_Peak_A,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Rock_Peak_A,,
+SM_Rock_Peak_B,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Rock_Peak_B,,
+SM_Scree_Cone,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Scree_Cone,,
+SM_Yardang,rock,StaticMesh,,,pending,,/Game/_World/Rock/SM_Yardang,,
+SM_Fern_Giant,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Fern_Giant,,
+SM_Hedge_Box,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Hedge_Box,,
+SM_Reed_Common,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Reed_Common,,
+SM_Shrub_AshTolerant,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_AshTolerant,,
+SM_Shrub_Bilberry,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Bilberry,,
+SM_Shrub_Bramble,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Bramble,,
+SM_Shrub_CanyonScrub,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_CanyonScrub,,
+SM_Shrub_Creosote,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Creosote,,
+SM_Shrub_DwarfWillow,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_DwarfWillow,,
+SM_Shrub_Gorse,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Gorse,,
+SM_Shrub_Juniper,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Juniper,,
+SM_Shrub_Mangrove,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Mangrove,,
+SM_Shrub_Sagebrush,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Sagebrush,,
+SM_Shrub_Thornbush,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Thornbush,,
+T_Heightmap_16K,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T_Heightmap_16K,,
+T_Moisture_16K,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T_Moisture_16K,,
+T_PCG_Noise_512,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T_PCG_Noise_512,,
+T_Temperature_16K,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T_Temperature_16K,,
+SM_Desert_Caravan_Camp,town,StaticMesh,desert,True,pending,,/Game/_World/Towns/SM_Desert_Caravan_Camp,/Game/_World/_Placeholder/SM_Desert_Caravan_Camp,B12/B13 caravan camp
+SM_Fish_Market,town,StaticMesh,lake_port,True,pending,,/Game/_World/Towns/SM_Fish_Market,/Game/_World/_Placeholder/SM_Fish_Market,lake fishing market
+SM_Forest_Camp,town,StaticMesh,forest,True,pending,,/Game/_World/Towns/SM_Forest_Camp,/Game/_World/_Placeholder/SM_Forest_Camp,B06 camp / save point
+SM_Lake_Pier,town,StaticMesh,lake_port,True,pending,,/Game/_World/Towns/SM_Lake_Pier,/Game/_World/_Placeholder/SM_Lake_Pier,lake pier module; waterline aligned
+SM_Mountain_Shelter,town,StaticMesh,alpine,True,pending,,/Game/_World/Towns/SM_Mountain_Shelter,/Game/_World/_Placeholder/SM_Mountain_Shelter,B05/B15 shelter and respawn point
+SM_Swamp_Hut,town,StaticMesh,swamp,True,pending,,/Game/_World/Towns/SM_Swamp_Hut,/Game/_World/_Placeholder/SM_Swamp_Hut,raised hut for B10
+SM_Town_Barracks,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Barracks,/Game/_World/_Placeholder/SM_Town_Barracks,guard barracks / quest hub
+SM_Town_Dock_River,town,StaticMesh,river_port,True,pending,,/Game/_World/Towns/SM_Town_Dock_River,/Game/_World/_Placeholder/SM_Town_Dock_River,river port module; keep 1325m+ from capital center
+SM_Town_Fountain,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Fountain,/Game/_World/_Placeholder/SM_Town_Fountain,central plaza landmark
+SM_Town_Lamp,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Lamp,/Game/_World/_Placeholder/SM_Town_Lamp,street lamp with emissive and light socket
+SM_Town_Market_Stall,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Market_Stall,/Game/_World/_Placeholder/SM_Town_Market_Stall,market stall; 4 color variants recommended
+SM_Town_Plaza_Stone,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Plaza_Stone,/Game/_World/_Placeholder/SM_Town_Plaza_Stone,modular square; 20m tile
+SM_Town_Road_8m,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Road_8m,/Game/_World/_Placeholder/SM_Town_Road_8m,city street spline module
+SM_Town_Stable,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Stable,/Game/_World/_Placeholder/SM_Town_Stable,stable for horse/vehicle gameplay
+SM_Town_Well,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Town_Well,/Game/_World/_Placeholder/SM_Town_Well,village water point
+SM_Village_Barn,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Village_Barn,/Game/_World/_Placeholder/SM_Village_Barn,barn for B01/B02
+SM_Village_Fence,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Village_Fence,/Game/_World/_Placeholder/SM_Village_Fence,snap fence segment 4m
+SM_Village_House_A,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Village_House_A,/Game/_World/_Placeholder/SM_Village_House_A,farm/grassland house
+SM_Village_House_B,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Village_House_B,/Game/_World/_Placeholder/SM_Village_House_B,wetland/forest house
+SM_Tree_Acacia,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Acacia,,
+SM_Tree_Birch,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Birch,,
+SM_Tree_Cottonwood,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Cottonwood,,
+SM_Tree_Cypress_Bald,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Cypress_Bald,,
+SM_Tree_Dead_Stripped,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Dead_Stripped,,
+SM_Tree_Juniper_Utah,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Juniper_Utah,,
+SM_Tree_Linden,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Linden,,
+SM_Tree_Oak,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Oak,,
+SM_Tree_Palm_Date,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Palm_Date,,
+SM_Tree_Pine_Tall,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Pine_Tall,,
+SM_Tree_Rain_Canopy,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Rain_Canopy,,
+SM_Tree_Snag_Charred,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Snag_Charred,,
+SM_Tree_Spruce_Snow,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Spruce_Snow,,
+SM_Tree_Willow,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Willow,,
+SM_Grass_Transition_Dry,vegetation,StaticMesh,transition,True,pending,,/Game/_World/Vegetation/SM_Grass_Transition_Dry,/Game/_World/_Placeholder/SM_Grass_Transition_Dry,shared dry grass for B12/B13/B16 blends
+SM_Grass_Transition_Meadow,vegetation,StaticMesh,transition,True,pending,,/Game/_World/Vegetation/SM_Grass_Transition_Meadow,/Game/_World/_Placeholder/SM_Grass_Transition_Meadow,shared grass for B01/B02/B11 blends
+SM_Reed_Bank_Cluster,vegetation,StaticMesh,water_edge,True,pending,,/Game/_World/Vegetation/SM_Reed_Bank_Cluster,/Game/_World/_Placeholder/SM_Reed_Bank_Cluster,clustered reed card; excluded from water spline
+SM_Rock_Riprap_Small,vegetation,StaticMesh,water_edge,True,pending,,/Game/_World/Vegetation/SM_Rock_Riprap_Small,/Game/_World/_Placeholder/SM_Rock_Riprap_Small,small bank stones for river/lake transition
+SM_Tree_Oak_VariantB,vegetation,StaticMesh,B01_B03,True,pending,,/Game/_World/Vegetation/SM_Tree_Oak_VariantB,/Game/_World/_Placeholder/SM_Tree_Oak_VariantB,second oak silhouette for farmland/foothill breakup
+SM_Tree_Pine_Tall_VariantB,vegetation,StaticMesh,B06,True,pending,,/Game/_World/Vegetation/SM_Tree_Pine_Tall_VariantB,/Game/_World/_Placeholder/SM_Tree_Pine_Tall_VariantB,leaning pine for forest edge
+SM_Tree_Rain_Canopy_VariantB,vegetation,StaticMesh,B07,True,pending,,/Game/_World/Vegetation/SM_Tree_Rain_Canopy_VariantB,/Game/_World/_Placeholder/SM_Tree_Rain_Canopy_VariantB,broad canopy variant for three-layer jungle
+SM_Tree_Spruce_Snow_VariantB,vegetation,StaticMesh,B05_B15,True,pending,,/Game/_World/Vegetation/SM_Tree_Spruce_Snow_VariantB,/Game/_World/_Placeholder/SM_Tree_Spruce_Snow_VariantB,short wind-bent spruce for treeline
+SM_Tree_Willow_VariantB,vegetation,StaticMesh,B04_B08,True,pending,,/Game/_World/Vegetation/SM_Tree_Willow_VariantB,/Game/_World/_Placeholder/SM_Tree_Willow_VariantB,low willow for shore readability
+NS_Road_Dust,vfx,Blueprint,dressing,False,pending,,/Game/_World/FX/NS_Road_Dust,/Game/_World/_Placeholder/NS_Road_Dust,dust puff spawned by horse/cart traversal
+WaterBodyLake,water,Actor/Blueprint,,,pending,,/Game/_World/Water/WaterBodyLake,,
+WaterBodyRiver,water,Actor/Blueprint,,,pending,,/Game/_World/Water/WaterBodyRiver,,
+WaterBodySwamp,water,Actor/Blueprint,,,pending,,/Game/_World/Water/WaterBodySwamp,,

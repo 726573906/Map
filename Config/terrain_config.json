@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "OpenWorld_16K_CentralCapital 地形生成与资产配置",
-  "version": 1,
+  "title": "OpenWorld_16K_CentralCapital 有机流域优化方案",
+  "version": 2,
   "world": {
     "sizeMeters": 16384.0,
     "resolution": 8129,
-    "heightMinMeters": -150.0,
-    "heightMaxMeters": 1500.0,
-    "elevationClampMin": -140.0,
-    "elevationClampMax": 1500.0,
+    "heightMinMeters": -100.0,
+    "heightMaxMeters": 1600.0,
+    "elevationClampMin": -80.0,
+    "elevationClampMax": 1600.0,
     "baseElevation": 48.0,
     "baseRipple": {
       "amplitude": 12.0,
@@ -16,7 +16,9 @@
       "freqY": 0.0013
     },
     "pcgSeed": 20261121,
-    "coordinate": "X 向北，Y 向东；图像上=北，左=西"
+    "coordinate": "X 向北，Y 向东；图像上=北，左=西",
+    "terrainModel": "organic_watershed_v2",
+    "sampleSpacingMeters": 2.015748031496063
   },
   "output": {
     "directory": "GeneratedTerrainMaps",
@@ -66,7 +68,8 @@
           "SM_Rock_Pavement",
           "MI_Trail_Worn"
         ]
-      }
+      },
+      "blendMeters": 300
     },
     {
       "id": "B01",
@@ -75,10 +78,10 @@
         0,
         0
       ],
-      "radius": 3258,
+      "radius": 3320,
       "size": [
-        4608,
-        4608
+        4700,
+        4700
       ],
       "rotationDeg": 0,
       "elevation": [
@@ -110,7 +113,8 @@
           "SM_Irrigation_Ditch",
           "SM_Scarecrow"
         ]
-      }
+      },
+      "blendMeters": 300
     },
     {
       "id": "B00",
@@ -160,21 +164,22 @@
           "SM_Shop_C",
           "SM_Dock_Wood"
         ]
-      }
+      },
+      "blendMeters": 300
     },
     {
       "id": "B05",
       "name": "霜牙雪山",
       "center": [
-        5461.3,
-        -5461.3
+        5350,
+        -5350
       ],
-      "radius": 5461.3,
+      "radius": 3320,
       "size": [
-        5461.3,
-        5461.3
+        4700,
+        4700
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 18,
       "elevation": [
         320,
         1480
@@ -202,21 +207,22 @@
           "SM_Ice_Serac",
           "MI_Ice_Crevasse"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B05",
       "name": "霜牙雪山",
       "center": [
-        4730.7,
-        -4064.0
+        5100,
+        -4100
       ],
-      "radius": 1466.7,
+      "radius": 1300,
       "size": [
-        1466.7,
-        1466.7
+        1900,
+        1700
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -24,
       "elevation": [
         320,
         1480
@@ -244,21 +250,22 @@
           "SM_Ice_Serac",
           "MI_Ice_Crevasse"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B05",
       "name": "霜牙雪山",
       "center": [
-        6730.7,
-        -6064.0
+        6800,
+        -6100
       ],
-      "radius": 1600.0,
+      "radius": 1120,
       "size": [
-        1600.0,
-        1600.0
+        1700,
+        1500
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 8,
       "elevation": [
         320,
         1480
@@ -286,21 +293,22 @@
           "SM_Ice_Serac",
           "MI_Ice_Crevasse"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B05",
       "name": "霜牙雪山",
       "center": [
-        5797.3,
-        -5530.7
+        6000,
+        -5350
       ],
-      "radius": 1200.0,
+      "radius": 900,
       "size": [
-        1200.0,
-        1200.0
+        1350,
+        1200
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 32,
       "elevation": [
         320,
         1480
@@ -328,21 +336,22 @@
           "SM_Ice_Serac",
           "MI_Ice_Crevasse"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B05",
       "name": "霜牙雪山",
       "center": [
-        7397.3,
-        -6730.7
+        7350,
+        -6900
       ],
-      "radius": 1066.7,
+      "radius": 780,
       "size": [
-        1066.7,
-        1066.7
+        1150,
+        1050
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -12,
       "elevation": [
         320,
         1480
@@ -370,21 +379,22 @@
           "SM_Ice_Serac",
           "MI_Ice_Crevasse"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B05",
       "name": "霜牙雪山",
       "center": [
-        7397.3,
-        -3530.7
+        7350,
+        -3850
       ],
-      "radius": 933.3,
+      "radius": 720,
       "size": [
-        933.3,
-        933.3
+        1050,
+        950
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 22,
       "elevation": [
         320,
         1480
@@ -412,21 +422,22 @@
           "SM_Ice_Serac",
           "MI_Ice_Crevasse"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B15",
       "name": "永冻苔原",
       "center": [
-        4330.7,
-        -6464.0
+        4500,
+        -6550
       ],
-      "radius": 1333.3,
+      "radius": 980,
       "size": [
-        1333.3,
-        1333.3
+        1500,
+        1350
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -18,
       "elevation": [
         180,
         560
@@ -453,21 +464,22 @@
           "SM_Cairn_Stack",
           "SM_Bone_Carcass"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B15",
       "name": "永冻苔原",
       "center": [
-        6997.3,
-        -4330.7
+        6900,
+        -4350
       ],
-      "radius": 1066.7,
+      "radius": 840,
       "size": [
-        1066.7,
-        1066.7
+        1250,
+        1150
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 26,
       "elevation": [
         180,
         560
@@ -494,21 +506,22 @@
           "SM_Cairn_Stack",
           "SM_Bone_Carcass"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B06",
       "name": "黑松针林",
       "center": [
-        4197.3,
-        -3264.0
+        3950,
+        -3000
       ],
-      "radius": 1866.7,
+      "radius": 1450,
       "size": [
-        1866.7,
-        1866.7
+        2100,
+        1900
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 24,
       "elevation": [
         200,
         520
@@ -536,21 +549,22 @@
           "SM_Den_Mound",
           "SM_Stone_Circle"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B16",
       "name": "红岩台地",
       "center": [
-        -5461.3,
-        -5461.3
+        -5350,
+        -5250
       ],
-      "radius": 5461.3,
+      "radius": 3100,
       "size": [
-        5461.3,
-        5461.3
+        4500,
+        4200
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -16,
       "elevation": [
         220,
         780
@@ -577,21 +591,22 @@
           "SM_Balancing_Rock",
           "SM_Petroglyph_Panel"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B14",
       "name": "焦土火山",
       "center": [
-        -4464.0,
-        -4064.0
+        -4100,
+        -4300
       ],
-      "radius": 1466.7,
+      "radius": 1180,
       "size": [
-        1466.7,
-        1466.7
+        1650,
+        1550
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 22,
       "elevation": [
         280,
         1150
@@ -619,21 +634,22 @@
           "SM_Sulfur_Crust",
           "SM_LavaTube_Mouth"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B14",
       "name": "焦土火山",
       "center": [
-        -6730.7,
-        -6197.3
+        -6600,
+        -6200
       ],
-      "radius": 1333.3,
+      "radius": 1020,
       "size": [
-        1333.3,
-        1333.3
+        1450,
+        1350
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -12,
       "elevation": [
         280,
         1150
@@ -661,21 +677,22 @@
           "SM_Sulfur_Crust",
           "SM_LavaTube_Mouth"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B14",
       "name": "焦土火山",
       "center": [
-        -5530.7,
-        -5530.7
+        -5600,
+        -5350
       ],
-      "radius": 1066.7,
+      "radius": 820,
       "size": [
-        1066.7,
-        1066.7
+        1150,
+        1100
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 35,
       "elevation": [
         280,
         1150
@@ -703,21 +720,22 @@
           "SM_Sulfur_Crust",
           "SM_LavaTube_Mouth"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B09",
       "name": "赤峡峡谷",
       "center": [
-        -4064.0,
-        -5930.7
+        -4250,
+        -5900
       ],
-      "radius": 1600.0,
+      "radius": 1220,
       "size": [
-        1600.0,
-        1600.0
+        1850,
+        1500
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 34,
       "elevation": [
         140,
         640
@@ -745,21 +763,22 @@
           "SM_Arch_Natural",
           "SM_Cliffwalk_Iron"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B09",
       "name": "赤峡峡谷",
       "center": [
-        -6997.3,
-        -4197.3
+        -7000,
+        -4250
       ],
-      "radius": 1333.3,
+      "radius": 980,
       "size": [
-        1333.3,
-        1333.3
+        1450,
+        1250
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -25,
       "elevation": [
         140,
         640
@@ -787,21 +806,22 @@
           "SM_Arch_Natural",
           "SM_Cliffwalk_Iron"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B09",
       "name": "赤峡峡谷",
       "center": [
-        -7664.0,
-        -6464.0
+        -7600,
+        -6550
       ],
-      "radius": 1066.7,
+      "radius": 760,
       "size": [
-        1066.7,
-        1066.7
+        1150,
+        1000
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 18,
       "elevation": [
         140,
         640
@@ -829,21 +849,22 @@
           "SM_Arch_Natural",
           "SM_Cliffwalk_Iron"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B16",
       "name": "红岩台地",
       "center": [
-        -7664.0,
-        -3797.3
+        -7550,
+        -3900
       ],
-      "radius": 933.3,
+      "radius": 780,
       "size": [
-        933.3,
-        933.3
+        1150,
+        1000
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 12,
       "elevation": [
         220,
         780
@@ -870,21 +891,22 @@
           "SM_Balancing_Rock",
           "SM_Petroglyph_Panel"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B13",
       "name": "鸣沙沙漠",
       "center": [
-        -4730.7,
-        -3530.7
+        -4950,
+        -3500
       ],
-      "radius": 1333.3,
+      "radius": 980,
       "size": [
-        1333.3,
-        1333.3
+        1500,
+        1350
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -18,
       "elevation": [
         60,
         340
@@ -912,21 +934,22 @@
           "SM_Tent_Nomad",
           "SM_Well_Stone"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B12",
       "name": "碎岩荒漠",
       "center": [
-        -6464.0,
-        -3397.3
+        -6500,
+        -3000
       ],
-      "radius": 1200.0,
+      "radius": 980,
       "size": [
-        1200.0,
-        1200.0
+        1450,
+        1250
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 24,
       "elevation": [
         150,
         380
@@ -953,21 +976,22 @@
           "SM_Scree_Cone",
           "SM_Wreck_Caravan"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B02",
       "name": "翠河草甸",
       "center": [
-        5461.3,
-        5461.3
+        5350,
+        5250
       ],
-      "radius": 5461.3,
+      "radius": 3250,
       "size": [
-        5461.3,
-        5461.3
+        4700,
+        4500
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 10,
       "elevation": [
         42,
         95
@@ -995,21 +1019,22 @@
           "SM_Cairn",
           "SM_Log_Fallen"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B07",
       "name": "翡翠雨林",
       "center": [
-        4464.0,
-        4197.3
+        4300,
+        4050
       ],
-      "radius": 1866.7,
+      "radius": 1320,
       "size": [
-        1866.7,
-        1866.7
+        1900,
+        1750
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 26,
       "elevation": [
         90,
         420
@@ -1037,21 +1062,22 @@
           "SM_Ruin_Step",
           "SM_Vine_Bridge"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B07",
       "name": "翡翠雨林",
       "center": [
-        6464.0,
-        6064.0
+        6550,
+        6100
       ],
-      "radius": 1600.0,
+      "radius": 1160,
       "size": [
-        1600.0,
-        1600.0
+        1700,
+        1550
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -18,
       "elevation": [
         90,
         420
@@ -1079,21 +1105,22 @@
           "SM_Ruin_Step",
           "SM_Vine_Bridge"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B03",
       "name": "疏林丘陵",
       "center": [
-        5530.7,
-        5530.7
+        5750,
+        5550
       ],
-      "radius": 1333.3,
+      "radius": 1080,
       "size": [
-        1333.3,
-        1333.3
+        1550,
+        1400
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 30,
       "elevation": [
         60,
         180
@@ -1120,21 +1147,22 @@
           "SM_Ruin_Wall_Low",
           "SM_Watchtower_Wood"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B08",
       "name": "千岛湖泊",
       "center": [
-        -5461.3,
-        5461.3
+        -5200,
+        5000
       ],
-      "radius": 5461.3,
+      "radius": 3200,
       "size": [
-        5461.3,
-        5461.3
+        4700,
+        4300
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 8,
       "elevation": [
         20,
         60
@@ -1162,21 +1190,22 @@
           "SM_Menhir",
           "SM_Net_Rack"
         ]
-      }
+      },
+      "blendMeters": 300
     },
     {
       "id": "B07",
       "name": "翡翠雨林",
       "center": [
-        -3930.7,
-        6464.0
+        -3800,
+        6250
       ],
-      "radius": 1466.7,
+      "radius": 1080,
       "size": [
-        1466.7,
-        1466.7
+        1700,
+        1450
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 14,
       "elevation": [
         90,
         420
@@ -1204,21 +1233,22 @@
           "SM_Ruin_Step",
           "SM_Vine_Bridge"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B10",
       "name": "幽瘴沼泽",
       "center": [
-        -6730.7,
-        4330.7
+        -6500,
+        3900
       ],
-      "radius": 1600.0,
+      "radius": 1200,
       "size": [
-        1600.0,
-        1600.0
+        1750,
+        1500
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -22,
       "elevation": [
         30,
         75
@@ -1247,21 +1277,22 @@
           "SM_Floating_Mat",
           "SM_Boardwalk_Rotten"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B04",
       "name": "河谷湿地",
       "center": [
-        -4064.0,
-        4330.7
+        -4050,
+        3800
       ],
-      "radius": 1066.7,
+      "radius": 850,
       "size": [
-        1066.7,
-        1066.7
+        1250,
+        1100
       ],
-      "rotationDeg": 0,
+      "rotationDeg": 18,
       "elevation": [
         38,
         55
@@ -1289,21 +1320,22 @@
           "SM_Piling_Wood",
           "SM_Skiff_Wreck"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B04",
       "name": "河谷湿地",
       "center": [
-        -6464.0,
-        3530.7
+        -6100,
+        3050
       ],
-      "radius": 933.3,
+      "radius": 760,
       "size": [
-        933.3,
-        933.3
+        1150,
+        950
       ],
-      "rotationDeg": 0,
+      "rotationDeg": -28,
       "elevation": [
         38,
         55
@@ -1331,7 +1363,8 @@
           "SM_Piling_Wood",
           "SM_Skiff_Wreck"
         ]
-      }
+      },
+      "blendMeters": 420
     },
     {
       "id": "B05",
@@ -2124,266 +2157,834 @@
   "rivers": [
     {
       "name": "River_WestSnow",
+      "role": "main",
+      "widthMeters": 72,
+      "valleyWidthMeters": 360,
+      "depthMeters": 12,
       "waypoints": [
         [
-          5461.3,
-          -5461.3
+          5350,
+          -5350
         ],
         [
-          4949.1,
-          -6022.5
+          4800,
+          -5600
         ],
         [
-          4330.7,
-          -6464.0
+          4100,
+          -5750
         ],
         [
-          925.9,
-          -5894.2
+          3300,
+          -5600
         ],
         [
-          -2056.5,
-          -6031.1
+          2500,
+          -5250
         ],
         [
-          -5461.3,
-          -5461.3
+          1600,
+          -4900
         ],
         [
-          -5681.3,
-          -1911.5
+          700,
+          -4550
         ],
         [
-          -5461.3,
-          0.0
+          -200,
+          -4300
         ],
         [
-          -5324.8,
-          955.7
+          -1100,
+          -3900
         ],
         [
-          -5597.8,
-          1775.0
+          -2000,
+          -3400
         ],
         [
-          -5461.3,
-          2730.7
+          -2900,
+          -2700
+        ],
+        [
+          -3600,
+          -1800
+        ],
+        [
+          -4050,
+          -700
+        ],
+        [
+          -4250,
+          500
+        ],
+        [
+          -4300,
+          1700
+        ],
+        [
+          -4450,
+          2900
+        ],
+        [
+          -4800,
+          3400
         ]
       ],
-      "widthMeters": 300
+      "surfaceMeters": [
+        720,
+        680,
+        630,
+        580,
+        520,
+        460,
+        400,
+        350,
+        300,
+        250,
+        205,
+        165,
+        130,
+        100,
+        75,
+        55,
+        42
+      ]
     },
     {
       "name": "River_NorthSnow",
+      "role": "main",
+      "widthMeters": 68,
+      "valleyWidthMeters": 340,
+      "depthMeters": 11,
       "waypoints": [
         [
-          5461.3,
-          -5461.3
+          5350,
+          -5350
         ],
         [
-          5128.8,
-          -4629.0
+          5100,
+          -4700
         ],
         [
-          4529.8,
-          -4096.3
+          4800,
+          -4000
         ],
         [
-          4197.3,
-          -3264.0
+          4500,
+          -3250
         ],
         [
-          4857.4,
-          -241.7
+          4700,
+          -2400
         ],
         [
-          4801.2,
-          2439.0
+          5000,
+          -1500
         ],
         [
-          5461.3,
-          5461.3
+          4850,
+          -600
         ],
         [
-          4899.4,
-          4879.2
+          4400,
+          300
         ],
         [
-          4464.0,
-          4197.3
+          3800,
+          950
         ],
         [
-          3052.3,
-          2568.0
+          3150,
+          1350
         ],
         [
-          1411.7,
-          1629.3
+          2500,
+          1500
         ],
         [
-          0.0,
-          0.0
+          1950,
+          1250
         ],
         [
-          -1092.3,
-          819.2
+          1550,
+          800
         ],
         [
-          -1638.4,
-          1911.5
+          1400,
+          250
         ],
         [
-          -2730.7,
-          2730.7
+          1500,
+          -350
+        ],
+        [
+          1200,
+          -950
+        ],
+        [
+          700,
+          -1350
+        ],
+        [
+          0,
+          -1450
+        ],
+        [
+          -700,
+          -1200
+        ],
+        [
+          -1200,
+          -650
+        ],
+        [
+          -1500,
+          400
+        ],
+        [
+          -2100,
+          1300
+        ],
+        [
+          -2700,
+          2200
+        ],
+        [
+          -3300,
+          3000
+        ],
+        [
+          -3900,
+          3500
         ]
       ],
-      "widthMeters": 300
+      "surfaceMeters": [
+        720,
+        680,
+        630,
+        575,
+        520,
+        465,
+        410,
+        355,
+        305,
+        265,
+        230,
+        205,
+        185,
+        168,
+        150,
+        138,
+        126,
+        114,
+        102,
+        90,
+        80,
+        70,
+        61,
+        53,
+        42
+      ]
     },
     {
       "name": "Tributary_North",
+      "role": "irrigation",
+      "widthMeters": 28,
+      "valleyWidthMeters": 150,
+      "depthMeters": 5,
       "waypoints": [
         [
-          4197.3,
-          -3264.0
+          3000,
+          -1500
         ],
         [
-          3200.0,
-          -2000.0
+          2650,
+          -900
         ],
         [
-          2400.0,
-          -1200.0
+          2250,
+          -250
+        ],
+        [
+          1900,
+          300
+        ],
+        [
+          1550,
+          800
         ]
       ],
-      "widthMeters": 150
+      "surfaceMeters": [
+        285,
+        255,
+        225,
+        202,
+        185
+      ]
     },
     {
       "name": "Tributary_West",
+      "role": "seasonal",
+      "widthMeters": 26,
+      "valleyWidthMeters": 140,
+      "depthMeters": 4.5,
       "waypoints": [
         [
-          -5461.3,
-          0.0
+          -1650,
+          -1850
         ],
         [
-          -4200.0,
-          200.0
+          -2050,
+          -2150
         ],
         [
-          -3200.0,
-          0.0
+          -2500,
+          -2450
+        ],
+        [
+          -2900,
+          -2700
         ]
       ],
-      "widthMeters": 150
+      "surfaceMeters": [
+        260,
+        240,
+        220,
+        205
+      ]
     }
   ],
   "design": {
-    "coordinate": "X 向北、Y 向东，世界范围 ±8192 m；图像上=北、左=西",
+    "coordinate": "X 向北、Y 向东；图像上=北、左=西；中心王城为安全起点",
+    "layoutVersion": "organic_watershed_v2",
+    "principles": [
+      "保留中央王城、四大生态主题和西北雪源汇入东南湖盆的总体风格",
+      "矩形象限只作为内容管理范围，地形通过椭圆权重和过渡带自然融合",
+      "山脉沿西北—中央北缘连续展开，西南为火山与红岩台地，东南为湖盆与湿地",
+      "主河绕开王城核心广场，河岸距城心约 1.0–1.5 km，保留桥梁、码头和农田灌溉玩法",
+      "河床按单一最近样条切割，避免节点处重复下切和不合理凹坑"
+    ],
+    "center": {
+      "capital": [
+        0,
+        0
+      ],
+      "capitalSize": 1800,
+      "farmlandRingSize": 4700,
+      "riverClearRadius": 1050
+    },
+    "quadrants": {
+      "northwest": {
+        "center": [
+          5200,
+          -5200
+        ],
+        "base": "B05",
+        "contains": [
+          "B05",
+          "B15",
+          "B06"
+        ],
+        "role": "雪山源区与针林山麓"
+      },
+      "southwest": {
+        "center": [
+          -5200,
+          -5200
+        ],
+        "base": "B16",
+        "contains": [
+          "B14",
+          "B09",
+          "B13",
+          "B12"
+        ],
+        "role": "火山、台地与峡谷雨影区"
+      },
+      "northeast": {
+        "center": [
+          5200,
+          5200
+        ],
+        "base": "B02",
+        "contains": [
+          "B07",
+          "B03"
+        ],
+        "role": "草甸、丘陵与雨林过渡区"
+      },
+      "southeast": {
+        "center": [
+          -5200,
+          5000
+        ],
+        "base": "B08",
+        "contains": [
+          "B07",
+          "B10",
+          "B04"
+        ],
+        "role": "湖盆、沼泽与河谷湿地"
+      }
+    },
+    "optimization": {
+      "transitionMeters": [
+        300,
+        520
+      ],
+      "riverDesign": "main channel depth 10–16m; tributary depth 5–9m; monotonic downstream bed profile",
+      "temperature": "latitude + elevation lapse + moisture + volcanic heat anomaly",
+      "moisture": "east/southeast rainfall gradient + river/lake distance + lowland accumulation - rain shadow",
+      "height": "multi-scale fbm base + chained mountain gaussians + volcanic cones + lake basins + nearest-river incision"
+    },
     "layers": [
       {
         "layer": 1,
         "name": "草坪基底",
         "terrain": "B11",
-        "size": [
-          16384,
-          16384
-        ],
-        "note": "B11 全图草坪基底；四象限向角落缩小 1/3 后由对应山体带贴边阻挡"
+        "note": "全图连续草原底盘，不作为可见硬边界"
       },
       {
         "layer": 2,
-        "name": "四象限分区与中心",
-        "note": "左上雪地、左下山土、右上草地、右下湖泊；中心王城与农田环"
+        "name": "自然流域与生态过渡",
+        "note": "椭圆区域权重、300–520m 过渡带，避免方块拼接"
       },
       {
         "layer": 3,
-        "name": "河流",
+        "name": "山川河流",
         "rivers": [
           "River_WestSnow",
-          "River_NorthSnow"
+          "River_NorthSnow",
+          "Tributary_North",
+          "Tributary_West"
         ],
-        "note": "两条主河同源，从左上雪山中心出发，以小幅度蜿蜒曲线连接关键节点；北河与西河各伸出一条向中心支流，但均不到达中心；左下山土区仅保留区心一个途经点；河流在千岛湖边界结束，湖区内部无河流"
+        "note": "两条主河同源，绕行王城外围后进入湖盆，支流止于远郊"
+      }
+    ]
+  },
+  "lakes": [
+    {
+      "name": "千岛湖",
+      "center": [
+        -5050,
+        5000
+      ],
+      "radius": [
+        2450,
+        2150
+      ],
+      "surfaceMeters": 42,
+      "depthMeters": 68
+    },
+    {
+      "name": "黑松镜湖",
+      "center": [
+        3900,
+        -3150
+      ],
+      "radius": [
+        310,
+        240
+      ],
+      "surfaceMeters": 238,
+      "depthMeters": 16
+    },
+    {
+      "name": "火山口湖",
+      "center": [
+        -6500,
+        -6100
+      ],
+      "radius": [
+        360,
+        320
+      ],
+      "surfaceMeters": 690,
+      "depthMeters": 38
+    }
+  ],
+  "terrainFeaturesV2": {
+    "baseElevationMeters": 94,
+    "edgeRiseStartMeters": 7200,
+    "edgeRiseMeters": 520,
+    "peaks": [
+      {
+        "name": "霜牙主峰",
+        "center": [
+          6600,
+          -6200
+        ],
+        "height": 930,
+        "sigma": [
+          820,
+          650
+        ],
+        "rotationDeg": -20
+      },
+      {
+        "name": "霜牙中峰",
+        "center": [
+          5750,
+          -5200
+        ],
+        "height": 720,
+        "sigma": [
+          980,
+          620
+        ],
+        "rotationDeg": 24
+      },
+      {
+        "name": "霜牙东峰",
+        "center": [
+          7150,
+          -4100
+        ],
+        "height": 610,
+        "sigma": [
+          760,
+          520
+        ],
+        "rotationDeg": -8
+      },
+      {
+        "name": "针林山麓",
+        "center": [
+          4300,
+          -3300
+        ],
+        "height": 250,
+        "sigma": [
+          1250,
+          900
+        ],
+        "rotationDeg": 25
+      },
+      {
+        "name": "赤烬主火山",
+        "center": [
+          -6200,
+          -5850
+        ],
+        "height": 760,
+        "sigma": [
+          760,
+          720
+        ],
+        "rotationDeg": 0
+      },
+      {
+        "name": "赤烬副火山",
+        "center": [
+          -4300,
+          -4300
+        ],
+        "height": 480,
+        "sigma": [
+          720,
+          640
+        ],
+        "rotationDeg": 18
+      },
+      {
+        "name": "红岩桌山",
+        "center": [
+          -5700,
+          -3400
+        ],
+        "height": 260,
+        "sigma": [
+          1350,
+          780
+        ],
+        "rotationDeg": -12
+      },
+      {
+        "name": "翠河丘陵",
+        "center": [
+          5600,
+          5300
+        ],
+        "height": 120,
+        "sigma": [
+          1500,
+          1100
+        ],
+        "rotationDeg": 28
       }
     ],
-    "quadrants": {
-      "northwest": {
+    "depressions": [
+      {
+        "name": "赤峡主谷",
         "center": [
-          5461.3,
-          -5461.3
+          -4300,
+          -5200
         ],
-        "base": "B05",
-        "contains": [
-          "B05 多个雪山",
-          "B15 永冻苔原",
-          "B06 黑松针林（南侧）",
-          "B05 边界雪山"
+        "height": -190,
+        "sigma": [
+          1250,
+          420
         ],
-        "size": [
-          5461.3,
-          5461.3
-        ]
+        "rotationDeg": 30
       },
-      "southwest": {
+      {
+        "name": "千岛湖盆",
         "center": [
-          -5461.3,
-          -5461.3
+          -5050,
+          5000
         ],
-        "base": "B16",
-        "contains": [
-          "B14 多个焦土火山",
-          "B09 山地峡谷",
-          "B13 沙漠",
-          "B12 山石区",
-          "B09/B16 边界山"
+        "height": -72,
+        "sigma": [
+          2850,
+          2500
         ],
-        "size": [
-          5461.3,
-          5461.3
-        ]
-      },
-      "northeast": {
-        "center": [
-          5461.3,
-          5461.3
-        ],
-        "base": "B02",
-        "contains": [
-          "B07 翡翠雨林",
-          "B03 疏林丘陵",
-          "该象限无 B05 雪地"
-        ],
-        "size": [
-          5461.3,
-          5461.3
-        ]
-      },
-      "southeast": {
-        "center": [
-          -5461.3,
-          5461.3
-        ],
-        "base": "B08",
-        "contains": [
-          "B07 北侧雨林",
-          "B10 西侧沼泽",
-          "B04 河谷湿地"
-        ],
-        "size": [
-          5461.3,
-          5461.3
-        ]
-      },
-      "center": {
-        "capital": [
+        "rotationDeg": 5
+      }
+    ]
+  },
+  "climateV2": {
+    "temperatureMinC": -24,
+    "temperatureMaxC": 38,
+    "seaLevelBaseC": 21.5,
+    "northCoolingC": 7.0,
+    "eastWarmingC": 1.5,
+    "lapseRateCPerMeter": -0.0062,
+    "moistureEastGain": 0.18,
+    "moistureSouthGain": 0.1,
+    "riverMoistureGain": 0.3,
+    "lakeMoistureGain": 0.34
+  },
+  "roads": [
+    {
+      "name": "Royal_Northwest",
+      "type": "main",
+      "widthMeters": 8,
+      "waypoints": [
+        [
           0,
           0
         ],
-        "capitalSize": 1800,
-        "farmlandRing": [
+        [
+          700,
+          -500
+        ],
+        [
+          1450,
+          -850
+        ],
+        [
+          2200,
+          -1200
+        ],
+        [
+          2800,
+          -1650
+        ],
+        [
+          3300,
+          -2200
+        ]
+      ]
+    },
+    {
+      "name": "Royal_Northeast",
+      "type": "main",
+      "widthMeters": 8,
+      "waypoints": [
+        [
           0,
           0
         ],
-        "farmlandRingSize": 4608
-      },
-      "boundary": "四象限向各自角落缩小 1/3（缩放系数 2/3），边界山体带随之贴边缩短，尺寸约 5461.3 m"
+        [
+          900,
+          700
+        ],
+        [
+          1850,
+          1350
+        ],
+        [
+          2850,
+          2100
+        ],
+        [
+          3900,
+          3150
+        ],
+        [
+          5050,
+          4300
+        ]
+      ]
+    },
+    {
+      "name": "Royal_Southeast",
+      "type": "main",
+      "widthMeters": 8,
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          -850,
+          800
+        ],
+        [
+          -1750,
+          1500
+        ],
+        [
+          -2500,
+          2200
+        ],
+        [
+          -3000,
+          3000
+        ],
+        [
+          -3200,
+          3500
+        ]
+      ]
+    },
+    {
+      "name": "Royal_Southwest",
+      "type": "main",
+      "widthMeters": 8,
+      "waypoints": [
+        [
+          0,
+          0
+        ],
+        [
+          -700,
+          -550
+        ],
+        [
+          -1450,
+          -950
+        ],
+        [
+          -2200,
+          -1350
+        ],
+        [
+          -2850,
+          -1750
+        ],
+        [
+          -3450,
+          -2000
+        ],
+        [
+          -3900,
+          -2200
+        ]
+      ]
+    },
+    {
+      "name": "Greenbelt_Loop",
+      "type": "secondary",
+      "widthMeters": 5.5,
+      "closed": true,
+      "waypoints": [
+        [
+          2600,
+          0
+        ],
+        [
+          2200,
+          1700
+        ],
+        [
+          900,
+          2600
+        ],
+        [
+          -900,
+          2600
+        ],
+        [
+          -2300,
+          1500
+        ],
+        [
+          -2700,
+          0
+        ],
+        [
+          -2200,
+          -1700
+        ],
+        [
+          -700,
+          -2700
+        ],
+        [
+          1100,
+          -2500
+        ],
+        [
+          2350,
+          -1300
+        ],
+        [
+          2600,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "Lake_North_Shore",
+      "type": "secondary",
+      "widthMeters": 5,
+      "waypoints": [
+        [
+          -3000,
+          3000
+        ],
+        [
+          -2650,
+          3800
+        ],
+        [
+          -2600,
+          4700
+        ],
+        [
+          -2850,
+          5600
+        ],
+        [
+          -3350,
+          6400
+        ]
+      ]
+    },
+    {
+      "name": "Ashland_Scenic",
+      "type": "secondary",
+      "widthMeters": 5,
+      "waypoints": [
+        [
+          -3000,
+          -2300
+        ],
+        [
+          -3400,
+          -2600
+        ],
+        [
+          -3700,
+          -2900
+        ],
+        [
+          -4000,
+          -3200
+        ]
+      ]
     }
-  }
+  ]
 }
