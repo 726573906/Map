@@ -24,7 +24,7 @@ bool auxOnly = args.Contains("--aux-only", StringComparer.OrdinalIgnoreCase);
 if (!previewOnly)
 {
     if (!auxOnly) { Console.WriteLine($"Generating {size}x{size} organic watershed maps..."); GenerateControlMaps(); }
-    WriteTerrainFieldCsv(); WriteWaterCsv(); WriteRoadCsv(); WriteAssetManifest(); WriteReport(); WriteReadme();
+    WriteTerrainFieldCsv(); WriteWaterCsv(); WriteRoadCsv(); WriteStaticPoiCsv(); WriteAssetManifest(); WriteReport(); WriteReadme();
 }
 if (!auxOnly) GeneratePreviews();
 Console.WriteLine("Done.");
@@ -98,17 +98,27 @@ TerrainSample Sample(double x, double y)
     h = Lerp(h, 72, city * .94);
 
     double lakeWet = 0;
+    bool isWater = false;
     foreach (var lake in cfg.Lakes)
     {
-        double dx = (x - lake.Center[0]) / lake.Radius[0], dy = (y - lake.Center[1]) / lake.Radius[1];
-        double d = Math.Sqrt(dx * dx + dy * dy);
+        double d = LakeDistance(lake, x, y);
         if (d < 1.12)
         {
             double shore = lake.SurfaceMeters + 16 * Smoothstep(1, 1.12, d);
             if (d < 1) shore = lake.SurfaceMeters - lake.DepthMeters * Math.Pow(1 - d, 1.7);
             h = Math.Min(h, shore);
             lakeWet = Math.Max(lakeWet, 1 - Smoothstep(.9, 1.7, d));
-            if (d < 1) biome = "B08";
+            if (d < 1) { biome = "B08"; isWater = true; }
+        }
+        foreach (var island in lake.Islands)
+        {
+            double id = EllipseDistance(x, y, island.Center, island.Radius, island.RotationDeg);
+            if (id >= 1.08) continue;
+            double crown = island.HeightMeters * (1 - Smoothstep(.18, 1, id));
+            double target = lake.SurfaceMeters + island.ShoreMeters + crown;
+            h = Math.Max(h, target);
+            lakeWet = Math.Max(lakeWet, .72 * (1 - Smoothstep(.75, 1.5, id)));
+            if (id < 1) { biome = island.BiomeId; isWater = false; }
         }
     }
 
@@ -123,6 +133,21 @@ TerrainSample Sample(double x, double y)
         h = Math.Min(h, Lerp(h, bankTarget, valleyK * .88));
         h = Math.Min(h, Lerp(h, q.Surface - q.Segment.Depth, channelK));
         riverWet = Math.Max(channelK, valleyK * .72);
+        if (channelK > .55) isWater = true;
+    }
+
+    // Construction terraces are part of the static landform, not floating building pads.
+    // They are applied after water incision so ports, stilt villages and refuges have
+    // explicit dry shelves while retaining a readable shoreline immediately outside.
+    foreach (var terrace in cfg.TerrainFeaturesV2.SettlementTerraces)
+    {
+        double dx = x - terrace.Center[0], dy = y - terrace.Center[1];
+        double d = Math.Sqrt(dx * dx + dy * dy);
+        if (d >= terrace.RadiusMeters) continue;
+        double k = 1 - Smoothstep(terrace.RadiusMeters * .58, terrace.RadiusMeters, d);
+        double localTarget = terrace.ElevationMeters + terrace.ReliefMeters * (Fbm(x / 260 + 8.1, y / 260 - 4.7, 2) - .5);
+        h = Lerp(h, localTarget, k * terrace.Strength);
+        if (k > .28) { isWater = false; biome = terrace.BiomeId; }
     }
 
     double ctemp = cfg.ClimateV2.SeaLevelBaseC - cfg.ClimateV2.NorthCoolingC * (x / (world / 2))
@@ -138,7 +163,25 @@ TerrainSample Sample(double x, double y)
     double rainShadow = Math.Exp(-((x + 5000) * (x + 5000) / (2 * 2200 * 2200) + (y + 4600) * (y + 4600) / (2 * 1900 * 1900)));
     m -= .16 * rainShadow + Math.Max(0, h - 850) * .00010;
 
-    return new TerrainSample(Math.Clamp(h, cfg.World.ElevationClampMin, cfg.World.ElevationClampMax), Clamp01(m), Clamp01((ctemp - cfg.ClimateV2.TemperatureMinC) / (cfg.ClimateV2.TemperatureMaxC - cfg.ClimateV2.TemperatureMinC)), biome);
+    return new TerrainSample(Math.Clamp(h, cfg.World.ElevationClampMin, cfg.World.ElevationClampMax), Clamp01(m), Clamp01((ctemp - cfg.ClimateV2.TemperatureMinC) / (cfg.ClimateV2.TemperatureMaxC - cfg.ClimateV2.TemperatureMinC)), biome, isWater);
+}
+
+double LakeDistance(LakeConfig lake, double x, double y)
+{
+    double d = EllipseDistance(x, y, lake.Center, lake.Radius, lake.RotationDeg);
+    double angle = Math.Atan2((y - lake.Center[1]) / lake.Radius[1], (x - lake.Center[0]) / lake.Radius[0]);
+    double warp = lake.ShoreWarp * (Math.Sin(angle * 3 + .7) * .52 + Math.Sin(angle * 7 - 1.1) * .30 + Math.Sin(angle * 11 + 2.2) * .18);
+    d += warp * Smoothstep(.35, 1.25, d);
+    foreach (var lobe in lake.Lobes) d = Math.Min(d, EllipseDistance(x, y, lobe.Center, lobe.Radius, lobe.RotationDeg));
+    return d;
+}
+
+double EllipseDistance(double x, double y, double[] center, double[] radius, double rotationDeg)
+{
+    double a = -rotationDeg * Math.PI / 180, ca = Math.Cos(a), sa = Math.Sin(a);
+    double dx = x - center[0], dy = y - center[1];
+    double u = dx * ca - dy * sa, v = dx * sa + dy * ca;
+    return Math.Sqrt(u * u / (radius[0] * radius[0]) + v * v / (radius[1] * radius[1]));
 }
 
 double RegionWeight(RegionConfig r, double x, double y)
@@ -220,8 +263,9 @@ double Hillshade(TerrainSample[] a, int n, int r, int c)
 
 void OverlayPaths(byte[] img, int w, int h)
 {
-    foreach (var road in cfg.Roads) for (int i = 0; i + 1 < road.Waypoints.Count; i++) DrawLine(img, w, h, ToPixel(road.Waypoints[i], w, h), ToPixel(road.Waypoints[i + 1], w, h), (224, 198, 135), road.Type == "main" ? 3 : 2);
+    foreach (var road in cfg.Roads) for (int i = 0; i + 1 < road.Waypoints.Count; i++) DrawLine(img, w, h, ToPixel(road.Waypoints[i], w, h), ToPixel(road.Waypoints[i + 1], w, h), road.Type == "trail" ? ((byte)190, (byte)168, (byte)118) : ((byte)224, (byte)198, (byte)135), road.Type == "main" ? 3 : 2);
     foreach (var river in cfg.Rivers) for (int i = 0; i + 1 < river.Waypoints.Count; i++) DrawLine(img, w, h, ToPixel(river.Waypoints[i], w, h), ToPixel(river.Waypoints[i + 1], w, h), (48, 152, 218), river.Role == "main" ? 4 : 2);
+    foreach (var poi in cfg.StaticPois) DrawDot(img, w, h, ToPixel(poi.Center, w, h), poi.Scale == "global" ? ((byte)244, (byte)211, (byte)92) : ((byte)232, (byte)226, (byte)205), poi.Scale == "global" ? 5 : 3);
 }
 
 (int X, int Y) ToPixel(double[] p, int w, int h) => ((int)Math.Round((p[1] + world / 2) / world * (w - 1)), (int)Math.Round((world / 2 - p[0]) / world * (h - 1)));
@@ -236,13 +280,31 @@ void DrawLine(byte[] img, int w, int h, (int X, int Y) a, (int X, int Y) b, (byt
     }
 }
 
+void DrawDot(byte[] img, int w, int h, (int X, int Y) p, (byte R, byte G, byte B) col, int radius)
+{
+    for (int yy=-radius; yy<=radius; yy++) for (int xx=-radius; xx<=radius; xx++) if (xx*xx+yy*yy<=radius*radius)
+    { int x=p.X+xx,y=p.Y+yy; if(x>=0&&x<w&&y>=0&&y<h){int q=(y*w+x)*3;img[q]=col.R;img[q+1]=col.G;img[q+2]=col.B;} }
+}
+
 void WriteWaterCsv()
 {
     var sb = new StringBuilder("# v2 water splines: x_m,y_m,surface_z_m,bed_z_m,width_m,valley_width_m,depth_m\n");
     foreach (var r in cfg.Rivers) { sb.AppendLine($"# River: {r.Name} ({r.Role})"); for (int i = 0; i < r.Waypoints.Count; i++) sb.AppendLine(string.Join(',', r.Waypoints[i][0].ToString("F1"), r.Waypoints[i][1].ToString("F1"), r.SurfaceMeters[i].ToString("F1"), (r.SurfaceMeters[i] - r.DepthMeters).ToString("F1"), r.WidthMeters.ToString("F1"), r.ValleyWidthMeters.ToString("F1"), r.DepthMeters.ToString("F1"))); }
-    sb.AppendLine("# Lakes: name,x_m,y_m,radius_x_m,radius_y_m,surface_z_m,depth_m");
-    foreach (var l in cfg.Lakes) sb.AppendLine($"{l.Name},{l.Center[0]:F1},{l.Center[1]:F1},{l.Radius[0]:F1},{l.Radius[1]:F1},{l.SurfaceMeters:F1},{l.DepthMeters:F1}");
+    sb.AppendLine("# Lakes: name,x_m,y_m,radius_x_m,radius_y_m,surface_z_m,depth_m,rotation_deg,shore_warp");
+    foreach (var l in cfg.Lakes)
+    {
+        sb.AppendLine($"{l.Name},{l.Center[0]:F1},{l.Center[1]:F1},{l.Radius[0]:F1},{l.Radius[1]:F1},{l.SurfaceMeters:F1},{l.DepthMeters:F1},{l.RotationDeg:F1},{l.ShoreWarp:F3}");
+        foreach (var island in l.Islands) sb.AppendLine($"# Island,{l.Name},{island.Name},{island.Center[0]:F1},{island.Center[1]:F1},{island.Radius[0]:F1},{island.Radius[1]:F1},{island.HeightMeters:F1},{island.BiomeId}");
+        foreach (var lobe in l.Lobes) sb.AppendLine($"# ShoreLobe,{l.Name},{lobe.Name},{lobe.Center[0]:F1},{lobe.Center[1]:F1},{lobe.Radius[0]:F1},{lobe.Radius[1]:F1},{lobe.RotationDeg:F1}");
+    }
     File.WriteAllText(Path.Combine(root, "Data", "water_splines.csv"), sb.ToString(), Encoding.UTF8);
+}
+
+void WriteStaticPoiCsv()
+{
+    var sb = new StringBuilder("PoiID,Name,Category,Scale,CenterX_m,CenterY_m,VisibilityMeters,AssetKey,Region,Notes\n");
+    foreach (var p in cfg.StaticPois) sb.AppendLine(string.Join(',', Csv(p.Id), Csv(p.Name), Csv(p.Category), Csv(p.Scale), p.Center[0].ToString("F1"), p.Center[1].ToString("F1"), p.VisibilityMeters.ToString("F0"), Csv(p.AssetKey), Csv(p.Region), Csv(p.Notes)));
+    File.WriteAllText(Path.Combine(root, "Data", "static_poi_layout.csv"), sb.ToString(), Encoding.UTF8);
 }
 
 void WriteTerrainFieldCsv()
@@ -273,7 +335,7 @@ void WriteRoadCsv()
                 points.Add((x, y, Sample(x, y).H + .35));
             }
         }
-        double grade = road.Type == "main" ? .08 : .12;
+        double grade = road.Type == "main" ? .08 : road.Type == "trail" ? .18 : .12;
         double[] profile = points.Select(p => p.terrain).ToArray();
         // Alternating forward/backward passes preserve both endpoints as far as possible while
         // enforcing a construction-ready longitudinal grade through local cuts, fills and bridges.
@@ -311,20 +373,20 @@ void WriteAssetManifest()
 
 void WriteReport()
 {
-    var sb = new StringBuilder(); sb.AppendLine("大地图设计校验报告 | organic_watershed_v2"); sb.AppendLine($"配置 v{cfg.Version} | 世界 {world / 1000:F3} km × {world / 1000:F3} km | 区域 {cfg.Regions.Count} | 河流 {cfg.Rivers.Count} | 道路 {cfg.Roads.Count}");
+    var sb = new StringBuilder(); sb.AppendLine("大地图设计校验报告 | organic_watershed_v3"); sb.AppendLine($"配置 v{cfg.Version} | 世界 {world / 1000:F3} km × {world / 1000:F3} km | 区域 {cfg.Regions.Count} | 河流 {cfg.Rivers.Count} | 道路 {cfg.Roads.Count} | 静态POI {cfg.StaticPois.Count} | 湖岛 {cfg.Lakes.Sum(l=>l.Islands.Count)}");
     sb.AppendLine("\n【河流纵坡】"); foreach (var r in cfg.Rivers) sb.AppendLine($"{r.Name,-22} {r.SurfaceMeters[0],6:F0}m → {r.SurfaceMeters[^1],6:F0}m | 单调下降: {r.SurfaceMeters.Zip(r.SurfaceMeters.Skip(1)).All(p => p.First > p.Second)} | 宽 {r.WidthMeters:F0}m / 河谷 {r.ValleyWidthMeters:F0}m");
-    sb.AppendLine("\n【关键点采样】"); foreach (var p in new[] { ("王城",0d,0d), ("雪山源区",6600d,-6200d), ("东北草甸",5200d,5000d), ("西南火山",-6200d,-5850d), ("千岛湖",-5050d,5000d) }) { var s=Sample(p.Item2,p.Item3); sb.AppendLine($"{p.Item1,-10} H={s.H,7:F1}m  M={s.M:F3}  T01={s.T:F3}  Biome={s.Biome}"); }
+    sb.AppendLine("\n【关键点采样】"); foreach (var p in new[] { ("王城",0d,0d), ("雪山源区",6600d,-6200d), ("东北草甸",5200d,5000d), ("西南火山",-6200d,-5850d), ("千岛湖深水",-5050d,5000d), ("北湖港台地",-2900d,3000d), ("沼泽村台地",-6100d,3900d), ("高山避难所",5000d,-4500d) }) { var s=Sample(p.Item2,p.Item3); sb.AppendLine($"{p.Item1,-10} H={s.H,7:F1}m  M={s.M:F3}  T01={s.T:F3}  Biome={s.Biome}  Water={s.Water}"); }
     sb.AppendLine("\n【说明】控制图、预览、水系 Z、道路 Z 均由 Program.cs 的同一 Sample() 函数生成；旧版 biomes.csv 只保留为 UE 资产/PCG 参数兼容数据，不再驱动地形。"); File.WriteAllText(Path.Combine(root, "Data", "build_report.txt"), sb.ToString(), Encoding.UTF8);
 }
 
-void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v2.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nPreviews: terrain_preview_topdown.png and root 地图预览效果图.png.\n", Encoding.UTF8);
+void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v3.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nPreviews: terrain_preview_topdown.png and root 地图预览效果图.png.\n", Encoding.UTF8);
 List<RiverSegment> BuildRiverSegments(List<RiverConfig> rivers) { var list = new List<RiverSegment>(); foreach (var r in rivers) for (int i = 0; i + 1 < r.Waypoints.Count; i++) list.Add(new RiverSegment(r, i)); return list; }
 
 double BiomeBase(string id) => id switch { "B00"=>72,"B01"=>62,"B02"=>94,"B03"=>145,"B04"=>48,"B05"=>310,"B06"=>215,"B07"=>135,"B08"=>48,"B09"=>235,"B10"=>43,"B12"=>210,"B13"=>105,"B14"=>260,"B15"=>270,"B16"=>305,_=>96 };
 double BiomeRelief(string id) => id switch { "B00"=>2,"B01"=>10,"B02"=>38,"B03"=>105,"B04"=>14,"B05"=>180,"B06"=>120,"B07"=>135,"B08"=>18,"B09"=>160,"B10"=>12,"B12"=>120,"B13"=>82,"B14"=>170,"B15"=>70,"B16"=>150,_=>60 };
 (byte R,byte G,byte B) NaturalColor(TerrainSample s)
 {
-    if (s.Biome == "B08") return (44, 126, 177);
+    if (s.Water) return (44, 126, 177);
     double wet = Smoothstep(.22, .78, s.M), dry = 1 - wet;
     double r = Lerp(174, 62, wet), g = Lerp(146, 132, wet), b = Lerp(82, 72, wet);
     if (s.Biome is "B14") { r = Lerp(r, 145, .24); g = Lerp(g, 78, .24); b = Lerp(b, 52, .24); }
@@ -345,19 +407,23 @@ static double Fbm(double x,double y,int oct) { double sum=0,amp=.5,norm=0; for(i
 static void Put16(byte[] row,int c,double q){ushort v=(ushort)Math.Round(Clamp01(q)*65535);int p=1+c*2;row[p]=(byte)(v>>8);row[p+1]=(byte)v;}
 static string Csv(string s)=>s.Contains(',')||s.Contains('"')?"\""+s.Replace("\"","\"\"")+"\"":s;
 
-record TerrainSample(double H,double M,double T,string Biome); record RiverHit(RiverSegment Segment,double Distance,double Surface);
-sealed class TerrainConfig { public int Version{get;set;} public WorldConfig World{get;set;}=new(); public OutputConfig Output{get;set;}=new(); public List<RegionConfig> Regions{get;set;}=new(); public List<RiverConfig> Rivers{get;set;}=new(); public List<LakeConfig> Lakes{get;set;}=new(); public TerrainFeatures TerrainFeaturesV2{get;set;}=new(); public ClimateConfig ClimateV2{get;set;}=new(); public List<RoadConfig> Roads{get;set;}=new(); }
+record TerrainSample(double H,double M,double T,string Biome,bool Water); record RiverHit(RiverSegment Segment,double Distance,double Surface);
+sealed class TerrainConfig { public int Version{get;set;} public WorldConfig World{get;set;}=new(); public OutputConfig Output{get;set;}=new(); public List<RegionConfig> Regions{get;set;}=new(); public List<RiverConfig> Rivers{get;set;}=new(); public List<LakeConfig> Lakes{get;set;}=new(); public TerrainFeatures TerrainFeaturesV2{get;set;}=new(); public ClimateConfig ClimateV2{get;set;}=new(); public List<RoadConfig> Roads{get;set;}=new(); public List<StaticPoiConfig> StaticPois{get;set;}=new(); }
 sealed class WorldConfig { public double SizeMeters{get;set;} public int Resolution{get;set;} public double HeightMinMeters{get;set;} public double HeightMaxMeters{get;set;} public double ElevationClampMin{get;set;} public double ElevationClampMax{get;set;} }
 sealed class OutputConfig { public string Directory{get;set;}="GeneratedTerrainMaps"; public string HeightFile{get;set;}="T_Heightmap_16K.png"; public string MoistureFile{get;set;}="T_Moisture_16K.png"; public string TemperatureFile{get;set;}="T_Temperature_16K.png"; public string AssetManifestFile{get;set;}="terrain_assets_manifest.csv"; public string ReadmeFile{get;set;}="README.txt"; }
 sealed class RegionConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double[] Size{get;set;}=[1,1]; public double RotationDeg{get;set;} public double BlendMeters{get;set;}=360; public double[] Elevation{get;set;}=[0,0]; public double Moisture{get;set;}=.5; public double TemperatureC{get;set;}=18; public string Role{get;set;}=""; public RegionAssets Assets{get;set;}=new(); }
 sealed class RegionAssets { public string MaterialSet{get;set;}=""; public string DataLayer{get;set;}=""; public string Tree{get;set;}=""; public string Shrub{get;set;}=""; public string Grass{get;set;}=""; public List<string> Meshes{get;set;}=new(); }
 sealed class RiverConfig { public string Name{get;set;}=""; public string Role{get;set;}=""; public List<double[]> Waypoints{get;set;}=new(); public List<double> SurfaceMeters{get;set;}=new(); public double WidthMeters{get;set;} public double ValleyWidthMeters{get;set;} public double DepthMeters{get;set;} }
 sealed class RiverSegment { public double X0,Y0,X1,Y1,Surface0,Surface1,Width,ValleyWidth,Depth,MinX,MaxX,MinY,MaxY; public RiverSegment(RiverConfig r,int i){X0=r.Waypoints[i][0];Y0=r.Waypoints[i][1];X1=r.Waypoints[i+1][0];Y1=r.Waypoints[i+1][1];Surface0=r.SurfaceMeters[i];Surface1=r.SurfaceMeters[i+1];Width=r.WidthMeters;ValleyWidth=r.ValleyWidthMeters;Depth=r.DepthMeters;MinX=Math.Min(X0,X1);MaxX=Math.Max(X0,X1);MinY=Math.Min(Y0,Y1);MaxY=Math.Max(Y0,Y1);} }
-sealed class LakeConfig { public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double[] Radius{get;set;}=[1,1]; public double SurfaceMeters{get;set;} public double DepthMeters{get;set;} }
-sealed class TerrainFeatures { public double BaseElevationMeters{get;set;}=94; public double EdgeRiseStartMeters{get;set;}=7200; public double EdgeRiseMeters{get;set;}=520; public List<Feature> Peaks{get;set;}=new(); public List<Feature> Depressions{get;set;}=new(); }
+sealed class LakeConfig { public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double[] Radius{get;set;}=[1,1]; public double SurfaceMeters{get;set;} public double DepthMeters{get;set;} public double RotationDeg{get;set;} public double ShoreWarp{get;set;} public List<LakeLobe> Lobes{get;set;}=new(); public List<LakeIsland> Islands{get;set;}=new(); }
+sealed class LakeLobe { public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double[] Radius{get;set;}=[1,1]; public double RotationDeg{get;set;} }
+sealed class LakeIsland { public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double[] Radius{get;set;}=[1,1]; public double RotationDeg{get;set;} public double HeightMeters{get;set;}=12; public double ShoreMeters{get;set;}=1.5; public string BiomeId{get;set;}="B04"; }
+sealed class TerrainFeatures { public double BaseElevationMeters{get;set;}=94; public double EdgeRiseStartMeters{get;set;}=7200; public double EdgeRiseMeters{get;set;}=520; public List<Feature> Peaks{get;set;}=new(); public List<Feature> Depressions{get;set;}=new(); public List<SettlementTerrace> SettlementTerraces{get;set;}=new(); }
+sealed class SettlementTerrace { public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double RadiusMeters{get;set;}=100; public double ElevationMeters{get;set;} public double ReliefMeters{get;set;}=2; public double Strength{get;set;}=.95; public string BiomeId{get;set;}="B01"; }
 sealed class Feature { public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double Height{get;set;} public double[] Sigma{get;set;}=[1,1]; public double RotationDeg{get;set;} }
 sealed class ClimateConfig { public double TemperatureMinC{get;set;}=-24; public double TemperatureMaxC{get;set;}=38; public double SeaLevelBaseC{get;set;}=21.5; public double NorthCoolingC{get;set;}=7; public double EastWarmingC{get;set;}=1.5; public double LapseRateCPerMeter{get;set;}=-.0062; public double MoistureEastGain{get;set;}=.18; public double MoistureSouthGain{get;set;}=.10; public double RiverMoistureGain{get;set;}=.30; public double LakeMoistureGain{get;set;}=.34; }
 sealed class RoadConfig { public string Name{get;set;}=""; public string Type{get;set;}=""; public double WidthMeters{get;set;} public bool Closed{get;set;} public List<double[]> Waypoints{get;set;}=new(); }
+sealed class StaticPoiConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public string Category{get;set;}=""; public string Scale{get;set;}="local"; public double[] Center{get;set;}=[0,0]; public double VisibilityMeters{get;set;}=800; public string AssetKey{get;set;}=""; public string Region{get;set;}=""; public string Notes{get;set;}=""; }
 sealed class Stats { double min=double.MaxValue,max=double.MinValue,sum;long count;public void Add(double v){min=Math.Min(min,v);max=Math.Max(max,v);sum+=v;count++;}public override string ToString()=>$"min={min:F6}, max={max:F6}, mean={sum/count:F6}, samples={count}"; }
 
 sealed class Png16Writer : IDisposable

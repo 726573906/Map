@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Generate machine-readable v2 road, vegetation and settlement construction config."""
+"""Generate machine-readable v3 static road, vegetation, landmark and settlement config."""
 from __future__ import annotations
 import csv
 import json
@@ -26,6 +26,7 @@ def build():
     road_defaults = {
         "main": {"shoulderMeters": 1.25, "maxGradePct": 8, "speedMetersPerSec": 12, "treeExclusionMeters": 11, "grassExclusionMeters": 3.5},
         "secondary": {"shoulderMeters": .75, "maxGradePct": 12, "speedMetersPerSec": 8, "treeExclusionMeters": 8, "grassExclusionMeters": 2.5},
+        "trail": {"shoulderMeters": .35, "maxGradePct": 18, "speedMetersPerSec": 4.5, "treeExclusionMeters": 4.5, "grassExclusionMeters": 1.5},
     }
     surfaces = {
         "Royal_Northwest": ("MI_Road_Gravel", "SM_Road_Gravel_Straight", "SM_Road_Bridge_Wood_24m", "forest approach; use wood guardrails"),
@@ -35,6 +36,12 @@ def build():
         "Greenbelt_Loop": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Bridge_Wood_24m", "early-game farm loop"),
         "Lake_North_Shore": ("MI_Road_Gravel", "SM_Road_Gravel_Straight", "SM_Road_Boardwalk_8m", "shore route; boardwalk below moisture .78 threshold"),
         "Ashland_Scenic": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "optional high-risk overlook"),
+        "Alpine_Pass": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "mountain trail; switchbacks and cairns"),
+        "Meadow_Loop": ("MI_Road_Gravel", "SM_Road_Gravel_Straight", "SM_Road_Bridge_Wood_24m", "meadow and rainforest edge loop"),
+        "Lake_Wetland_Link": ("MI_Road_Boardwalk", "SM_Road_Boardwalk_8m", "SM_Road_Boardwalk_8m", "wetland boardwalk to raised stilt village"),
+        "Lake_East_Cliff": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "lake east cliff and outlet trail"),
+        "Canyon_Rim_Loop": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "red canyon rim trail"),
+        "Rainforest_Ridge": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Bridge_Wood_24m", "rainforest ridge overlook trail"),
     }
     road_profiles = {}
     for road in terrain["roads"]:
@@ -103,19 +110,20 @@ def build():
         "GreenfieldFarm": {"type":"farm_village","center":[1200,900],"radiusMeters":320,"dataLayer":"DL_Town_Farm","populationBudget":28,"assetKeys":["SM_Farmhouse","SM_Village_House_A","SM_Village_Barn","SM_Windmill","SM_Village_Fence","SM_Town_Well"],"roadProfile":"Greenbelt_Loop"},
         "BlackpineCamp": {"type":"forest_camp","center":[3300,-2200],"radiusMeters":180,"dataLayer":"DL_Town_ForestCamp","populationBudget":12,"assetKeys":["SM_Forest_Camp","SM_Mountain_Shelter","SM_Town_Well"],"roadProfile":"Royal_Northwest"},
         "MeadowHamlet": {"type":"meadow_village","center":[4300,3600],"radiusMeters":260,"dataLayer":"DL_Town_Meadow","populationBudget":20,"assetKeys":["SM_Village_House_A","SM_Village_Barn","SM_Barn_Open","SM_Town_Well"],"roadProfile":"Royal_Northeast"},
-        "NorthLakePort": {"type":"lake_port","center":[-3000,3000],"radiusMeters":300,"dataLayer":"DL_Town_LakePort","populationBudget":30,"assetKeys":["SM_Lake_Pier","SM_Fish_Market","SM_Dock_Stone","SM_Net_Rack","SM_Village_House_B"],"roadProfile":"Royal_Southeast"},
-        "SwampStiltVillage": {"type":"swamp_village","center":[-6100,3900],"radiusMeters":220,"dataLayer":"DL_Town_Swamp","populationBudget":14,"assetKeys":["SM_Swamp_Hut","SM_Road_Boardwalk_8m","SM_FishHut"],"roadProfile":"Lake_North_Shore"},
+        "NorthLakePort": {"type":"lake_port","center":[-2900,3000],"radiusMeters":300,"dataLayer":"DL_Town_LakePort","populationBudget":30,"assetKeys":["SM_Lake_Pier","SM_Fish_Market","SM_Dock_Stone","SM_Net_Rack","SM_Village_House_B"],"roadProfile":"Royal_Southeast"},
+        "SwampStiltVillage": {"type":"swamp_village","center":[-6100,3900],"radiusMeters":220,"dataLayer":"DL_Town_Swamp","populationBudget":14,"assetKeys":["SM_Swamp_Hut","SM_Road_Boardwalk_8m","SM_FishHut"],"roadProfile":"Lake_Wetland_Link"},
         "AshlandOutpost": {"type":"plateau_outpost","center":[-3900,-2200],"radiusMeters":180,"dataLayer":"DL_Town_Ashland","populationBudget":10,"assetKeys":["SM_Desert_Caravan_Camp","SM_Watchtower_Wood","SM_Well_Stone"],"roadProfile":"Royal_Southwest"},
-        "AlpineRefuge": {"type":"alpine_refuge","center":[5000,-4500],"radiusMeters":140,"dataLayer":"DL_Town_Alpine","populationBudget":6,"assetKeys":["SM_Mountain_Shelter","SM_Cairn_Stack"],"roadProfile":"Royal_Northwest"},
+        "AlpineRefuge": {"type":"alpine_refuge","center":[5000,-4500],"radiusMeters":140,"dataLayer":"DL_Town_Alpine","populationBudget":6,"assetKeys":["SM_Mountain_Shelter","SM_Cairn_Stack"],"roadProfile":"Alpine_Pass"},
     }
 
     config = {
-        "version": 2, "title": "OpenWorld v2 scene construction config", "assetRegistry": "Config/ue_asset_manifest.json",
+        "version": 3, "title": "OpenWorld v3 static scene construction config", "assetRegistry": "Config/ue_asset_manifest.json",
         "assetResolutionOrder": ["uePath", "suggestedPath", "placeholderPath"],
-        "dataSources": {"terrain":"Config/terrain_config.json", "roads":"Data/road_paths.csv", "water":"Data/water_splines.csv", "pcg":"Data/pcg_biome_params.csv"},
+        "dataSources": {"terrain":"Config/terrain_config.json", "roads":"Data/road_paths.csv", "water":"Data/water_splines.csv", "staticPois":"Data/static_poi_layout.csv", "pcg":"Data/pcg_biome_params.csv"},
         "roads": {"profiles": road_profiles, "global": {"rvtBlend": True, "nanite": True, "collision":"BlockAll", "navmesh":True, "cutFillWarningMeters":8}},
         "vegetation": {"profiles": vegetation, "global": {"transitionGraphKey":"PCG_Sub_Transition_Blend", "exclusionGraphKey":"PCG_Road_Exclusion", "useHISM":True, "alignLandscapeComponent":True}},
         "settlements": settlements,
+        "staticDesign": {"landmarks": terrain.get("staticPois", []), "notes": "静态地图构图数据；不包含任务、战斗或 NPC 行为。"},
     }
     OUT.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

@@ -1,7 +1,7 @@
 {
-  "version": 2,
-  "title": "UE 资产路径配置清单 · OpenWorld_16K_CentralCapital v2",
-  "generatedFrom": "Config/terrain_config.json v2 + Scripts/build_asset_registry.py",
+  "version": 3,
+  "title": "UE 资产路径配置清单 · OpenWorld_16K_CentralCapital v3",
+  "generatedFrom": "Config/terrain_config.json v3 + Scripts/build_asset_registry.py",
   "contentRoot": "/Game/_World",
   "placeholderRoot": "/Game/_World/_Placeholder",
   "usage": [
@@ -30,13 +30,14 @@
   "summary": {
     "biomeTypes": 17,
     "regionInstances": 39,
-    "uniqueAssets": 167,
+    "uniqueAssets": 180,
     "sharedAssets": 28,
-    "version": 2,
+    "version": 3,
     "scenePackages": {
-      "roads": 15,
+      "roads": 16,
       "vegetation": 11,
-      "towns": 19
+      "towns": 19,
+      "landmarks": 12
     }
   },
   "assets": [
@@ -1030,6 +1031,18 @@
       "status": "pending"
     },
     {
+      "key": "MI_Road_Boardwalk",
+      "category": "road",
+      "type": "MaterialInstance",
+      "package": "wetland",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/MI_Road_Boardwalk",
+      "placeholderPath": "/Game/_World/_Placeholder/MI_Road_Boardwalk",
+      "status": "pending",
+      "required": true,
+      "notes": "boardwalk surface material for wetland paths"
+    },
+    {
       "key": "MI_Road_Edge_Dust",
       "category": "road",
       "type": "MaterialInstance",
@@ -1052,6 +1065,18 @@
       "status": "pending",
       "required": true,
       "notes": "road wear decal; reads RVT"
+    },
+    {
+      "key": "SM_Cliff_Stairs",
+      "category": "road",
+      "type": "StaticMesh",
+      "package": "cliff",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Roads/SM_Cliff_Stairs",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Cliff_Stairs",
+      "status": "pending",
+      "required": true,
+      "notes": "modular cliff stair path"
     },
     {
       "key": "SM_Road_Boardwalk_8m",
@@ -1576,6 +1601,18 @@
       "notes": "B06 camp / save point"
     },
     {
+      "key": "SM_Island_Shrine",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Island_Shrine",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Island_Shrine",
+      "status": "pending",
+      "required": true,
+      "notes": "small island shrine kit"
+    },
+    {
       "key": "SM_Lake_Pier",
       "category": "town",
       "type": "StaticMesh",
@@ -1588,6 +1625,18 @@
       "notes": "lake pier module; waterline aligned"
     },
     {
+      "key": "SM_Lighthouse_Stone",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Lighthouse_Stone",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Lighthouse_Stone",
+      "status": "pending",
+      "required": true,
+      "notes": "lake navigation landmark"
+    },
+    {
       "key": "SM_Mountain_Shelter",
       "category": "town",
       "type": "StaticMesh",
@@ -1598,6 +1647,18 @@
       "status": "pending",
       "required": true,
       "notes": "B05/B15 shelter and respawn point"
+    },
+    {
+      "key": "SM_Overlook_Wood",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Overlook_Wood",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Overlook_Wood",
+      "status": "pending",
+      "required": true,
+      "notes": "wooden scenic overlook"
     },
     {
       "key": "SM_Swamp_Hut",
@@ -1766,6 +1827,30 @@
       "status": "pending",
       "required": true,
       "notes": "wetland/forest house"
+    },
+    {
+      "key": "SM_Watchtower_Stone",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Watchtower_Stone",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Watchtower_Stone",
+      "status": "pending",
+      "required": true,
+      "notes": "stone observation ruin"
+    },
+    {
+      "key": "SM_Watermill",
+      "category": "town",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Towns/SM_Watermill",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Watermill",
+      "status": "pending",
+      "required": true,
+      "notes": "farm irrigation watermill"
     },
     {
       "key": "SM_Tree_Acacia",
@@ -1939,6 +2024,18 @@
       "status": "pending"
     },
     {
+      "key": "SM_AncientTree_Giant",
+      "category": "vegetation",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Vegetation/SM_AncientTree_Giant",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_AncientTree_Giant",
+      "status": "pending",
+      "required": true,
+      "notes": "global lake-island tree landmark"
+    },
+    {
       "key": "SM_Grass_Transition_Dry",
       "category": "vegetation",
       "type": "StaticMesh",
@@ -1975,6 +2072,30 @@
       "notes": "clustered reed card; excluded from water spline"
     },
     {
+      "key": "SM_Rock_Arch_Large",
+      "category": "vegetation",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Arch_Large",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Arch_Large",
+      "status": "pending",
+      "required": true,
+      "notes": "natural pass and canyon gate"
+    },
+    {
+      "key": "SM_Rock_Cliff_Red",
+      "category": "vegetation",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Cliff_Red",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Cliff_Red",
+      "status": "pending",
+      "required": true,
+      "notes": "red canyon cliff composition"
+    },
+    {
       "key": "SM_Rock_Riprap_Small",
       "category": "vegetation",
       "type": "StaticMesh",
@@ -1985,6 +2106,18 @@
       "status": "pending",
       "required": true,
       "notes": "small bank stones for river/lake transition"
+    },
+    {
+      "key": "SM_Rock_Spire_A",
+      "category": "vegetation",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Spire_A",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Spire_A",
+      "status": "pending",
+      "required": true,
+      "notes": "wind-eroded rock spire cluster"
     },
     {
       "key": "SM_Tree_Oak_VariantB",
@@ -2057,6 +2190,30 @@
       "status": "pending",
       "required": false,
       "notes": "dust puff spawned by horse/cart traversal"
+    },
+    {
+      "key": "BP_Waterfall_Large",
+      "category": "water",
+      "type": "Blueprint",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Water/BP_Waterfall_Large",
+      "placeholderPath": "/Game/_World/_Placeholder/BP_Waterfall_Large",
+      "status": "pending",
+      "required": true,
+      "notes": "large static waterfall composition"
+    },
+    {
+      "key": "SM_Volcano_Cone",
+      "category": "water",
+      "type": "StaticMesh",
+      "package": "landmark",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Water/SM_Volcano_Cone",
+      "placeholderPath": "/Game/_World/_Placeholder/SM_Volcano_Cone",
+      "status": "pending",
+      "required": true,
+      "notes": "global volcanic skyline proxy"
     }
   ],
   "sharedAssets": [
@@ -2919,6 +3076,18 @@
         "notes": "dry road edge blend for arid routes"
       },
       {
+        "key": "MI_Road_Boardwalk",
+        "category": "road",
+        "type": "MaterialInstance",
+        "package": "wetland",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/MI_Road_Boardwalk",
+        "placeholderPath": "/Game/_World/_Placeholder/MI_Road_Boardwalk",
+        "status": "pending",
+        "required": true,
+        "notes": "boardwalk surface material for wetland paths"
+      },
+      {
         "key": "NS_Road_Dust",
         "category": "vfx",
         "type": "Blueprint",
@@ -3293,6 +3462,152 @@
         "status": "pending",
         "required": true,
         "notes": "B05/B15 shelter and respawn point"
+      }
+    ],
+    "landmarks": [
+      {
+        "key": "SM_Volcano_Cone",
+        "category": "water",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Water/SM_Volcano_Cone",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Volcano_Cone",
+        "status": "pending",
+        "required": true,
+        "notes": "global volcanic skyline proxy"
+      },
+      {
+        "key": "SM_AncientTree_Giant",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_AncientTree_Giant",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_AncientTree_Giant",
+        "status": "pending",
+        "required": true,
+        "notes": "global lake-island tree landmark"
+      },
+      {
+        "key": "SM_Rock_Arch_Large",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Arch_Large",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Arch_Large",
+        "status": "pending",
+        "required": true,
+        "notes": "natural pass and canyon gate"
+      },
+      {
+        "key": "BP_Waterfall_Large",
+        "category": "water",
+        "type": "Blueprint",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Water/BP_Waterfall_Large",
+        "placeholderPath": "/Game/_World/_Placeholder/BP_Waterfall_Large",
+        "status": "pending",
+        "required": true,
+        "notes": "large static waterfall composition"
+      },
+      {
+        "key": "SM_Watchtower_Stone",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Watchtower_Stone",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Watchtower_Stone",
+        "status": "pending",
+        "required": true,
+        "notes": "stone observation ruin"
+      },
+      {
+        "key": "SM_Lighthouse_Stone",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Lighthouse_Stone",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Lighthouse_Stone",
+        "status": "pending",
+        "required": true,
+        "notes": "lake navigation landmark"
+      },
+      {
+        "key": "SM_Watermill",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Watermill",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Watermill",
+        "status": "pending",
+        "required": true,
+        "notes": "farm irrigation watermill"
+      },
+      {
+        "key": "SM_Overlook_Wood",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Overlook_Wood",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Overlook_Wood",
+        "status": "pending",
+        "required": true,
+        "notes": "wooden scenic overlook"
+      },
+      {
+        "key": "SM_Rock_Cliff_Red",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Cliff_Red",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Cliff_Red",
+        "status": "pending",
+        "required": true,
+        "notes": "red canyon cliff composition"
+      },
+      {
+        "key": "SM_Rock_Spire_A",
+        "category": "vegetation",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Vegetation/SM_Rock_Spire_A",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Rock_Spire_A",
+        "status": "pending",
+        "required": true,
+        "notes": "wind-eroded rock spire cluster"
+      },
+      {
+        "key": "SM_Island_Shrine",
+        "category": "town",
+        "type": "StaticMesh",
+        "package": "landmark",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Towns/SM_Island_Shrine",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Island_Shrine",
+        "status": "pending",
+        "required": true,
+        "notes": "small island shrine kit"
+      },
+      {
+        "key": "SM_Cliff_Stairs",
+        "category": "road",
+        "type": "StaticMesh",
+        "package": "cliff",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Roads/SM_Cliff_Stairs",
+        "placeholderPath": "/Game/_World/_Placeholder/SM_Cliff_Stairs",
+        "status": "pending",
+        "required": true,
+        "notes": "modular cliff stair path"
       }
     ]
   }

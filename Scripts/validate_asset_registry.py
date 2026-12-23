@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Validate logical asset keys and all v2 scene construction references."""
+"""Validate logical asset keys and all v3 static scene construction references."""
 from __future__ import annotations
 import csv
 import json
@@ -22,7 +22,7 @@ assets = manifest.get("assets", [])
 shared = manifest.get("sharedAssets", [])
 keys = [a["key"] for a in assets + shared]
 index = {a["key"]: a for a in assets + shared}
-check(manifest.get("version") == 2, "注册表版本", f"v{manifest.get('version')}")
+check(manifest.get("version") == 3, "注册表版本", f"v{manifest.get('version')}")
 check(len(keys) == len(set(keys)), "逻辑键唯一", f"{len(keys)} keys")
 check(all(str(a.get("suggestedPath", "")).startswith("/Game/") for a in assets + shared), "建议路径", "all paths use /Game root")
 check(all(str(a.get("placeholderPath", f"/Game/_World/_Placeholder/{a['key']}")).startswith("/Game/") for a in assets), "占位路径", "all placeholders resolvable")
@@ -44,6 +44,7 @@ for p in scene["vegetation"]["profiles"].values():
 for town in scene["settlements"].values():
     refs.extend(town.get("assetKeys", []) + town.get("wallKeys", []))
     for district in town.get("districts", []): refs.extend(district.get("keys", []))
+refs.extend(p.get("assetKey", "") for p in scene.get("staticDesign", {}).get("landmarks", []) if p.get("assetKey"))
 missing = sorted(set(refs) - set(index))
 check(not missing, "场景逻辑引用", "all resolved" if not missing else ", ".join(missing))
 

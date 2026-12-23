@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "title": "OpenWorld v2 scene construction config",
+  "version": 3,
+  "title": "OpenWorld v3 static scene construction config",
   "assetRegistry": "Config/ue_asset_manifest.json",
   "assetResolutionOrder": [
     "uePath",
@@ -11,6 +11,7 @@
     "terrain": "Config/terrain_config.json",
     "roads": "Data/road_paths.csv",
     "water": "Data/water_splines.csv",
+    "staticPois": "Data/static_poi_layout.csv",
     "pcg": "Data/pcg_biome_params.csv"
   },
   "roads": {
@@ -168,6 +169,138 @@
         "signAtJunctions": true,
         "rvtBlend": true,
         "notes": "optional high-risk overlook"
+      },
+      "Alpine_Pass": {
+        "shoulderMeters": 0.35,
+        "maxGradePct": 18,
+        "speedMetersPerSec": 4.5,
+        "treeExclusionMeters": 4.5,
+        "grassExclusionMeters": 1.5,
+        "roadType": "trail",
+        "widthMeters": 3.2,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Trestle_20m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "mountain trail; switchbacks and cairns"
+      },
+      "Meadow_Loop": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 4.8,
+        "closed": true,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Gravel",
+        "surfaceMeshKey": "SM_Road_Gravel_Straight",
+        "structureKey": "SM_Road_Bridge_Wood_24m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "meadow and rainforest edge loop"
+      },
+      "Lake_Wetland_Link": {
+        "shoulderMeters": 0.35,
+        "maxGradePct": 18,
+        "speedMetersPerSec": 4.5,
+        "treeExclusionMeters": 4.5,
+        "grassExclusionMeters": 1.5,
+        "roadType": "trail",
+        "widthMeters": 3.8,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Boardwalk",
+        "surfaceMeshKey": "SM_Road_Boardwalk_8m",
+        "structureKey": "SM_Road_Boardwalk_8m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "wetland boardwalk to raised stilt village"
+      },
+      "Lake_East_Cliff": {
+        "shoulderMeters": 0.35,
+        "maxGradePct": 18,
+        "speedMetersPerSec": 4.5,
+        "treeExclusionMeters": 4.5,
+        "grassExclusionMeters": 1.5,
+        "roadType": "trail",
+        "widthMeters": 3.2,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Trestle_20m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "lake east cliff and outlet trail"
+      },
+      "Canyon_Rim_Loop": {
+        "shoulderMeters": 0.35,
+        "maxGradePct": 18,
+        "speedMetersPerSec": 4.5,
+        "treeExclusionMeters": 4.5,
+        "grassExclusionMeters": 1.5,
+        "roadType": "trail",
+        "widthMeters": 3.5,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Trestle_20m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "red canyon rim trail"
+      },
+      "Rainforest_Ridge": {
+        "shoulderMeters": 0.35,
+        "maxGradePct": 18,
+        "speedMetersPerSec": 4.5,
+        "treeExclusionMeters": 4.5,
+        "grassExclusionMeters": 1.5,
+        "roadType": "trail",
+        "widthMeters": 3.0,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Bridge_Wood_24m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "rainforest ridge overlook trail"
       }
     },
     "global": {
@@ -848,7 +981,7 @@
     "NorthLakePort": {
       "type": "lake_port",
       "center": [
-        -3000,
+        -2900,
         3000
       ],
       "radiusMeters": 300,
@@ -877,7 +1010,7 @@
         "SM_Road_Boardwalk_8m",
         "SM_FishHut"
       ],
-      "roadProfile": "Lake_North_Shore"
+      "roadProfile": "Lake_Wetland_Link"
     },
     "AshlandOutpost": {
       "type": "plateau_outpost",
@@ -908,7 +1041,460 @@
         "SM_Mountain_Shelter",
         "SM_Cairn_Stack"
       ],
-      "roadProfile": "Royal_Northwest"
+      "roadProfile": "Alpine_Pass"
     }
+  },
+  "staticDesign": {
+    "landmarks": [
+      {
+        "id": "POI_G01",
+        "name": "王城银冠塔",
+        "category": "skyline",
+        "scale": "global",
+        "center": [
+          180,
+          0
+        ],
+        "visibilityMeters": 9000,
+        "assetKey": "SM_Capital_Spire",
+        "region": "center",
+        "notes": "四条王道的共同视线锚点"
+      },
+      {
+        "id": "POI_G02",
+        "name": "霜牙主峰",
+        "category": "peak",
+        "scale": "global",
+        "center": [
+          6600,
+          -6200
+        ],
+        "visibilityMeters": 12000,
+        "assetKey": "SM_Rock_Peak_A",
+        "region": "northwest",
+        "notes": "雪山区远景主峰"
+      },
+      {
+        "id": "POI_G03",
+        "name": "赤烬火山冠",
+        "category": "volcano",
+        "scale": "global",
+        "center": [
+          -6200,
+          -5850
+        ],
+        "visibilityMeters": 11000,
+        "assetKey": "SM_Volcano_Cone",
+        "region": "southwest",
+        "notes": "西南地平线锚点"
+      },
+      {
+        "id": "POI_G04",
+        "name": "湖心神木",
+        "category": "island_landmark",
+        "scale": "global",
+        "center": [
+          -5050,
+          5150
+        ],
+        "visibilityMeters": 6500,
+        "assetKey": "SM_AncientTree_Giant",
+        "region": "southeast",
+        "notes": "千岛湖主航道中心地标"
+      },
+      {
+        "id": "POI_G05",
+        "name": "翠河冠林",
+        "category": "canopy",
+        "scale": "global",
+        "center": [
+          6500,
+          5900
+        ],
+        "visibilityMeters": 7000,
+        "assetKey": "SM_Tree_Rain_Canopy_VariantB",
+        "region": "northeast",
+        "notes": "东北雨林天际线"
+      },
+      {
+        "id": "POI_R01",
+        "name": "黑松镜湖瞭望台",
+        "category": "overlook",
+        "scale": "regional",
+        "center": [
+          4050,
+          -3300
+        ],
+        "visibilityMeters": 3200,
+        "assetKey": "SM_Watchtower_Wood",
+        "region": "northwest",
+        "notes": "高山支路中继点"
+      },
+      {
+        "id": "POI_R02",
+        "name": "风啸垭口石门",
+        "category": "pass",
+        "scale": "regional",
+        "center": [
+          4550,
+          -4200
+        ],
+        "visibilityMeters": 2600,
+        "assetKey": "SM_Rock_Arch_Large",
+        "region": "northwest",
+        "notes": "林线至避难所的自然门"
+      },
+      {
+        "id": "POI_R03",
+        "name": "冰斗瀑布",
+        "category": "waterfall",
+        "scale": "regional",
+        "center": [
+          5200,
+          -4700
+        ],
+        "visibilityMeters": 3000,
+        "assetKey": "BP_Waterfall_Large",
+        "region": "northwest",
+        "notes": "雪源水系起点"
+      },
+      {
+        "id": "POI_R04",
+        "name": "翠河风车岭",
+        "category": "agriculture",
+        "scale": "regional",
+        "center": [
+          3100,
+          2500
+        ],
+        "visibilityMeters": 2800,
+        "assetKey": "SM_Windmill",
+        "region": "northeast",
+        "notes": "王道进入草甸的视线转换"
+      },
+      {
+        "id": "POI_R05",
+        "name": "雨林石门",
+        "category": "pass",
+        "scale": "regional",
+        "center": [
+          6100,
+          5200
+        ],
+        "visibilityMeters": 2400,
+        "assetKey": "SM_Rock_Arch_Large",
+        "region": "northeast",
+        "notes": "草甸至雨林的收束门"
+      },
+      {
+        "id": "POI_R06",
+        "name": "赤峡天然桥",
+        "category": "rock_bridge",
+        "scale": "regional",
+        "center": [
+          -4700,
+          -3900
+        ],
+        "visibilityMeters": 3200,
+        "assetKey": "SM_Rock_Arch_Large",
+        "region": "southwest",
+        "notes": "峡谷环路中心地标"
+      },
+      {
+        "id": "POI_R07",
+        "name": "火山口旧观测站",
+        "category": "ruin",
+        "scale": "regional",
+        "center": [
+          -6400,
+          -5750
+        ],
+        "visibilityMeters": 3500,
+        "assetKey": "SM_Watchtower_Stone",
+        "region": "southwest",
+        "notes": "灰烬景观路终点"
+      },
+      {
+        "id": "POI_R08",
+        "name": "北湾灯塔",
+        "category": "harbor",
+        "scale": "regional",
+        "center": [
+          -3300,
+          6200
+        ],
+        "visibilityMeters": 4000,
+        "assetKey": "SM_Lighthouse_Stone",
+        "region": "southeast",
+        "notes": "北岸与东岸路线分岔"
+      },
+      {
+        "id": "POI_R09",
+        "name": "东岸溢流瀑布",
+        "category": "waterfall",
+        "scale": "regional",
+        "center": [
+          -4750,
+          7250
+        ],
+        "visibilityMeters": 3800,
+        "assetKey": "BP_Waterfall_Large",
+        "region": "southeast",
+        "notes": "千岛湖明确出水口"
+      },
+      {
+        "id": "POI_R10",
+        "name": "西南芦苇门",
+        "category": "wetland_gate",
+        "scale": "regional",
+        "center": [
+          -5650,
+          3350
+        ],
+        "visibilityMeters": 1800,
+        "assetKey": "SM_Reed_Bank_Cluster",
+        "region": "southeast",
+        "notes": "进入沼泽村的景观门"
+      },
+      {
+        "id": "POI_L01",
+        "name": "西王桥",
+        "category": "bridge",
+        "scale": "local",
+        "center": [
+          700,
+          -1350
+        ],
+        "visibilityMeters": 1000,
+        "assetKey": "SM_Road_Bridge_Stone_32m",
+        "region": "center",
+        "notes": "王城与西河港关系节点"
+      },
+      {
+        "id": "POI_L02",
+        "name": "绿环灌溉水车",
+        "category": "watermill",
+        "scale": "local",
+        "center": [
+          1550,
+          800
+        ],
+        "visibilityMeters": 900,
+        "assetKey": "SM_Watermill",
+        "region": "center",
+        "notes": "支流与农田交汇"
+      },
+      {
+        "id": "POI_L03",
+        "name": "南门果园台地",
+        "category": "grove",
+        "scale": "local",
+        "center": [
+          -1800,
+          1350
+        ],
+        "visibilityMeters": 800,
+        "assetKey": "SM_Tree_Oak_VariantB",
+        "region": "center",
+        "notes": "王城至湖港的休息节点"
+      },
+      {
+        "id": "POI_L04",
+        "name": "黑松旧桥",
+        "category": "bridge",
+        "scale": "local",
+        "center": [
+          3650,
+          -2700
+        ],
+        "visibilityMeters": 900,
+        "assetKey": "SM_Road_Bridge_Wood_24m",
+        "region": "northwest",
+        "notes": "镜湖前的河谷跨越"
+      },
+      {
+        "id": "POI_L05",
+        "name": "林线石冢",
+        "category": "cairn",
+        "scale": "local",
+        "center": [
+          4400,
+          -3800
+        ],
+        "visibilityMeters": 700,
+        "assetKey": "SM_Cairn_Stack",
+        "region": "northwest",
+        "notes": "高山路线方向标"
+      },
+      {
+        "id": "POI_L06",
+        "name": "草甸牧场墙",
+        "category": "pasture",
+        "scale": "local",
+        "center": [
+          4300,
+          3600
+        ],
+        "visibilityMeters": 900,
+        "assetKey": "SM_Village_Fence",
+        "region": "northeast",
+        "notes": "聚落外缘构图"
+      },
+      {
+        "id": "POI_L07",
+        "name": "双柳浅滩",
+        "category": "ford",
+        "scale": "local",
+        "center": [
+          3900,
+          4300
+        ],
+        "visibilityMeters": 750,
+        "assetKey": "SM_Tree_Willow_VariantB",
+        "region": "northeast",
+        "notes": "草甸环路浅水节点"
+      },
+      {
+        "id": "POI_L08",
+        "name": "冠林观景台",
+        "category": "overlook",
+        "scale": "local",
+        "center": [
+          6250,
+          6350
+        ],
+        "visibilityMeters": 1300,
+        "assetKey": "SM_Overlook_Wood",
+        "region": "northeast",
+        "notes": "远望王城与湖盆"
+      },
+      {
+        "id": "POI_L09",
+        "name": "灰烬商旅井",
+        "category": "well",
+        "scale": "local",
+        "center": [
+          -3900,
+          -2200
+        ],
+        "visibilityMeters": 700,
+        "assetKey": "SM_Well_Stone",
+        "region": "southwest",
+        "notes": "哨站中心静态节点"
+      },
+      {
+        "id": "POI_L10",
+        "name": "赤峡回声壁",
+        "category": "cliff",
+        "scale": "local",
+        "center": [
+          -5000,
+          -3000
+        ],
+        "visibilityMeters": 1400,
+        "assetKey": "SM_Rock_Cliff_Red",
+        "region": "southwest",
+        "notes": "峡谷环路转折点"
+      },
+      {
+        "id": "POI_L11",
+        "name": "风蚀石柱群",
+        "category": "rock_spires",
+        "scale": "local",
+        "center": [
+          -5300,
+          -3650
+        ],
+        "visibilityMeters": 1200,
+        "assetKey": "SM_Rock_Spire_A",
+        "region": "southwest",
+        "notes": "台地与峡谷过渡"
+      },
+      {
+        "id": "POI_L12",
+        "name": "北湖港岬角",
+        "category": "harbor_gate",
+        "scale": "local",
+        "center": [
+          -3100,
+          3250
+        ],
+        "visibilityMeters": 1100,
+        "assetKey": "SM_Rock_Riprap_Small",
+        "region": "southeast",
+        "notes": "港湾入口轮廓"
+      },
+      {
+        "id": "POI_L13",
+        "name": "王冠岛石祠",
+        "category": "island_shrine",
+        "scale": "local",
+        "center": [
+          -4680,
+          5050
+        ],
+        "visibilityMeters": 1400,
+        "assetKey": "SM_Island_Shrine",
+        "region": "southeast",
+        "notes": "主航道中段构图"
+      },
+      {
+        "id": "POI_L14",
+        "name": "沼泽栈桥门楼",
+        "category": "boardwalk",
+        "scale": "local",
+        "center": [
+          -6000,
+          3750
+        ],
+        "visibilityMeters": 800,
+        "assetKey": "SM_Road_Boardwalk_8m",
+        "region": "southeast",
+        "notes": "村落干燥台地入口"
+      },
+      {
+        "id": "POI_L15",
+        "name": "芦洲观鸟塔",
+        "category": "watchtower",
+        "scale": "local",
+        "center": [
+          -5700,
+          6200
+        ],
+        "visibilityMeters": 1000,
+        "assetKey": "SM_Watchtower_Wood",
+        "region": "southeast",
+        "notes": "低矮湿地岛地标"
+      },
+      {
+        "id": "POI_L16",
+        "name": "东岸悬崖阶梯",
+        "category": "cliff_path",
+        "scale": "local",
+        "center": [
+          -3850,
+          7050
+        ],
+        "visibilityMeters": 900,
+        "assetKey": "SM_Cliff_Stairs",
+        "region": "southeast",
+        "notes": "断崖岸路线收束"
+      },
+      {
+        "id": "POI_L17",
+        "name": "湖口石碑",
+        "category": "milestone",
+        "scale": "local",
+        "center": [
+          -4400,
+          7550
+        ],
+        "visibilityMeters": 700,
+        "assetKey": "SM_Road_Milestone",
+        "region": "southeast",
+        "notes": "湖水流出地图前的方向标"
+      }
+    ],
+    "notes": "静态地图构图数据；不包含任务、战斗或 NPC 行为。"
   }
 }

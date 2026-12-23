@@ -4,7 +4,7 @@ WestRiverPort,river_port,0,-1450,260,24,DL_Town_RiverPort,Greenbelt_Loop,SM_Town
 GreenfieldFarm,farm_village,1200,900,320,28,DL_Town_Farm,Greenbelt_Loop,SM_Farmhouse|SM_Village_House_A|SM_Village_Barn|SM_Windmill|SM_Village_Fence|SM_Town_Well
 BlackpineCamp,forest_camp,3300,-2200,180,12,DL_Town_ForestCamp,Royal_Northwest,SM_Forest_Camp|SM_Mountain_Shelter|SM_Town_Well
 MeadowHamlet,meadow_village,4300,3600,260,20,DL_Town_Meadow,Royal_Northeast,SM_Village_House_A|SM_Village_Barn|SM_Barn_Open|SM_Town_Well
-NorthLakePort,lake_port,-3000,3000,300,30,DL_Town_LakePort,Royal_Southeast,SM_Lake_Pier|SM_Fish_Market|SM_Dock_Stone|SM_Net_Rack|SM_Village_House_B
-SwampStiltVillage,swamp_village,-6100,3900,220,14,DL_Town_Swamp,Lake_North_Shore,SM_Swamp_Hut|SM_Road_Boardwalk_8m|SM_FishHut
+NorthLakePort,lake_port,-2900,3000,300,30,DL_Town_LakePort,Royal_Southeast,SM_Lake_Pier|SM_Fish_Market|SM_Dock_Stone|SM_Net_Rack|SM_Village_House_B
+SwampStiltVillage,swamp_village,-6100,3900,220,14,DL_Town_Swamp,Lake_Wetland_Link,SM_Swamp_Hut|SM_Road_Boardwalk_8m|SM_FishHut
 AshlandOutpost,plateau_outpost,-3900,-2200,180,10,DL_Town_Ashland,Royal_Southwest,SM_Desert_Caravan_Camp|SM_Watchtower_Wood|SM_Well_Stone
-AlpineRefuge,alpine_refuge,5000,-4500,140,6,DL_Town_Alpine,Royal_Northwest,SM_Mountain_Shelter|SM_Cairn_Stack
+AlpineRefuge,alpine_refuge,5000,-4500,140,6,DL_Town_Alpine,Alpine_Pass,SM_Mountain_Shelter|SM_Cairn_Stack

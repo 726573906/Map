@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Upgrade the UE asset manifest with v2 road, vegetation and settlement packages."""
+"""Upgrade the UE asset manifest with v3 road, vegetation, settlement and landmark packages."""
 from __future__ import annotations
 import json
 from pathlib import Path
@@ -34,9 +34,9 @@ def ref(key, category, package, notes, required=True):
 
 def apply():
     data = json.loads(PATH.read_text(encoding="utf-8"))
-    data["version"] = 2
-    data["title"] = "UE 资产路径配置清单 · OpenWorld_16K_CentralCapital v2"
-    data["generatedFrom"] = "Config/terrain_config.json v2 + Scripts/build_asset_registry.py"
+    data["version"] = 3
+    data["title"] = "UE 资产路径配置清单 · OpenWorld_16K_CentralCapital v3"
+    data["generatedFrom"] = "Config/terrain_config.json v3 + Scripts/build_asset_registry.py"
     data["categoryDirs"].update({
         "town": "/Game/_World/Towns",
         "road": "/Game/_World/Roads",
@@ -68,6 +68,7 @@ def apply():
             ref("SM_Road_Signpost", "road", "dressing", "junction sign; text supplied by data table"),
             ref("MI_Road_Rut_Decal", "road", "decals", "road wear decal; reads RVT"),
             ref("MI_Road_Edge_Dust", "road", "decals", "dry road edge blend for arid routes"),
+            ref("MI_Road_Boardwalk", "road", "wetland", "boardwalk surface material for wetland paths"),
             ref("NS_Road_Dust", "vfx", "dressing", "dust puff spawned by horse/cart traversal", required=False),
         ],
         "vegetation": [
@@ -104,6 +105,20 @@ def apply():
             ref("SM_Desert_Caravan_Camp", "town", "desert", "B12/B13 caravan camp"),
             ref("SM_Mountain_Shelter", "town", "alpine", "B05/B15 shelter and respawn point"),
         ],
+        "landmarks": [
+            ref("SM_Volcano_Cone", "water", "landmark", "global volcanic skyline proxy"),
+            ref("SM_AncientTree_Giant", "vegetation", "landmark", "global lake-island tree landmark"),
+            ref("SM_Rock_Arch_Large", "vegetation", "landmark", "natural pass and canyon gate"),
+            ref("BP_Waterfall_Large", "water", "landmark", "large static waterfall composition"),
+            ref("SM_Watchtower_Stone", "town", "landmark", "stone observation ruin"),
+            ref("SM_Lighthouse_Stone", "town", "landmark", "lake navigation landmark"),
+            ref("SM_Watermill", "town", "landmark", "farm irrigation watermill"),
+            ref("SM_Overlook_Wood", "town", "landmark", "wooden scenic overlook"),
+            ref("SM_Rock_Cliff_Red", "vegetation", "landmark", "red canyon cliff composition"),
+            ref("SM_Rock_Spire_A", "vegetation", "landmark", "wind-eroded rock spire cluster"),
+            ref("SM_Island_Shrine", "town", "landmark", "small island shrine kit"),
+            ref("SM_Cliff_Stairs", "road", "cliff", "modular cliff stair path"),
+        ],
     }
     data["sceneAssetPackages"] = packages
 
@@ -118,7 +133,7 @@ def apply():
             merged[item["key"]] = item
     data["assets"] = sorted(merged.values(), key=lambda x: (x.get("category", ""), x["key"]))
     data["sharedAssets"] = data.get("sharedAssets", [])
-    data["summary"].update({"version": 2, "uniqueAssets": len(data["assets"]), "scenePackages": {k: len(v) for k, v in packages.items()}})
+    data["summary"].update({"version": 3, "uniqueAssets": len(data["assets"]), "scenePackages": {k: len(v) for k, v in packages.items()}})
     data["usage"] = [
         "所有场景资产使用逻辑 key，不在关卡蓝图中硬编码 /Game 路径",
         "把真实 UE 对象路径填入 assets[].uePath；脚本按 uePath → suggestedPath → placeholderPath 回退",

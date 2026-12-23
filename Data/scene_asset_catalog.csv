@@ -102,8 +102,10 @@ SM_Watchtower_Wood,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Watchtower_W
 SM_Well_Stone,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Well_Stone,,
 SM_Windmill,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Windmill,,
 SM_Wreck_Caravan,prop,StaticMesh,,,pending,,/Game/_World/Props/SM_Wreck_Caravan,,
+MI_Road_Boardwalk,road,MaterialInstance,wetland,True,pending,,/Game/_World/Roads/MI_Road_Boardwalk,/Game/_World/_Placeholder/MI_Road_Boardwalk,boardwalk surface material for wetland paths
 MI_Road_Edge_Dust,road,MaterialInstance,decals,True,pending,,/Game/_World/Roads/MI_Road_Edge_Dust,/Game/_World/_Placeholder/MI_Road_Edge_Dust,dry road edge blend for arid routes
 MI_Road_Rut_Decal,road,MaterialInstance,decals,True,pending,,/Game/_World/Roads/MI_Road_Rut_Decal,/Game/_World/_Placeholder/MI_Road_Rut_Decal,road wear decal; reads RVT
+SM_Cliff_Stairs,road,StaticMesh,cliff,True,pending,,/Game/_World/Roads/SM_Cliff_Stairs,/Game/_World/_Placeholder/SM_Cliff_Stairs,modular cliff stair path
 SM_Road_Boardwalk_8m,road,StaticMesh,wetland,True,pending,,/Game/_World/Roads/SM_Road_Boardwalk_8m,/Game/_World/_Placeholder/SM_Road_Boardwalk_8m,modular wetland boardwalk; snap every 8m
 SM_Road_Bridge_Stone_32m,road,StaticMesh,bridge,True,pending,,/Game/_World/Roads/SM_Road_Bridge_Stone_32m,/Game/_World/_Placeholder/SM_Road_Bridge_Stone_32m,32m stone bridge for main river crossings
 SM_Road_Bridge_Wood_24m,road,StaticMesh,bridge,True,pending,,/Game/_World/Roads/SM_Road_Bridge_Wood_24m,/Game/_World/_Placeholder/SM_Road_Bridge_Wood_24m,24m wood bridge for grassland tributaries
@@ -151,8 +153,11 @@ T_Temperature_16K,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T
 SM_Desert_Caravan_Camp,town,StaticMesh,desert,True,pending,,/Game/_World/Towns/SM_Desert_Caravan_Camp,/Game/_World/_Placeholder/SM_Desert_Caravan_Camp,B12/B13 caravan camp
 SM_Fish_Market,town,StaticMesh,lake_port,True,pending,,/Game/_World/Towns/SM_Fish_Market,/Game/_World/_Placeholder/SM_Fish_Market,lake fishing market
 SM_Forest_Camp,town,StaticMesh,forest,True,pending,,/Game/_World/Towns/SM_Forest_Camp,/Game/_World/_Placeholder/SM_Forest_Camp,B06 camp / save point
+SM_Island_Shrine,town,StaticMesh,landmark,True,pending,,/Game/_World/Towns/SM_Island_Shrine,/Game/_World/_Placeholder/SM_Island_Shrine,small island shrine kit
 SM_Lake_Pier,town,StaticMesh,lake_port,True,pending,,/Game/_World/Towns/SM_Lake_Pier,/Game/_World/_Placeholder/SM_Lake_Pier,lake pier module; waterline aligned
+SM_Lighthouse_Stone,town,StaticMesh,landmark,True,pending,,/Game/_World/Towns/SM_Lighthouse_Stone,/Game/_World/_Placeholder/SM_Lighthouse_Stone,lake navigation landmark
 SM_Mountain_Shelter,town,StaticMesh,alpine,True,pending,,/Game/_World/Towns/SM_Mountain_Shelter,/Game/_World/_Placeholder/SM_Mountain_Shelter,B05/B15 shelter and respawn point
+SM_Overlook_Wood,town,StaticMesh,landmark,True,pending,,/Game/_World/Towns/SM_Overlook_Wood,/Game/_World/_Placeholder/SM_Overlook_Wood,wooden scenic overlook
 SM_Swamp_Hut,town,StaticMesh,swamp,True,pending,,/Game/_World/Towns/SM_Swamp_Hut,/Game/_World/_Placeholder/SM_Swamp_Hut,raised hut for B10
 SM_Town_Barracks,town,StaticMesh,capital,True,pending,,/Game/_World/Towns/SM_Town_Barracks,/Game/_World/_Placeholder/SM_Town_Barracks,guard barracks / quest hub
 SM_Town_Dock_River,town,StaticMesh,river_port,True,pending,,/Game/_World/Towns/SM_Town_Dock_River,/Game/_World/_Placeholder/SM_Town_Dock_River,river port module; keep 1325m+ from capital center
@@ -167,6 +172,8 @@ SM_Village_Barn,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Vill
 SM_Village_Fence,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Village_Fence,/Game/_World/_Placeholder/SM_Village_Fence,snap fence segment 4m
 SM_Village_House_A,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Village_House_A,/Game/_World/_Placeholder/SM_Village_House_A,farm/grassland house
 SM_Village_House_B,town,StaticMesh,village,True,pending,,/Game/_World/Towns/SM_Village_House_B,/Game/_World/_Placeholder/SM_Village_House_B,wetland/forest house
+SM_Watchtower_Stone,town,StaticMesh,landmark,True,pending,,/Game/_World/Towns/SM_Watchtower_Stone,/Game/_World/_Placeholder/SM_Watchtower_Stone,stone observation ruin
+SM_Watermill,town,StaticMesh,landmark,True,pending,,/Game/_World/Towns/SM_Watermill,/Game/_World/_Placeholder/SM_Watermill,farm irrigation watermill
 SM_Tree_Acacia,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Acacia,,
 SM_Tree_Birch,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Birch,,
 SM_Tree_Cottonwood,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Cottonwood,,
@@ -181,16 +188,22 @@ SM_Tree_Rain_Canopy,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_
 SM_Tree_Snag_Charred,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Snag_Charred,,
 SM_Tree_Spruce_Snow,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Spruce_Snow,,
 SM_Tree_Willow,tree,StaticMesh,,,pending,,/Game/_World/Vegetation/Trees/SM_Tree_Willow,,
+SM_AncientTree_Giant,vegetation,StaticMesh,landmark,True,pending,,/Game/_World/Vegetation/SM_AncientTree_Giant,/Game/_World/_Placeholder/SM_AncientTree_Giant,global lake-island tree landmark
 SM_Grass_Transition_Dry,vegetation,StaticMesh,transition,True,pending,,/Game/_World/Vegetation/SM_Grass_Transition_Dry,/Game/_World/_Placeholder/SM_Grass_Transition_Dry,shared dry grass for B12/B13/B16 blends
 SM_Grass_Transition_Meadow,vegetation,StaticMesh,transition,True,pending,,/Game/_World/Vegetation/SM_Grass_Transition_Meadow,/Game/_World/_Placeholder/SM_Grass_Transition_Meadow,shared grass for B01/B02/B11 blends
 SM_Reed_Bank_Cluster,vegetation,StaticMesh,water_edge,True,pending,,/Game/_World/Vegetation/SM_Reed_Bank_Cluster,/Game/_World/_Placeholder/SM_Reed_Bank_Cluster,clustered reed card; excluded from water spline
+SM_Rock_Arch_Large,vegetation,StaticMesh,landmark,True,pending,,/Game/_World/Vegetation/SM_Rock_Arch_Large,/Game/_World/_Placeholder/SM_Rock_Arch_Large,natural pass and canyon gate
+SM_Rock_Cliff_Red,vegetation,StaticMesh,landmark,True,pending,,/Game/_World/Vegetation/SM_Rock_Cliff_Red,/Game/_World/_Placeholder/SM_Rock_Cliff_Red,red canyon cliff composition
 SM_Rock_Riprap_Small,vegetation,StaticMesh,water_edge,True,pending,,/Game/_World/Vegetation/SM_Rock_Riprap_Small,/Game/_World/_Placeholder/SM_Rock_Riprap_Small,small bank stones for river/lake transition
+SM_Rock_Spire_A,vegetation,StaticMesh,landmark,True,pending,,/Game/_World/Vegetation/SM_Rock_Spire_A,/Game/_World/_Placeholder/SM_Rock_Spire_A,wind-eroded rock spire cluster
 SM_Tree_Oak_VariantB,vegetation,StaticMesh,B01_B03,True,pending,,/Game/_World/Vegetation/SM_Tree_Oak_VariantB,/Game/_World/_Placeholder/SM_Tree_Oak_VariantB,second oak silhouette for farmland/foothill breakup
 SM_Tree_Pine_Tall_VariantB,vegetation,StaticMesh,B06,True,pending,,/Game/_World/Vegetation/SM_Tree_Pine_Tall_VariantB,/Game/_World/_Placeholder/SM_Tree_Pine_Tall_VariantB,leaning pine for forest edge
 SM_Tree_Rain_Canopy_VariantB,vegetation,StaticMesh,B07,True,pending,,/Game/_World/Vegetation/SM_Tree_Rain_Canopy_VariantB,/Game/_World/_Placeholder/SM_Tree_Rain_Canopy_VariantB,broad canopy variant for three-layer jungle
 SM_Tree_Spruce_Snow_VariantB,vegetation,StaticMesh,B05_B15,True,pending,,/Game/_World/Vegetation/SM_Tree_Spruce_Snow_VariantB,/Game/_World/_Placeholder/SM_Tree_Spruce_Snow_VariantB,short wind-bent spruce for treeline
 SM_Tree_Willow_VariantB,vegetation,StaticMesh,B04_B08,True,pending,,/Game/_World/Vegetation/SM_Tree_Willow_VariantB,/Game/_World/_Placeholder/SM_Tree_Willow_VariantB,low willow for shore readability
 NS_Road_Dust,vfx,Blueprint,dressing,False,pending,,/Game/_World/FX/NS_Road_Dust,/Game/_World/_Placeholder/NS_Road_Dust,dust puff spawned by horse/cart traversal
+BP_Waterfall_Large,water,Blueprint,landmark,True,pending,,/Game/_World/Water/BP_Waterfall_Large,/Game/_World/_Placeholder/BP_Waterfall_Large,large static waterfall composition
+SM_Volcano_Cone,water,StaticMesh,landmark,True,pending,,/Game/_World/Water/SM_Volcano_Cone,/Game/_World/_Placeholder/SM_Volcano_Cone,global volcanic skyline proxy
 WaterBodyLake,water,Actor/Blueprint,,,pending,,/Game/_World/Water/WaterBodyLake,,
 WaterBodyRiver,water,Actor/Blueprint,,,pending,,/Game/_World/Water/WaterBodyRiver,,
 WaterBodySwamp,water,Actor/Blueprint,,,pending,,/Game/_World/Water/WaterBodySwamp,,
