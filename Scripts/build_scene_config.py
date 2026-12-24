@@ -140,6 +140,13 @@ def build():
                 "southwest": "区域预览_03_西南赤烬火山峡谷.png",
                 "southeast": "区域预览_04_东南千岛湖湿地.png",
             },
+            "regionalDetailedPreviewImages": {
+                "center": "区域详细预览_00_中央王城圈.png",
+                "northwest": "区域详细预览_01_西北霜牙雪域.png",
+                "northeast": "区域详细预览_02_东北翠河草甸雨林.png",
+                "southwest": "区域详细预览_03_西南赤烬火山峡谷.png",
+                "southeast": "区域详细预览_04_东南千岛湖湿地.png",
+            },
             "notes": "静态地图构图数据；不包含任务、战斗或 NPC 行为。",
         },
     }

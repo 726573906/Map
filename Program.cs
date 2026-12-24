@@ -28,6 +28,7 @@ if (!previewOnly)
 }
 if (!auxOnly) GeneratePreviews();
 if (!auxOnly) GenerateRegionalPreviews();
+if (!auxOnly) GenerateRegionalDetailedPreviews();
 Console.WriteLine("Done.");
 
 string FindConfig()
@@ -280,6 +281,63 @@ void GenerateRegionalPreviews()
     }
 }
 
+void GenerateRegionalDetailedPreviews()
+{
+    const int n = 512, panelW = 760, panelH = 520, boardW = panelW * 2, boardH = panelH * 2;
+    var regions = new[]
+    {
+        ("区域详细预览_00_中央王城圈.png", -3000d, 3000d, -3000d, 3000d),
+        ("区域详细预览_01_西北霜牙雪域.png", 2200d, 8192d, -8192d, -1700d),
+        ("区域详细预览_02_东北翠河草甸雨林.png", 2200d, 8192d, 1700d, 8192d),
+        ("区域详细预览_03_西南赤烬火山峡谷.png", -8192d, -2200d, -8192d, -1700d),
+        ("区域详细预览_04_东南千岛湖湿地.png", -8192d, -2200d, 1700d, 8192d),
+    };
+    foreach (var region in regions)
+    {
+        var samples = new TerrainSample[n * n];
+        for (int r = 0; r < n; r++) for (int c = 0; c < n; c++)
+        {
+            double x = Lerp(region.Item2, region.Item3, 1 - (double)r / (n - 1));
+            double y = Lerp(region.Item4, region.Item5, (double)c / (n - 1));
+            samples[r * n + c] = Sample(x, y);
+        }
+        byte[] board = new byte[boardW * boardH * 3];
+        for (int p = 0; p < board.Length; p += 3) { board[p] = 15; board[p + 1] = 24; board[p + 2] = 35; }
+        DrawRegionalDetailedPanel(board, boardW, 0, 0, panelW, panelH, samples, n, 0, region.Item2, region.Item3, region.Item4, region.Item5, true);
+        DrawRegionalDetailedPanel(board, boardW, panelW, 0, panelW, panelH, samples, n, 1, region.Item2, region.Item3, region.Item4, region.Item5, false);
+        DrawRegionalDetailedPanel(board, boardW, 0, panelH, panelW, panelH, samples, n, 2, region.Item2, region.Item3, region.Item4, region.Item5, false);
+        DrawRegionalDetailedPanel(board, boardW, panelW, panelH, panelW, panelH, samples, n, 3, region.Item2, region.Item3, region.Item4, region.Item5, false);
+        Png8Writer.Write(Path.Combine(root, region.Item1), boardW, boardH, board);
+        Console.WriteLine($"Saved {region.Item1}");
+    }
+}
+
+void DrawRegionalDetailedPanel(byte[] dst, int dw, int ox, int oy, int pw, int ph, TerrainSample[] src, int n, int mode, double minX, double maxX, double minY, double maxY, bool overlays)
+{
+    double localMinHeight = src.Min(s => s.H), localMaxHeight = src.Max(s => s.H);
+    for (int y = 0; y < ph; y++) for (int x = 0; x < pw; x++)
+    {
+        int sr = y * n / ph, sc = x * n / pw; var s = src[sr * n + sc]; (byte R, byte G, byte B) col;
+        if (mode == 0) { col = NaturalColor(s); double shade = Hillshade(src, n, sr, sc); col = (Tone(col.R, shade), Tone(col.G, shade), Tone(col.B, shade)); }
+        else if (mode == 1) { double q = Clamp01((s.H - localMinHeight) / Math.Max(1, localMaxHeight - localMinHeight)); byte v = (byte)(28 + 220 * q); col = ((byte)(v * .92), v, (byte)Math.Min(255, v * 1.05)); }
+        else if (mode == 2) col = MoistureColor(s.M); else col = TemperatureColor(s.T);
+        int p = ((oy + y) * dw + ox + x) * 3; dst[p] = col.R; dst[p + 1] = col.G; dst[p + 2] = col.B;
+    }
+    if (overlays) OverlayRegionalDetailedPaths(dst, dw, ox, oy, pw, ph, minX, maxX, minY, maxY);
+}
+
+void OverlayRegionalDetailedPaths(byte[] img, int dw, int ox, int oy, int pw, int ph, double minX, double maxX, double minY, double maxY)
+{
+    (int X, int Y) ToPanel(double[] p) => (ox + (int)Math.Round((p[1] - minY) / (maxY - minY) * (pw - 1)), oy + (int)Math.Round((maxX - p[0]) / (maxX - minX) * (ph - 1)));
+    foreach (var road in cfg.Roads) for (int i = 0; i + 1 < road.Waypoints.Count; i++) DrawLine(img, dw, oy + ph, ToPanel(road.Waypoints[i]), ToPanel(road.Waypoints[i + 1]), road.Type == "trail" ? ((byte)190, (byte)168, (byte)118) : ((byte)224, (byte)198, (byte)135), road.Type == "main" ? 3 : 2);
+    foreach (var river in cfg.Rivers) for (int i = 0; i + 1 < river.Waypoints.Count; i++) DrawLine(img, dw, oy + ph, ToPanel(river.Waypoints[i]), ToPanel(river.Waypoints[i + 1]), ((byte)48, (byte)152, (byte)218), river.Role == "main" ? 4 : 2);
+    foreach (var poi in cfg.StaticPois)
+    {
+        var p = ToPanel(poi.Center);
+        if (p.X >= ox - 8 && p.X < ox + pw + 8 && p.Y >= oy - 8 && p.Y < oy + ph + 8) DrawDot(img, dw, oy + ph, p, poi.Scale == "global" ? ((byte)244, (byte)211, (byte)92) : ((byte)232, (byte)226, (byte)205), poi.Scale == "global" ? 6 : 4);
+    }
+}
+
 void OverlayRegionPaths(byte[] img, int n, double minX, double maxX, double minY, double maxY)
 {
     (int X, int Y) ToRegionPixel(double[] p) => (
@@ -437,7 +495,7 @@ void WriteReport()
     sb.AppendLine("\n【说明】控制图、预览、水系 Z、道路 Z 均由 Program.cs 的同一 Sample() 函数生成；旧版 biomes.csv 只保留为 UE 资产/PCG 参数兼容数据，不再驱动地形。"); File.WriteAllText(Path.Combine(root, "Data", "build_report.txt"), sb.ToString(), Encoding.UTF8);
 }
 
-void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v3.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nPreviews: terrain_preview_topdown.png, root 地图预览效果图.png, and five regional previews in the project root.\n", Encoding.UTF8);
+void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v3.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nPreviews: terrain_preview_topdown.png, root 地图预览效果图.png, five regional previews, and five regional detailed four-layer previews in the project root.\n", Encoding.UTF8);
 List<RiverSegment> BuildRiverSegments(List<RiverConfig> rivers) { var list = new List<RiverSegment>(); foreach (var r in rivers) for (int i = 0; i + 1 < r.Waypoints.Count; i++) list.Add(new RiverSegment(r, i)); return list; }
 
 double BiomeBase(string id) => id switch { "B00"=>72,"B01"=>62,"B02"=>94,"B03"=>145,"B04"=>48,"B05"=>310,"B06"=>215,"B07"=>135,"B08"=>48,"B09"=>235,"B10"=>43,"B12"=>210,"B13"=>105,"B14"=>260,"B15"=>270,"B16"=>305,_=>96 };
