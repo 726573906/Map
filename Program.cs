@@ -27,6 +27,7 @@ if (!previewOnly)
     WriteTerrainFieldCsv(); WriteWaterCsv(); WriteRoadCsv(); WriteStaticPoiCsv(); WriteAssetManifest(); WriteReport(); WriteReadme();
 }
 if (!auxOnly) GeneratePreviews();
+if (!auxOnly) GenerateRegionalPreviews();
 Console.WriteLine("Done.");
 
 string FindConfig()
@@ -241,6 +242,63 @@ void GeneratePreviews()
     Console.WriteLine("Saved terrain_layout_topdown.png and 地图预览效果图.png");
 }
 
+void GenerateRegionalPreviews()
+{
+    const int n = 1024;
+    var regions = new[]
+    {
+        ("区域预览_00_中央王城圈.png", -3000d, 3000d, -3000d, 3000d),
+        ("区域预览_01_西北霜牙雪域.png", 2200d, 8192d, -8192d, -1700d),
+        ("区域预览_02_东北翠河草甸雨林.png", 2200d, 8192d, 1700d, 8192d),
+        ("区域预览_03_西南赤烬火山峡谷.png", -8192d, -2200d, -8192d, -1700d),
+        ("区域预览_04_东南千岛湖湿地.png", -8192d, -2200d, 1700d, 8192d),
+    };
+    foreach (var region in regions)
+    {
+        var samples = new TerrainSample[n * n];
+        for (int r = 0; r < n; r++)
+        {
+            double x = Lerp(region.Item2, region.Item3, 1 - (double)r / (n - 1));
+            for (int c = 0; c < n; c++)
+            {
+                double y = Lerp(region.Item4, region.Item5, (double)c / (n - 1));
+                samples[r * n + c] = Sample(x, y);
+            }
+        }
+        byte[] image = new byte[n * n * 3];
+        for (int r = 0; r < n; r++) for (int c = 0; c < n; c++)
+        {
+            var s = samples[r * n + c];
+            var col = NaturalColor(s);
+            double shade = Hillshade(samples, n, r, c);
+            int p = (r * n + c) * 3;
+            image[p] = Tone(col.R, shade); image[p + 1] = Tone(col.G, shade); image[p + 2] = Tone(col.B, shade);
+        }
+        OverlayRegionPaths(image, n, region.Item2, region.Item3, region.Item4, region.Item5);
+        Png8Writer.Write(Path.Combine(root, region.Item1), n, n, image);
+        Console.WriteLine($"Saved {region.Item1}");
+    }
+}
+
+void OverlayRegionPaths(byte[] img, int n, double minX, double maxX, double minY, double maxY)
+{
+    (int X, int Y) ToRegionPixel(double[] p) => (
+        (int)Math.Round((p[1] - minY) / (maxY - minY) * (n - 1)),
+        (int)Math.Round((maxX - p[0]) / (maxX - minX) * (n - 1)));
+    foreach (var road in cfg.Roads)
+        for (int i = 0; i + 1 < road.Waypoints.Count; i++)
+            DrawLine(img, n, n, ToRegionPixel(road.Waypoints[i]), ToRegionPixel(road.Waypoints[i + 1]), road.Type == "trail" ? ((byte)190, (byte)168, (byte)118) : ((byte)224, (byte)198, (byte)135), road.Type == "main" ? 3 : 2);
+    foreach (var river in cfg.Rivers)
+        for (int i = 0; i + 1 < river.Waypoints.Count; i++)
+            DrawLine(img, n, n, ToRegionPixel(river.Waypoints[i]), ToRegionPixel(river.Waypoints[i + 1]), ((byte)48, (byte)152, (byte)218), river.Role == "main" ? 4 : 2);
+    foreach (var poi in cfg.StaticPois)
+    {
+        var p = ToRegionPixel(poi.Center);
+        if (p.X >= -8 && p.X <= n + 8 && p.Y >= -8 && p.Y <= n + 8)
+            DrawDot(img, n, n, p, poi.Scale == "global" ? ((byte)244, (byte)211, (byte)92) : ((byte)232, (byte)226, (byte)205), poi.Scale == "global" ? 6 : 4);
+    }
+}
+
 void DrawPanel(byte[] dst, int dw, int ox, int oy, int pw, int ph, TerrainSample[] src, int n, int mode)
 {
     for (int y = 0; y < ph; y++) for (int x = 0; x < pw; x++)
@@ -379,7 +437,7 @@ void WriteReport()
     sb.AppendLine("\n【说明】控制图、预览、水系 Z、道路 Z 均由 Program.cs 的同一 Sample() 函数生成；旧版 biomes.csv 只保留为 UE 资产/PCG 参数兼容数据，不再驱动地形。"); File.WriteAllText(Path.Combine(root, "Data", "build_report.txt"), sb.ToString(), Encoding.UTF8);
 }
 
-void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v3.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nPreviews: terrain_preview_topdown.png and root 地图预览效果图.png.\n", Encoding.UTF8);
+void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v3.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nPreviews: terrain_preview_topdown.png, root 地图预览效果图.png, and five regional previews in the project root.\n", Encoding.UTF8);
 List<RiverSegment> BuildRiverSegments(List<RiverConfig> rivers) { var list = new List<RiverSegment>(); foreach (var r in rivers) for (int i = 0; i + 1 < r.Waypoints.Count; i++) list.Add(new RiverSegment(r, i)); return list; }
 
 double BiomeBase(string id) => id switch { "B00"=>72,"B01"=>62,"B02"=>94,"B03"=>145,"B04"=>48,"B05"=>310,"B06"=>215,"B07"=>135,"B08"=>48,"B09"=>235,"B10"=>43,"B12"=>210,"B13"=>105,"B14"=>260,"B15"=>270,"B16"=>305,_=>96 };
