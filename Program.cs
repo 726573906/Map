@@ -602,14 +602,31 @@ double BiomeBase(string id) => id switch { "B00"=>72,"B01"=>62,"B02"=>94,"B03"=>
 double BiomeRelief(string id) => id switch { "B00"=>2,"B01"=>10,"B02"=>38,"B03"=>105,"B04"=>14,"B05"=>180,"B06"=>120,"B07"=>135,"B08"=>18,"B09"=>160,"B10"=>12,"B12"=>120,"B13"=>82,"B14"=>170,"B15"=>70,"B16"=>150,_=>60 };
 (byte R,byte G,byte B) NaturalColor(TerrainSample s)
 {
+    // The design overview is a terrain-type map: every B00-B16 biome has its
+    // own stable color.  Height shading is applied later by Hillshade(), so the
+    // palette remains legible while still showing ridges and basins.
     if (s.Water) return (44, 126, 177);
-    double wet = Smoothstep(.22, .78, s.M), dry = 1 - wet;
-    double r = Lerp(174, 62, wet), g = Lerp(146, 132, wet), b = Lerp(82, 72, wet);
-    if (s.Biome is "B14") { r = Lerp(r, 145, .24); g = Lerp(g, 78, .24); b = Lerp(b, 52, .24); }
-    double rock = Smoothstep(420, 920, s.H), snow = Smoothstep(600, 1050, s.H) * (1 - Smoothstep(.52, .70, s.T));
-    r = Lerp(r, 133, rock * .36); g = Lerp(g, 128, rock * .36); b = Lerp(b, 121, rock * .36);
-    r = Lerp(r, 225, snow); g = Lerp(g, 234, snow); b = Lerp(b, 237, snow);
-    return ((byte)Math.Clamp(r,0,255),(byte)Math.Clamp(g,0,255),(byte)Math.Clamp(b,0,255));
+    return s.Biome switch
+    {
+        "B00" => (116, 92, 150),  // central capital
+        "B01" => (198, 166, 76),  // farmland plain
+        "B02" => (111, 181, 91),  // meadow
+        "B03" => (86, 142, 78),   // open woodland hills
+        "B04" => (79, 164, 154),  // river wetland
+        "B05" => (236, 241, 247), // snow mountain
+        "B06" => (50, 103, 82),   // black-pine forest
+        "B07" => (42, 145, 105),  // rainforest
+        "B08" => (44, 126, 177),  // lake / water
+        "B09" => (174, 88, 62),   // red canyon
+        "B10" => (70, 111, 94),   // miasma swamp
+        "B11" => (184, 154, 64),  // golden grassland
+        "B12" => (156, 125, 76),  // gravel desert
+        "B13" => (215, 177, 101), // sand desert
+        "B14" => (126, 59, 45),   // scorched volcano
+        "B15" => (176, 190, 193), // frozen tundra
+        "B16" => (146, 82, 63),   // red-rock plateau
+        _ => (128, 128, 128),
+    };
 }
 (byte R,byte G,byte B) MoistureColor(double q) => ((byte)(34 + 25 * q), (byte)(48 + 155 * q), (byte)(65 + 175 * q));
 (byte R,byte G,byte B) TemperatureColor(double q) { q=Clamp01(q); return q<.5 ? ((byte)(35+260*q),(byte)(95+210*q),(byte)(190-100*q)) : ((byte)(165+180*(q-.5)),(byte)(200-300*(q-.5)),(byte)(140-220*(q-.5))); }
