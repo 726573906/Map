@@ -1,0 +1,11 @@
+﻿GateID,Name,Type,CenterX_m,CenterY_m,Width_m,Region,Notes
+GATE_Center_NW,黑松山麓门,foothill_pass,2600.0,-1700.0,260.0,"center,northwest",农田缓坡收窄为针林河谷
+GATE_Center_NE,风车岭门,meadow_gate,3100.0,2500.0,320.0,"center,northeast",农田进入翠河草甸
+GATE_Center_SW,红岩门,redrock_gate,-3000.0,-2050.0,260.0,"center,southwest",绿环转入火山台地
+GATE_Center_SE,北湖港门,lake_cove_gate,-2750.0,3000.0,260.0,"center,southeast",王城贸易道进入避风港台地
+GATE_NW_MirrorLake,黑松镜湖门,lake_valley_gate,3900.0,-3150.0,200.0,northwest,旧桥与镜湖第一次完整显现
+GATE_NW_WindPass,风啸垭口,mountain_saddle,4550.0,-4200.0,160.0,northwest,林线通向冰斗和避难所
+GATE_NE_Rainforest,雨林石门,forest_gate,6100.0,5200.0,180.0,northeast,草甸收束为冠林
+GATE_SW_Canyon,赤峡入口,canyon_mouth,-4250.0,-2750.0,220.0,southwest,红岩台地进入峡谷环
+GATE_SE_Reed,西南芦苇门,wetland_gate,-5650.0,3350.0,220.0,southeast,河谷湿地进入沼泽村
+GATE_SE_Outlet,东岸溢流门,outlet_gate,-4750.0,7250.0,150.0,southeast,湖盆进入出水瀑布和东部深谷

@@ -146,6 +146,42 @@ SM_Shrub_Juniper,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_S
 SM_Shrub_Mangrove,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Mangrove,,
 SM_Shrub_Sagebrush,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Sagebrush,,
 SM_Shrub_Thornbush,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Thornbush,,
+DA_Bridge_Tunnel_Sites,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Bridge_Tunnel_Sites,/Game/_World/_Placeholder/DA_Bridge_Tunnel_Sites,"bridge, tunnel, trestle and boardwalk site data"
+DA_Road_Earthwork_Overrides,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Road_Earthwork_Overrides,/Game/_World/_Placeholder/DA_Road_Earthwork_Overrides,"four mountain-road tunnel, switchback, trestle and retaining-wall treatment segments"
+DA_Settlement_Terraces,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Settlement_Terraces,/Game/_World/_Placeholder/DA_Settlement_Terraces,nine settlement buildable terrace definitions
+DA_Terrain_Gates,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Terrain_Gates,/Game/_World/_Placeholder/DA_Terrain_Gates,"named passes, saddles and regional gates"
+DA_Terrain_Transition_Bands,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Terrain_Transition_Bands,/Game/_World/_Placeholder/DA_Terrain_Transition_Bands,biome and geological transition spines
+DA_Tertiary_Drainage,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Tertiary_Drainage,/Game/_World/_Placeholder/DA_Tertiary_Drainage,"tertiary creeks, dry washes and wetland channels"
+SM_AlluvialFan_Rock,terrain,StaticMesh,geology,True,pending,,/Game/_World/Terrain/SM_AlluvialFan_Rock,/Game/_World/_Placeholder/SM_AlluvialFan_Rock,alluvial fan rock cluster
+SM_Avalanche_Chute,terrain,StaticMesh,alpine,True,pending,,/Game/_World/Terrain/SM_Avalanche_Chute,/Game/_World/_Placeholder/SM_Avalanche_Chute,avalanche chute static landform
+SM_Basalt_Cliff_Slab,terrain,StaticMesh,volcanic,True,pending,,/Game/_World/Terrain/SM_Basalt_Cliff_Slab,/Game/_World/_Placeholder/SM_Basalt_Cliff_Slab,basalt cliff slab for volcano edges
+SM_DryWash_Channel,terrain,StaticMesh,arid,True,pending,,/Game/_World/Terrain/SM_DryWash_Channel,/Game/_World/_Placeholder/SM_DryWash_Channel,seasonal dry wash channel module
+SM_Lake_Cove_Rock,terrain,StaticMesh,lake,True,pending,,/Game/_World/Terrain/SM_Lake_Cove_Rock,/Game/_World/_Placeholder/SM_Lake_Cove_Rock,harbor cove and lake headland rock
+SM_Lake_Island_Rock,terrain,StaticMesh,lake,True,pending,,/Game/_World/Terrain/SM_Lake_Island_Rock,/Game/_World/_Placeholder/SM_Lake_Island_Rock,rocky island shore module
+SM_Lake_Island_Shore,terrain,StaticMesh,lake,True,pending,,/Game/_World/Terrain/SM_Lake_Island_Shore,/Game/_World/_Placeholder/SM_Lake_Island_Shore,modular island shallow shoreline
+SM_Mudflat_Wetland,terrain,StaticMesh,wetland,True,pending,,/Game/_World/Terrain/SM_Mudflat_Wetland,/Game/_World/_Placeholder/SM_Mudflat_Wetland,mudflat and peat shoreline tile
+SM_RedRock_LayeredWall,terrain,StaticMesh,arid,True,pending,,/Game/_World/Terrain/SM_RedRock_LayeredWall,/Game/_World/_Placeholder/SM_RedRock_LayeredWall,layered red mesa wall
+SM_RetainingWall_Long,terrain,StaticMesh,earthwork,True,pending,,/Game/_World/Terrain/SM_RetainingWall_Long,/Game/_World/_Placeholder/SM_RetainingWall_Long,long retaining wall segment for terraces
+SM_RetainingWall_Short,terrain,StaticMesh,earthwork,True,pending,,/Game/_World/Terrain/SM_RetainingWall_Short,/Game/_World/_Placeholder/SM_RetainingWall_Short,short modular retaining wall for roads and settlement pads
+SM_River_Culvert_Stone,terrain,StaticMesh,hydrology,True,pending,,/Game/_World/Terrain/SM_River_Culvert_Stone,/Game/_World/_Placeholder/SM_River_Culvert_Stone,stone culvert for farmland drainage
+SM_River_Culvert_Wood,terrain,StaticMesh,hydrology,True,pending,,/Game/_World/Terrain/SM_River_Culvert_Wood,/Game/_World/_Placeholder/SM_River_Culvert_Wood,wood culvert for forest and wetland crossings
+SM_River_Gravel_Bar,terrain,StaticMesh,hydrology,True,pending,,/Game/_World/Terrain/SM_River_Gravel_Bar,/Game/_World/_Placeholder/SM_River_Gravel_Bar,river gravel bar and delta sediment
+SM_Snowline_RockBand,terrain,StaticMesh,alpine,True,pending,,/Game/_World/Terrain/SM_Snowline_RockBand,/Game/_World/_Placeholder/SM_Snowline_RockBand,snowline transition rock band
+SM_Talus_Scree_Large,terrain,StaticMesh,geology,True,pending,,/Game/_World/Terrain/SM_Talus_Scree_Large,/Game/_World/_Placeholder/SM_Talus_Scree_Large,large talus fan and scree slope
+SM_Volcanic_Ash_Bank,terrain,StaticMesh,volcanic,True,pending,,/Game/_World/Terrain/SM_Volcanic_Ash_Bank,/Game/_World/_Placeholder/SM_Volcanic_Ash_Bank,ash bank and tephra shelf
+SM_Wetland_Channel_Bank,terrain,StaticMesh,wetland,True,pending,,/Game/_World/Terrain/SM_Wetland_Channel_Bank,/Game/_World/_Placeholder/SM_Wetland_Channel_Bank,marsh channel bank and peat edge
+T_Buildable_2K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Buildable_2K,/Game/_World/_Placeholder/T_Buildable_2K,static construction suitability mask
+T_Buildable_8K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Buildable_8K,/Game/_World/_Placeholder/T_Buildable_8K,static construction suitability mask
+T_Curvature_2K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Curvature_2K,/Game/_World/_Placeholder/T_Curvature_2K,terrain curvature map for ridge and valley masks
+T_Curvature_8K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Curvature_8K,/Game/_World/_Placeholder/T_Curvature_8K,terrain curvature map for ridge and valley masks
+T_Floodplain_2K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Floodplain_2K,/Game/_World/_Placeholder/T_Floodplain_2K,flood and saturated ground mask
+T_Floodplain_8K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Floodplain_8K,/Game/_World/_Placeholder/T_Floodplain_8K,flood and saturated ground mask
+T_Geology_2K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Geology_2K,/Game/_World/_Placeholder/T_Geology_2K,geology class mask for material and rock placement
+T_Geology_8K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Geology_8K,/Game/_World/_Placeholder/T_Geology_8K,geology class mask for material and rock placement
+T_Roughness_2K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Roughness_2K,/Game/_World/_Placeholder/T_Roughness_2K,terrain roughness map for rock and scrub breakup
+T_Roughness_8K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Roughness_8K,/Game/_World/_Placeholder/T_Roughness_8K,terrain roughness map for rock and scrub breakup
+T_Slope_2K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Slope_2K,/Game/_World/_Placeholder/T_Slope_2K,2048 slope guidance map for road and building filters
+T_Slope_8K,terrain,Texture2D,guidance,True,pending,,/Game/_World/Terrain/T_Slope_8K,/Game/_World/_Placeholder/T_Slope_8K,2048 slope guidance map for road and building filters
 T_Heightmap_16K,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T_Heightmap_16K,,
 T_Moisture_16K,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T_Moisture_16K,,
 T_PCG_Noise_512,texture,Texture2D,,,pending,,/Game/_World/Materials/Textures/T_PCG_Noise_512,,

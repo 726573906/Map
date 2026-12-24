@@ -9,7 +9,7 @@ Tributary_West            260m →    205m | 单调下降: True | 宽 26m / 河�
 Lake_East_Outlet           42m →     33m | 单调下降: True | 宽 34m / 河谷 190m
 
 【关键点采样】
-王城         H=   71.7m  M=0.398  T01=0.693  Biome=B00  Water=False
+王城         H=   72.0m  M=0.398  T01=0.693  Biome=B00  Water=False
 雪山源区       H= 1279.0m  M=0.428  T01=0.428  Biome=B05  Water=False
 东北草甸       H=  216.7m  M=0.584  T01=0.653  Biome=B02  Water=False
 西南火山       H=  706.0m  M=0.185  T01=0.867  Biome=B14  Water=False

@@ -28,7 +28,7 @@ check(all(str(a.get("suggestedPath", "")).startswith("/Game/") for a in assets +
 check(all(str(a.get("placeholderPath", f"/Game/_World/_Placeholder/{a['key']}")).startswith("/Game/") for a in assets), "占位路径", "all placeholders resolvable")
 
 packages = manifest.get("sceneAssetPackages", {})
-check({"roads", "vegetation", "towns"}.issubset(packages), "场景资产包", ", ".join(f"{k}:{len(v)}" for k,v in packages.items()))
+check({"roads", "vegetation", "towns", "terrain"}.issubset(packages), "场景资产包", ", ".join(f"{k}:{len(v)}" for k,v in packages.items()))
 package_keys = [a["key"] for values in packages.values() for a in values]
 check(all(k in index for k in package_keys), "资产包引用", f"{len(package_keys)} package references registered")
 
@@ -45,11 +45,17 @@ for town in scene["settlements"].values():
     refs.extend(town.get("assetKeys", []) + town.get("wallKeys", []))
     for district in town.get("districts", []): refs.extend(district.get("keys", []))
 refs.extend(p.get("assetKey", "") for p in scene.get("staticDesign", {}).get("landmarks", []) if p.get("assetKey"))
+refs.extend(s.get("assetKey", "") for s in scene.get("terrainConstruction", {}).get("bridgeTunnelSites", []) if s.get("assetKey"))
+for override in scene.get("terrainConstruction", {}).get("roadEarthwork", []):
+    refs.extend(override.get("assetKeys", []))
 missing = sorted(set(refs) - set(index))
 check(not missing, "场景逻辑引用", "all resolved" if not missing else ", ".join(missing))
 
 check(len(scene["vegetation"]["profiles"]) == 16, "生态植被配置", f"{len(scene['vegetation']['profiles'])}/16 biomes")
 check(len(scene["settlements"]) == 9, "城镇聚落配置", f"{len(scene['settlements'])} settlements")
+check(len(scene.get("terrainConstruction", {}).get("gates", [])) >= 8, "地形通行门", f"{len(scene.get('terrainConstruction', {}).get('gates', []))} gates")
+check(len(scene.get("terrainConstruction", {}).get("settlementTerraces", [])) == 9, "聚落建设台地", f"{len(scene.get('terrainConstruction', {}).get('settlementTerraces', []))}/9 terraces")
+check(len(scene.get("terrainConstruction", {}).get("roadEarthwork", [])) == 4, "道路土方处置", f"{len(scene.get('terrainConstruction', {}).get('roadEarthwork', []))}/4 mountain segments")
 in_bounds = all(abs(v) <= 8192 for t in scene["settlements"].values() for v in t["center"])
 check(in_bounds, "聚落坐标", "all centers inside world bounds")
 

@@ -130,11 +130,78 @@ def apply():
             {"name":"千岛湖盆","center":[-5050,5000],"height":-72,"sigma":[2850,2500],"rotationDeg":5}
         ],
         "settlementTerraces": [
+            {"name":"王城建成台地","center":[0,0],"radiusMeters":900,"elevationMeters":72,"reliefMeters":1.8,"strength":0.96,"biomeId":"B00"},
+            {"name":"西河港河阶","center":[0,-1450],"radiusMeters":260,"elevationMeters":69,"reliefMeters":1.8,"strength":0.92,"biomeId":"B04"},
+            {"name":"绿野农庄缓坡台地","center":[1200,900],"radiusMeters":320,"elevationMeters":66,"reliefMeters":2.0,"strength":0.90,"biomeId":"B01"},
+            {"name":"黑松营地林缘台地","center":[3300,-2200],"radiusMeters":180,"elevationMeters":205,"reliefMeters":2.5,"strength":0.88,"biomeId":"B06"},
+            {"name":"草甸村缓坡台地","center":[4300,3600],"radiusMeters":260,"elevationMeters":165,"reliefMeters":2.5,"strength":0.90,"biomeId":"B02"},
             {"name":"北湖港避风台地","center":[-2900,3000],"radiusMeters":390,"elevationMeters":49,"reliefMeters":2.5,"strength":0.96,"biomeId":"B04"},
             {"name":"沼泽村泥炭岛","center":[-6100,3900],"radiusMeters":280,"elevationMeters":47,"reliefMeters":2.0,"strength":0.98,"biomeId":"B10"},
             {"name":"高山避难所背风台地","center":[5000,-4500],"radiusMeters":190,"elevationMeters":606,"reliefMeters":3.5,"strength":0.94,"biomeId":"B15"},
             {"name":"灰烬哨站台地","center":[-3900,-2200],"radiusMeters":220,"elevationMeters":118,"reliefMeters":3.0,"strength":0.88,"biomeId":"B13"},
         ]
+    }
+    cfg["terrainGates"] = [
+        {"id":"GATE_Center_NW","name":"黑松山麓门","type":"foothill_pass","center":[2600,-1700],"widthMeters":260,"region":"center,northwest","notes":"农田缓坡收窄为针林河谷"},
+        {"id":"GATE_Center_NE","name":"风车岭门","type":"meadow_gate","center":[3100,2500],"widthMeters":320,"region":"center,northeast","notes":"农田进入翠河草甸"},
+        {"id":"GATE_Center_SW","name":"红岩门","type":"redrock_gate","center":[-3000,-2050],"widthMeters":260,"region":"center,southwest","notes":"绿环转入火山台地"},
+        {"id":"GATE_Center_SE","name":"北湖港门","type":"lake_cove_gate","center":[-2750,3000],"widthMeters":260,"region":"center,southeast","notes":"王城贸易道进入避风港台地"},
+        {"id":"GATE_NW_MirrorLake","name":"黑松镜湖门","type":"lake_valley_gate","center":[3900,-3150],"widthMeters":200,"region":"northwest","notes":"旧桥与镜湖第一次完整显现"},
+        {"id":"GATE_NW_WindPass","name":"风啸垭口","type":"mountain_saddle","center":[4550,-4200],"widthMeters":160,"region":"northwest","notes":"林线通向冰斗和避难所"},
+        {"id":"GATE_NE_Rainforest","name":"雨林石门","type":"forest_gate","center":[6100,5200],"widthMeters":180,"region":"northeast","notes":"草甸收束为冠林"},
+        {"id":"GATE_SW_Canyon","name":"赤峡入口","type":"canyon_mouth","center":[-4250,-2750],"widthMeters":220,"region":"southwest","notes":"红岩台地进入峡谷环"},
+        {"id":"GATE_SE_Reed","name":"西南芦苇门","type":"wetland_gate","center":[-5650,3350],"widthMeters":220,"region":"southeast","notes":"河谷湿地进入沼泽村"},
+        {"id":"GATE_SE_Outlet","name":"东岸溢流门","type":"outlet_gate","center":[-4750,7250],"widthMeters":150,"region":"southeast","notes":"湖盆进入出水瀑布和东部深谷"}
+    ]
+    cfg["bridgeTunnelSites"] = [
+        {"id":"SITE_B01","name":"西王桥","road":"Greenbelt_Loop","type":"bridge","center":[700,-1350],"widthMeters":32,"lengthMeters":32,"assetKey":"SM_Road_Bridge_Stone_32m","notes":"主河稳定河段跨越"},
+        {"id":"SITE_B02","name":"北部灌渠桥","road":"Greenbelt_Loop","type":"bridge","center":[1900,300],"widthMeters":24,"lengthMeters":24,"assetKey":"SM_Road_Bridge_Wood_24m","notes":"农田支渠与绿环交叉"},
+        {"id":"SITE_B03","name":"镜湖旧桥","road":"Alpine_Pass","type":"bridge","center":[3650,-2700],"widthMeters":24,"lengthMeters":24,"assetKey":"SM_Road_Bridge_Wood_24m","notes":"黑松营地到镜湖的河谷桥"},
+        {"id":"SITE_B04","name":"风啸垭口短隧","road":"Alpine_Pass","type":"tunnel","center":[4550,-4200],"widthMeters":4,"lengthMeters":80,"assetKey":"SM_Road_Tunnel_Mouth","notes":"避开林线岩脊，不直切主峰"},
+        {"id":"SITE_B05","name":"赤峡天然桥","road":"Canyon_Rim_Loop","type":"rock_bridge","center":[-4700,-3900],"widthMeters":18,"lengthMeters":55,"assetKey":"SM_Rock_Arch_Large","notes":"峡谷环核心构图"},
+        {"id":"SITE_B06","name":"灰烬栈桥","road":"Ashland_Scenic","type":"trestle","center":[-5050,-4100],"widthMeters":5,"lengthMeters":70,"assetKey":"SM_Road_Trestle_20m","notes":"跨越火山冲沟"},
+        {"id":"SITE_B07","name":"湿地短桥","road":"Lake_Wetland_Link","type":"boardwalk","center":[-5050,3000],"widthMeters":4,"lengthMeters":40,"assetKey":"SM_Road_Boardwalk_8m","notes":"泥炭地与浅水分汊"},
+        {"id":"SITE_B08","name":"东岸瀑布栈桥","road":"Lake_East_Cliff","type":"trestle","center":[-4750,7250],"widthMeters":3,"lengthMeters":36,"assetKey":"SM_Road_Trestle_20m","notes":"出水口旁的断崖过渡"}
+    ]
+    # 山地道路的静态土方处置表。这里不包含运行时逻辑，只为 UE spline
+    # 搭建提供“保留、切坡、隧道、栈桥、挡墙”的明确区段边界。
+    cfg["roadEarthwork"] = [
+        {"id":"EARTH_RNW_01","road":"Royal_Northwest","start":[3150,-2035],"end":[3300,-2200],"method":"short_tunnel_retaining","constructionClass":"main_pass","maxCutMeters":36,"assetKeys":["SM_Road_Tunnel_Mouth","SM_RetainingWall_Short"],"notes":"黑松营地前岩脊，主路不继续压低路基；洞口两侧用短挡墙收口"},
+        {"id":"EARTH_ALP_01","road":"Alpine_Pass","start":[4150,-3450],"end":[4550,-4200],"method":"switchback_tunnel","constructionClass":"mountain_trail","maxCutMeters":211,"assetKeys":["SM_Road_Tunnel_Mouth","SM_RetainingWall_Short","SM_RetainingWall_Long"],"notes":"沿等高线增加回头弯；风啸垭口保留80m短隧，禁止直切主峰"},
+        {"id":"EARTH_ASH_01","road":"Ashland_Scenic","start":[-4250,-2750],"end":[-6400,-5750],"method":"volcanic_switchback_tunnel","constructionClass":"scenic_secondary","maxCutMeters":322,"assetKeys":["SM_Road_Tunnel_Mouth","SM_Road_Trestle_20m","SM_RetainingWall_Long","SM_Volcanic_Ash_Bank"],"notes":"火山锥体采用三段盘山路、局部短隧和冲沟栈桥；不得用单一长填方跨越火山坡"},
+        {"id":"EARTH_CANYON_01","road":"Canyon_Rim_Loop","start":[-5000,-3000],"end":[-3900,-2200],"method":"lower_contour_switchback","constructionClass":"canyon_trail","maxCutMeters":375,"assetKeys":["SM_Road_Trestle_20m","SM_RetainingWall_Long","SM_RedRock_LayeredWall"],"notes":"回环返程改走低位等高线并分段下切；赤峡天然桥只承担核心观景跨越，不承担整段高差"}
+    ]
+    cfg["tertiaryDrainage"] = [
+        {"id":"DRAIN_C01","name":"王城北灌渠","role":"irrigation","widthMeters":8,"depthMeters":1.2,"waypoints":[[3000,-1500],[2600,-800],[2100,0],[1550,800]]},
+        {"id":"DRAIN_C02","name":"南门田间渠","role":"farm_ditch","widthMeters":4,"depthMeters":0.8,"waypoints":[[1550,800],[1000,1200],[500,1450],[0,1600]]},
+        {"id":"DRAIN_NW01","name":"霜牙雪融沟","role":"snowmelt","widthMeters":12,"depthMeters":2.5,"waypoints":[[5600,-4700],[5200,-4300],[4700,-3600]]},
+        {"id":"DRAIN_NW02","name":"主峰冰斗沟","role":"avalanche_chute","widthMeters":16,"depthMeters":3.0,"waypoints":[[6200,-5600],[5800,-5200],[5200,-4700]]},
+        {"id":"DRAIN_NE01","name":"翠河草甸支溪","role":"meadow_creek","widthMeters":8,"depthMeters":1.6,"waypoints":[[4800,5000],[4300,4700],[3900,4300],[3500,3600]]},
+        {"id":"DRAIN_NE02","name":"冠林林间溪","role":"rainforest_creek","widthMeters":6,"depthMeters":1.4,"waypoints":[[6500,6500],[6000,6000],[5600,5400]]},
+        {"id":"DRAIN_SW01","name":"赤峡干涸冲沟","role":"dry_wash","widthMeters":10,"depthMeters":2.0,"waypoints":[[-5000,-3000],[-4700,-3500],[-4300,-3900]]},
+        {"id":"DRAIN_SW02","name":"火山雨洪沟","role":"seasonal_wash","widthMeters":14,"depthMeters":2.5,"waypoints":[[-6000,-5200],[-5600,-5000],[-5200,-4700]]},
+        {"id":"DRAIN_SE01","name":"北岸三角洲汊流","role":"lake_delta","widthMeters":14,"depthMeters":1.8,"waypoints":[[-3900,3500],[-4300,4000],[-4700,4450],[-4800,4800]]},
+        {"id":"DRAIN_SE02","name":"芦苇湿地水道","role":"marsh_channel","widthMeters":10,"depthMeters":1.5,"waypoints":[[-6100,3900],[-5900,4400],[-5700,4800]]},
+        {"id":"DRAIN_SE03","name":"湖东溢流浅槽","role":"outlet_channel","widthMeters":16,"depthMeters":2.2,"waypoints":[[-5000,6500],[-4930,6900],[-4750,7250]]}
+    ]
+    cfg["terrainTransitionBands"] = [
+        {"id":"TRANS_C_NW","name":"农田到黑松林带","from":"B01","to":"B06","widthMeters":520,"spine":[[2200,-1200],[3000,-1900],[3900,-3000]],"notes":"林指沿河谷向中央延伸"},
+        {"id":"TRANS_C_NE","name":"农田到翠河草甸带","from":"B01","to":"B02","widthMeters":420,"spine":[[1800,1200],[3000,2500],[4300,3300]],"notes":"水渠和风车岭形成过渡"},
+        {"id":"TRANS_C_SW","name":"草原到红岩台地带","from":"B11","to":"B16","widthMeters":480,"spine":[[-1800,-1200],[-3000,-2050],[-4300,-2800]],"notes":"干草与碎石坡先于红岩出现"},
+        {"id":"TRANS_C_SE","name":"农田到湖岸湿地带","from":"B01","to":"B04","widthMeters":460,"spine":[[-1800,1500],[-2600,2500],[-2900,3000]],"notes":"湿草、柳树和浅排水沟渐进增加"},
+        {"id":"TRANS_NW_TREELINE","name":"黑松林线到永冻苔原带","from":"B06","to":"B15","widthMeters":360,"spine":[[4300,-3500],[4700,-4100],[5200,-4600]],"notes":"短云杉和碎石坡形成带状林线"},
+        {"id":"TRANS_NE_RAINFOREST","name":"草甸到雨林林指带","from":"B02","to":"B07","widthMeters":520,"spine":[[4800,4300],[5600,5000],[6200,5700]],"notes":"雨林沿沟谷进入丘陵"},
+        {"id":"TRANS_SW_VOLCANIC","name":"红岩到火山碎屑带","from":"B16","to":"B14","widthMeters":420,"spine":[[-4800,-3600],[-5600,-4700],[-6200,-5600]],"notes":"红岩层理逐步转为黑色火山砾"},
+        {"id":"TRANS_SE_MARSH","name":"湖岸到幽瘴沼泽带","from":"B08","to":"B10","widthMeters":520,"spine":[[-5700,4300],[-6200,3900],[-6500,3500]],"notes":"芦苇、泥炭岛和黑水沟形成湿地边缘"}
+    ]
+    cfg["terrainGuidance"] = {
+        "resolution": 2048,
+        "files": ["T_Slope_2K.png","T_Curvature_2K.png","T_Roughness_2K.png","T_Buildable_2K.png","T_Floodplain_2K.png","T_Geology_2K.png"],
+        "slopeBuildableMaxDeg": 12,
+        "slopeRoadMaxDeg": 18,
+        "shoreBufferMeters": 24,
+        "riverBufferMeters": 36,
+        "notes": "静态地形建设约束图，不替代高度、湿度和温度控制图。"
     }
     cfg["climateV2"] = {"temperatureMinC":-24,"temperatureMaxC":38,"seaLevelBaseC":21.5,"northCoolingC":7.0,"eastWarmingC":1.5,"lapseRateCPerMeter":-0.0062,"moistureEastGain":0.18,"moistureSouthGain":0.10,"riverMoistureGain":0.30,"lakeMoistureGain":0.34}
     cfg["roads"] = [

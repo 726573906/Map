@@ -1,0 +1,9 @@
+﻿SiteID,Name,RoadID,Type,CenterX_m,CenterY_m,Width_m,Length_m,AssetKey,Notes
+SITE_B01,西王桥,Greenbelt_Loop,bridge,700.0,-1350.0,32.0,32.0,SM_Road_Bridge_Stone_32m,主河稳定河段跨越
+SITE_B02,北部灌渠桥,Greenbelt_Loop,bridge,1900.0,300.0,24.0,24.0,SM_Road_Bridge_Wood_24m,农田支渠与绿环交叉
+SITE_B03,镜湖旧桥,Alpine_Pass,bridge,3650.0,-2700.0,24.0,24.0,SM_Road_Bridge_Wood_24m,黑松营地到镜湖的河谷桥
+SITE_B04,风啸垭口短隧,Alpine_Pass,tunnel,4550.0,-4200.0,4.0,80.0,SM_Road_Tunnel_Mouth,避开林线岩脊，不直切主峰
+SITE_B05,赤峡天然桥,Canyon_Rim_Loop,rock_bridge,-4700.0,-3900.0,18.0,55.0,SM_Rock_Arch_Large,峡谷环核心构图
+SITE_B06,灰烬栈桥,Ashland_Scenic,trestle,-5050.0,-4100.0,5.0,70.0,SM_Road_Trestle_20m,跨越火山冲沟
+SITE_B07,湿地短桥,Lake_Wetland_Link,boardwalk,-5050.0,3000.0,4.0,40.0,SM_Road_Boardwalk_8m,泥炭地与浅水分汊
+SITE_B08,东岸瀑布栈桥,Lake_East_Cliff,trestle,-4750.0,7250.0,3.0,36.0,SM_Road_Trestle_20m,出水口旁的断崖过渡

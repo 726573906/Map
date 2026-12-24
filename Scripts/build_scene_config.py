@@ -119,10 +119,25 @@ def build():
     config = {
         "version": 3, "title": "OpenWorld v3 static scene construction config", "assetRegistry": "Config/ue_asset_manifest.json",
         "assetResolutionOrder": ["uePath", "suggestedPath", "placeholderPath"],
-        "dataSources": {"terrain":"Config/terrain_config.json", "roads":"Data/road_paths.csv", "water":"Data/water_splines.csv", "staticPois":"Data/static_poi_layout.csv", "pcg":"Data/pcg_biome_params.csv"},
+        "dataSources": {
+            "terrain":"Config/terrain_config.json", "roads":"Data/road_paths.csv", "water":"Data/water_splines.csv",
+            "staticPois":"Data/static_poi_layout.csv", "terrainGates":"Data/terrain_gates.csv", "bridgeTunnelSites":"Data/bridge_tunnel_sites.csv",
+            "settlementTerraces":"Data/settlement_terraces.csv", "tertiaryDrainage":"Data/tertiary_drainage.csv",
+            "transitionBands":"Data/terrain_transition_bands.csv", "roadEarthwork":"Data/road_earthwork_overrides.csv", "pcg":"Data/pcg_biome_params.csv"
+        },
         "roads": {"profiles": road_profiles, "global": {"rvtBlend": True, "nanite": True, "collision":"BlockAll", "navmesh":True, "cutFillWarningMeters":8}},
         "vegetation": {"profiles": vegetation, "global": {"transitionGraphKey":"PCG_Sub_Transition_Blend", "exclusionGraphKey":"PCG_Road_Exclusion", "useHISM":True, "alignLandscapeComponent":True}},
         "settlements": settlements,
+        "terrainGuidance": terrain.get("terrainGuidance", {}),
+        "terrainConstruction": {
+            "gates": terrain.get("terrainGates", []),
+            "bridgeTunnelSites": terrain.get("bridgeTunnelSites", []),
+            "roadEarthwork": terrain.get("roadEarthwork", []),
+            "tertiaryDrainage": terrain.get("tertiaryDrainage", []),
+            "transitionBands": terrain.get("terrainTransitionBands", []),
+            "settlementTerraces": terrain.get("terrainFeaturesV2", {}).get("settlementTerraces", []),
+            "notes": "静态地形建设约束与几何设计数据；不包含运行时行为。",
+        },
         "staticDesign": {
             "landmarks": terrain.get("staticPois", []),
             "regionalDesignDocuments": {

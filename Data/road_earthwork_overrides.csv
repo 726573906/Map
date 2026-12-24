@@ -1,0 +1,5 @@
+﻿OverrideID,RoadID,StartX_m,StartY_m,EndX_m,EndY_m,Method,ConstructionClass,MaxCut_m,AssetKeys,Notes
+EARTH_RNW_01,Royal_Northwest,3150.0,-2035.0,3300.0,-2200.0,short_tunnel_retaining,main_pass,36.0,SM_Road_Tunnel_Mouth|SM_RetainingWall_Short,黑松营地前岩脊，主路不继续压低路基；洞口两侧用短挡墙收口
+EARTH_ALP_01,Alpine_Pass,4150.0,-3450.0,4550.0,-4200.0,switchback_tunnel,mountain_trail,211.0,SM_Road_Tunnel_Mouth|SM_RetainingWall_Short|SM_RetainingWall_Long,沿等高线增加回头弯；风啸垭口保留80m短隧，禁止直切主峰
+EARTH_ASH_01,Ashland_Scenic,-4250.0,-2750.0,-6400.0,-5750.0,volcanic_switchback_tunnel,scenic_secondary,322.0,SM_Road_Tunnel_Mouth|SM_Road_Trestle_20m|SM_RetainingWall_Long|SM_Volcanic_Ash_Bank,火山锥体采用三段盘山路、局部短隧和冲沟栈桥；不得用单一长填方跨越火山坡
+EARTH_CANYON_01,Canyon_Rim_Loop,-5000.0,-3000.0,-3900.0,-2200.0,lower_contour_switchback,canyon_trail,375.0,SM_Road_Trestle_20m|SM_RetainingWall_Long|SM_RedRock_LayeredWall,回环返程改走低位等高线并分段下切；赤峡天然桥只承担核心观景跨越，不承担整段高差
