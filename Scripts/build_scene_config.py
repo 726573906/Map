@@ -123,7 +123,7 @@ def build():
             "terrain":"Config/terrain_config.json", "roads":"Data/road_paths.csv", "water":"Data/water_splines.csv",
             "staticPois":"Data/static_poi_layout.csv", "terrainGates":"Data/terrain_gates.csv", "bridgeTunnelSites":"Data/bridge_tunnel_sites.csv",
             "settlementTerraces":"Data/settlement_terraces.csv", "tertiaryDrainage":"Data/tertiary_drainage.csv",
-            "transitionBands":"Data/terrain_transition_bands.csv", "roadEarthwork":"Data/road_earthwork_overrides.csv", "pcg":"Data/pcg_biome_params.csv"
+            "transitionBands":"Data/terrain_transition_bands.csv", "roadEarthwork":"Data/road_earthwork_overrides.csv", "lakeShorelines":"Data/lake_shoreline_splines.csv", "islandShorelines":"Data/island_shoreline_splines.csv", "waterDepthProfiles":"Data/water_depth_profiles.csv", "pcg":"Data/pcg_biome_params.csv"
         },
         "roads": {"profiles": road_profiles, "global": {"rvtBlend": True, "nanite": True, "collision":"BlockAll", "navmesh":True, "cutFillWarningMeters":8}},
         "vegetation": {"profiles": vegetation, "global": {"transitionGraphKey":"PCG_Sub_Transition_Blend", "exclusionGraphKey":"PCG_Road_Exclusion", "useHISM":True, "alignLandscapeComponent":True}},
@@ -133,6 +133,7 @@ def build():
             "gates": terrain.get("terrainGates", []),
             "bridgeTunnelSites": terrain.get("bridgeTunnelSites", []),
             "roadEarthwork": terrain.get("roadEarthwork", []),
+            "waterGeometry": terrain.get("shorelineDesign", {}),
             "tertiaryDrainage": terrain.get("tertiaryDrainage", []),
             "transitionBands": terrain.get("terrainTransitionBands", []),
             "settlementTerraces": terrain.get("terrainFeaturesV2", {}).get("settlementTerraces", []),

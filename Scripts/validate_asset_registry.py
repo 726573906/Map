@@ -56,6 +56,9 @@ check(len(scene["settlements"]) == 9, "城镇聚落配置", f"{len(scene['settle
 check(len(scene.get("terrainConstruction", {}).get("gates", [])) >= 8, "地形通行门", f"{len(scene.get('terrainConstruction', {}).get('gates', []))} gates")
 check(len(scene.get("terrainConstruction", {}).get("settlementTerraces", [])) == 9, "聚落建设台地", f"{len(scene.get('terrainConstruction', {}).get('settlementTerraces', []))}/9 terraces")
 check(len(scene.get("terrainConstruction", {}).get("roadEarthwork", [])) == 4, "道路土方处置", f"{len(scene.get('terrainConstruction', {}).get('roadEarthwork', []))}/4 mountain segments")
+check(len(scene.get("terrainConstruction", {}).get("waterGeometry", {}).get("waterBoundaries", [])) == 3, "湖泊闭合岸线", "3/3 water boundaries")
+check(len(scene.get("terrainConstruction", {}).get("waterGeometry", {}).get("islandBoundaries", [])) == 13, "岛屿闭合岸线", "13/13 island boundaries")
+check(len(scene.get("terrainConstruction", {}).get("waterGeometry", {}).get("depthProfiles", [])) == 3, "水深断面", "3/3 profiles")
 in_bounds = all(abs(v) <= 8192 for t in scene["settlements"].values() for v in t["center"])
 check(in_bounds, "聚落坐标", "all centers inside world bounds")
 

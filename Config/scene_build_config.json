@@ -18,6 +18,9 @@
     "tertiaryDrainage": "Data/tertiary_drainage.csv",
     "transitionBands": "Data/terrain_transition_bands.csv",
     "roadEarthwork": "Data/road_earthwork_overrides.csv",
+    "lakeShorelines": "Data/lake_shoreline_splines.csv",
+    "islandShorelines": "Data/island_shoreline_splines.csv",
+    "waterDepthProfiles": "Data/water_depth_profiles.csv",
     "pcg": "Data/pcg_biome_params.csv"
   },
   "roads": {
@@ -1389,6 +1392,2965 @@
         "notes": "回环返程改走低位等高线并分段下切；赤峡天然桥只承担核心观景跨越，不承担整段高差"
       }
     ],
+    "waterGeometry": {
+      "version": 1,
+      "waterBoundaries": [
+        {
+          "waterId": "千岛湖",
+          "waterName": "千岛湖",
+          "closed": true,
+          "shoreBufferMeters": 24,
+          "points": [
+            {
+              "seq": 0,
+              "x": -2596.7,
+              "y": 5214.64,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 1,
+              "x": -2586.91,
+              "y": 5431.65,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 2,
+              "x": -2607.39,
+              "y": 5650.0,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 3,
+              "x": -2663.85,
+              "y": 5864.09,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 4,
+              "x": -2758.78,
+              "y": 6067.24,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 5,
+              "x": -2890.78,
+              "y": 6253.14,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 6,
+              "x": -3054.75,
+              "y": 6417.2,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 7,
+              "x": -3243.11,
+              "y": 6557.52,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 8,
+              "x": -3447.49,
+              "y": 6675.1,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 9,
+              "x": -3660.55,
+              "y": 6773.18,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 10,
+              "x": -3877.26,
+              "y": 6856.09,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 11,
+              "x": -4095.39,
+              "y": 6927.66,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 12,
+              "x": -4315.14,
+              "y": 6990.03,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 13,
+              "x": -4538.03,
+              "y": 7042.93,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 14,
+              "x": -4765.62,
+              "y": 7083.81,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 15,
+              "x": -4998.33,
+              "y": 7108.66,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 16,
+              "x": -5234.89,
+              "y": 7113.26,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 17,
+              "x": -5472.46,
+              "y": 7094.45,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 18,
+              "x": -5707.36,
+              "y": 7050.95,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 19,
+              "x": -5936.02,
+              "y": 6983.62,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 20,
+              "x": -6155.88,
+              "y": 6894.94,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 21,
+              "x": -6365.68,
+              "y": 6788.11,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 22,
+              "x": -6565.2,
+              "y": 6665.99,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 23,
+              "x": -6754.45,
+              "y": 6530.28,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 24,
+              "x": -6932.63,
+              "y": 6381.34,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 25,
+              "x": -7097.29,
+              "y": 6218.54,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 26,
+              "x": -7244.0,
+              "y": 6041.12,
+              "shoreType": "harbor_cove"
+            },
+            {
+              "seq": 27,
+              "x": -7366.91,
+              "y": 5849.22,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 28,
+              "x": -7459.86,
+              "y": 5644.63,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 29,
+              "x": -7517.95,
+              "y": 5431.02,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 30,
+              "x": -7538.94,
+              "y": 5213.44,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 31,
+              "x": -7524.07,
+              "y": 4997.4,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 32,
+              "x": -7478.06,
+              "y": 4787.57,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 33,
+              "x": -7408.02,
+              "y": 4586.77,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 34,
+              "x": -7321.84,
+              "y": 4395.44,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 35,
+              "x": -7226.22,
+              "y": 4211.94,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 36,
+              "x": -7125.14,
+              "y": 4033.41,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 37,
+              "x": -7019.08,
+              "y": 3857.21,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 38,
+              "x": -6905.24,
+              "y": 3682.25,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 39,
+              "x": -6778.69,
+              "y": 3509.89,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 40,
+              "x": -6634.12,
+              "y": 3344.13,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 41,
+              "x": -6467.55,
+              "y": 3190.96,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 42,
+              "x": -6277.58,
+              "y": 3057.11,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 43,
+              "x": -6065.93,
+              "y": 2948.52,
+              "shoreType": "wetland_mudflat"
+            },
+            {
+              "seq": 44,
+              "x": -5836.91,
+              "y": 2869.04,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 45,
+              "x": -5596.38,
+              "y": 2819.77,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 46,
+              "x": -5350.35,
+              "y": 2799.16,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 47,
+              "x": -5103.82,
+              "y": 2803.79,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 48,
+              "x": -4860.12,
+              "y": 2829.63,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 49,
+              "x": -4621.04,
+              "y": 2873.3,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 50,
+              "x": -4387.48,
+              "y": 2932.94,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 51,
+              "x": -4160.41,
+              "y": 3008.4,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 52,
+              "x": -3941.63,
+              "y": 3100.8,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 53,
+              "x": -3734.11,
+              "y": 3211.6,
+              "shoreType": "outlet_rock"
+            },
+            {
+              "seq": 54,
+              "x": -3541.65,
+              "y": 3341.54,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 55,
+              "x": -3368.05,
+              "y": 3489.91,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 56,
+              "x": -3215.99,
+              "y": 3654.34,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 57,
+              "x": -3086.2,
+              "y": 3831.15,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 58,
+              "x": -2977.09,
+              "y": 4016.35,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 59,
+              "x": -2885.27,
+              "y": 4206.56,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 60,
+              "x": -2806.66,
+              "y": 4399.91,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 61,
+              "x": -2738.0,
+              "y": 4596.22,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 62,
+              "x": -2678.26,
+              "y": 4796.61,
+              "shoreType": "cliff_rock"
+            },
+            {
+              "seq": 63,
+              "x": -2629.49,
+              "y": 5002.54,
+              "shoreType": "cliff_rock"
+            }
+          ],
+          "notes": "闭合岸线；进入 UE 后直接转换为 WaterBody/约束 Landscape spline。"
+        },
+        {
+          "waterId": "黑松镜湖",
+          "waterName": "黑松镜湖",
+          "closed": true,
+          "shoreBufferMeters": 16,
+          "points": [
+            {
+              "seq": 0,
+              "x": 4204.08,
+              "y": -3214.63,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 1,
+              "x": 4212.47,
+              "y": -3177.39,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 2,
+              "x": 4211.63,
+              "y": -3138.46,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 3,
+              "x": 4200.38,
+              "y": -3099.58,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 4,
+              "x": 4179.3,
+              "y": -3062.7,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 5,
+              "x": 4150.48,
+              "y": -3029.2,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 6,
+              "x": 4116.43,
+              "y": -2999.47,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 7,
+              "x": 4078.93,
+              "y": -2973.25,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 8,
+              "x": 4038.6,
+              "y": -2950.33,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 9,
+              "x": 3995.42,
+              "y": -2931.2,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 10,
+              "x": 3949.54,
+              "y": -2916.95,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 11,
+              "x": 3901.84,
+              "y": -2908.73,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 12,
+              "x": 3853.8,
+              "y": -2907.05,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 13,
+              "x": 3806.82,
+              "y": -2911.62,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 14,
+              "x": 3761.86,
+              "y": -2921.73,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 15,
+              "x": 3719.59,
+              "y": -2936.92,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 16,
+              "x": 3681.01,
+              "y": -2957.23,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 17,
+              "x": 3647.8,
+              "y": -2982.89,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 18,
+              "x": 3622.02,
+              "y": -3013.7,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 19,
+              "x": 3605.24,
+              "y": -3048.56,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 20,
+              "x": 3597.63,
+              "y": -3085.73,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 21,
+              "x": 3597.88,
+              "y": -3123.52,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 22,
+              "x": 3604.03,
+              "y": -3160.96,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 23,
+              "x": 3614.72,
+              "y": -3197.88,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 24,
+              "x": 3630.01,
+              "y": -3234.39,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 25,
+              "x": 3651.09,
+              "y": -3270.04,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 26,
+              "x": 3679.23,
+              "y": -3303.55,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 27,
+              "x": 3714.68,
+              "y": -3333.06,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 28,
+              "x": 3756.29,
+              "y": -3357.03,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 29,
+              "x": 3801.98,
+              "y": -3374.76,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 30,
+              "x": 3849.74,
+              "y": -3386.46,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 31,
+              "x": 3898.15,
+              "y": -3392.63,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 32,
+              "x": 3946.29,
+              "y": -3393.42,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 33,
+              "x": 3993.22,
+              "y": -3388.48,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 34,
+              "x": 4037.58,
+              "y": -3377.34,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 35,
+              "x": 4077.85,
+              "y": -3360.06,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 36,
+              "x": 4112.98,
+              "y": -3337.49,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 37,
+              "x": 4142.84,
+              "y": -3310.9,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 38,
+              "x": 4167.95,
+              "y": -3281.38,
+              "shoreType": "granite_shore"
+            },
+            {
+              "seq": 39,
+              "x": 4188.61,
+              "y": -3249.32,
+              "shoreType": "granite_shore"
+            }
+          ],
+          "notes": "闭合岸线；进入 UE 后直接转换为 WaterBody/约束 Landscape spline。"
+        },
+        {
+          "waterId": "火山口湖",
+          "waterName": "火山口湖",
+          "closed": true,
+          "shoreBufferMeters": 16,
+          "points": [
+            {
+              "seq": 0,
+              "x": -6142.83,
+              "y": -6049.8,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 1,
+              "x": -6150.98,
+              "y": -5999.83,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 2,
+              "x": -6169.12,
+              "y": -5951.93,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 3,
+              "x": -6197.46,
+              "y": -5908.25,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 4,
+              "x": -6234.8,
+              "y": -5870.64,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 5,
+              "x": -6278.95,
+              "y": -5839.96,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 6,
+              "x": -6327.63,
+              "y": -5816.08,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 7,
+              "x": -6379.26,
+              "y": -5798.47,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 8,
+              "x": -6433.01,
+              "y": -5786.96,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 9,
+              "x": -6488.32,
+              "y": -5782.05,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 10,
+              "x": -6544.32,
+              "y": -5784.65,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 11,
+              "x": -6599.57,
+              "y": -5795.43,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 12,
+              "x": -6652.42,
+              "y": -5814.29,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 13,
+              "x": -6701.5,
+              "y": -5840.43,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 14,
+              "x": -6745.91,
+              "y": -5872.77,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 15,
+              "x": -6784.92,
+              "y": -5910.46,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 16,
+              "x": -6817.5,
+              "y": -5952.92,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 17,
+              "x": -6842.12,
+              "y": -5999.53,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 18,
+              "x": -6857.13,
+              "y": -6049.11,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 19,
+              "x": -6861.6,
+              "y": -6099.91,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 20,
+              "x": -6855.83,
+              "y": -6150.01,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 21,
+              "x": -6841.26,
+              "y": -6197.94,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 22,
+              "x": -6819.7,
+              "y": -6243.07,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 23,
+              "x": -6792.31,
+              "y": -6285.26,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 24,
+              "x": -6759.27,
+              "y": -6324.23,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 25,
+              "x": -6720.13,
+              "y": -6358.96,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 26,
+              "x": -6674.66,
+              "y": -6387.71,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 27,
+              "x": -6623.59,
+              "y": -6408.66,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 28,
+              "x": -6568.63,
+              "y": -6420.68,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 29,
+              "x": -6511.89,
+              "y": -6423.7,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 30,
+              "x": -6455.25,
+              "y": -6418.42,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 31,
+              "x": -6400.06,
+              "y": -6405.72,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 32,
+              "x": -6347.38,
+              "y": -6386.08,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 33,
+              "x": -6298.45,
+              "y": -6359.64,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 34,
+              "x": -6254.76,
+              "y": -6326.61,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 35,
+              "x": -6217.78,
+              "y": -6287.75,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 36,
+              "x": -6188.33,
+              "y": -6244.38,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 37,
+              "x": -6166.4,
+              "y": -6197.97,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 38,
+              "x": -6151.51,
+              "y": -6149.66,
+              "shoreType": "basalt_rock"
+            },
+            {
+              "seq": 39,
+              "x": -6143.45,
+              "y": -6100.09,
+              "shoreType": "basalt_rock"
+            }
+          ],
+          "notes": "闭合岸线；进入 UE 后直接转换为 WaterBody/约束 Landscape spline。"
+        }
+      ],
+      "islandBoundaries": [
+        {
+          "lakeId": "千岛湖",
+          "islandId": "王冠岛",
+          "islandName": "王冠岛",
+          "closed": true,
+          "shoreBufferMeters": 2.5,
+          "heightMeters": 24,
+          "biomeId": "B04",
+          "points": [
+            {
+              "seq": 0,
+              "x": -4414.83,
+              "y": 5106.36,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 1,
+              "x": -4420.75,
+              "y": 5164.19,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 2,
+              "x": -4459.82,
+              "y": 5211.05,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 3,
+              "x": -4522.25,
+              "y": 5237.17,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 4,
+              "x": -4588.96,
+              "y": 5248.96,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 5,
+              "x": -4654.81,
+              "y": 5254.91,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 6,
+              "x": -4722.74,
+              "y": 5251.08,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 7,
+              "x": -4788.84,
+              "y": 5231.07,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 8,
+              "x": -4848.01,
+              "y": 5198.19,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 9,
+              "x": -4901.48,
+              "y": 5157.43,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 10,
+              "x": -4944.49,
+              "y": 5107.1,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 11,
+              "x": -4960.57,
+              "y": 5048.88,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 12,
+              "x": -4943.03,
+              "y": 4994.09,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 13,
+              "x": -4908.35,
+              "y": 4949.42,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 14,
+              "x": -4873.59,
+              "y": 4908.4,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 15,
+              "x": -4834.0,
+              "y": 4867.28,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 16,
+              "x": -4777.44,
+              "y": 4837.04,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 17,
+              "x": -4707.17,
+              "y": 4829.03,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 18,
+              "x": -4635.42,
+              "y": 4840.26,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 19,
+              "x": -4567.78,
+              "y": 4863.3,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 20,
+              "x": -4508.28,
+              "y": 4898.54,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 21,
+              "x": -4466.24,
+              "y": 4946.32,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 22,
+              "x": -4443.39,
+              "y": 4998.92,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 23,
+              "x": -4427.76,
+              "y": 5051.0,
+              "shoreType": "shallow_gravel"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "北门岛",
+          "islandName": "北门岛",
+          "closed": true,
+          "shoreBufferMeters": 2.0,
+          "heightMeters": 16,
+          "biomeId": "B04",
+          "points": [
+            {
+              "seq": 0,
+              "x": -4980.37,
+              "y": 5728.64,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 1,
+              "x": -4961.29,
+              "y": 5770.19,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 2,
+              "x": -4971.26,
+              "y": 5818.0,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 3,
+              "x": -5006.98,
+              "y": 5861.44,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 4,
+              "x": -5051.69,
+              "y": 5896.95,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 5,
+              "x": -5098.13,
+              "y": 5928.16,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 6,
+              "x": -5150.09,
+              "y": 5953.62,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 7,
+              "x": -5207.25,
+              "y": 5967.37,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 8,
+              "x": -5264.5,
+              "y": 5969.57,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 9,
+              "x": -5320.73,
+              "y": 5964.08,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 10,
+              "x": -5373.06,
+              "y": 5947.8,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 11,
+              "x": -5408.63,
+              "y": 5915.08,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 12,
+              "x": -5417.86,
+              "y": 5870.79,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 13,
+              "x": -5410.26,
+              "y": 5826.26,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 14,
+              "x": -5401.12,
+              "y": 5784.18,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 15,
+              "x": -5388.43,
+              "y": 5740.02,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 16,
+              "x": -5358.75,
+              "y": 5696.23,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 17,
+              "x": -5309.86,
+              "y": 5661.79,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 18,
+              "x": -5252.06,
+              "y": 5639.77,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 19,
+              "x": -5192.52,
+              "y": 5627.43,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 20,
+              "x": -5134.07,
+              "y": 5626.69,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 21,
+              "x": -5083.49,
+              "y": 5641.64,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 22,
+              "x": -5045.18,
+              "y": 5667.78,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 23,
+              "x": -5012.44,
+              "y": 5696.54,
+              "shoreType": "shallow_gravel"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "芦洲岛",
+          "islandName": "芦洲岛",
+          "closed": true,
+          "shoreBufferMeters": 1.4,
+          "heightMeters": 9,
+          "biomeId": "B10",
+          "points": [
+            {
+              "seq": 0,
+              "x": -5397.31,
+              "y": 6334.77,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 1,
+              "x": -5411.62,
+              "y": 6385.64,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 2,
+              "x": -5463.26,
+              "y": 6416.08,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 3,
+              "x": -5539.57,
+              "y": 6420.26,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 4,
+              "x": -5619.04,
+              "y": 6410.04,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 5,
+              "x": -5696.75,
+              "y": 6394.76,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 6,
+              "x": -5775.65,
+              "y": 6369.92,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 7,
+              "x": -5850.34,
+              "y": 6330.88,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 8,
+              "x": -5915.28,
+              "y": 6282.3,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 9,
+              "x": -5972.57,
+              "y": 6228.32,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 10,
+              "x": -6016.4,
+              "y": 6168.91,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 11,
+              "x": -6027.75,
+              "y": 6110.77,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 12,
+              "x": -6000.25,
+              "y": 6066.32,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 13,
+              "x": -5954.01,
+              "y": 6036.49,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 14,
+              "x": -5908.14,
+              "y": 6010.02,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 15,
+              "x": -5856.62,
+              "y": 5984.97,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 16,
+              "x": -5786.66,
+              "y": 5975.18,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 17,
+              "x": -5703.51,
+              "y": 5989.97,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 18,
+              "x": -5621.09,
+              "y": 6022.77,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 19,
+              "x": -5544.99,
+              "y": 6065.05,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 20,
+              "x": -5479.96,
+              "y": 6115.88,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 21,
+              "x": -5436.94,
+              "y": 6172.67,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 22,
+              "x": -5416.95,
+              "y": 6227.82,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 23,
+              "x": -5405.35,
+              "y": 6280.22,
+              "shoreType": "reed_mudflat"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "长沙洲",
+          "islandName": "长沙洲",
+          "closed": true,
+          "shoreBufferMeters": 1.5,
+          "heightMeters": 8,
+          "biomeId": "B10",
+          "points": [
+            {
+              "seq": 0,
+              "x": -3872.17,
+              "y": 5846.9,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 1,
+              "x": -3858.7,
+              "y": 5879.75,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 2,
+              "x": -3893.91,
+              "y": 5917.13,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 3,
+              "x": -3968.26,
+              "y": 5950.74,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 4,
+              "x": -4053.69,
+              "y": 5978.01,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 5,
+              "x": -4140.11,
+              "y": 6001.88,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 6,
+              "x": -4232.97,
+              "y": 6021.18,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 7,
+              "x": -4329.36,
+              "y": 6031.21,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 8,
+              "x": -4421.19,
+              "y": 6032.18,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 9,
+              "x": -4508.29,
+              "y": 6027.14,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 10,
+              "x": -4584.83,
+              "y": 6013.68,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 11,
+              "x": -4628.06,
+              "y": 5987.54,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 12,
+              "x": -4624.78,
+              "y": 5952.67,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 13,
+              "x": -4594.66,
+              "y": 5917.84,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 14,
+              "x": -4563.08,
+              "y": 5884.94,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 15,
+              "x": -4525.04,
+              "y": 5850.47,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 16,
+              "x": -4460.12,
+              "y": 5816.5,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 17,
+              "x": -4368.51,
+              "y": 5790.13,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 18,
+              "x": -4267.76,
+              "y": 5773.61,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 19,
+              "x": -4168.18,
+              "y": 5764.71,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 20,
+              "x": -4075.02,
+              "y": 5764.9,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 21,
+              "x": -4000.72,
+              "y": 5777.29,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 22,
+              "x": -3950.46,
+              "y": 5798.3,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 23,
+              "x": -3910.11,
+              "y": 5821.3,
+              "shoreType": "reed_mudflat"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "东岸瞭望岛",
+          "islandName": "东岸瞭望岛",
+          "closed": true,
+          "shoreBufferMeters": 2.4,
+          "heightMeters": 20,
+          "biomeId": "B04",
+          "points": [
+            {
+              "seq": 0,
+              "x": -3488.22,
+              "y": 5151.09,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 1,
+              "x": -3520.23,
+              "y": 5210.6,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 2,
+              "x": -3570.58,
+              "y": 5253.36,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 3,
+              "x": -3627.6,
+              "y": 5270.74,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 4,
+              "x": -3680.79,
+              "y": 5272.45,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 5,
+              "x": -3730.55,
+              "y": 5268.2,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 6,
+              "x": -3777.1,
+              "y": 5253.4,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 7,
+              "x": -3814.55,
+              "y": 5221.96,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 8,
+              "x": -3840.89,
+              "y": 5178.18,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 9,
+              "x": -3859.39,
+              "y": 5127.07,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 10,
+              "x": -3865.83,
+              "y": 5067.62,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 11,
+              "x": -3849.3,
+              "y": 5004.21,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 12,
+              "x": -3810.48,
+              "y": 4949.72,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 13,
+              "x": -3764.3,
+              "y": 4908.54,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 14,
+              "x": -3719.83,
+              "y": 4871.2,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 15,
+              "x": -3671.87,
+              "y": 4834.51,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 16,
+              "x": -3617.05,
+              "y": 4811.9,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 17,
+              "x": -3563.14,
+              "y": 4814.7,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 18,
+              "x": -3517.44,
+              "y": 4837.85,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 19,
+              "x": -3480.33,
+              "y": 4872.69,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 20,
+              "x": -3454.89,
+              "y": 4918.99,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 21,
+              "x": -3447.91,
+              "y": 4975.62,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 22,
+              "x": -3456.92,
+              "y": 5034.24,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 23,
+              "x": -3470.82,
+              "y": 5091.17,
+              "shoreType": "shallow_gravel"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "西壁岛",
+          "islandName": "西壁岛",
+          "closed": true,
+          "shoreBufferMeters": 3.0,
+          "heightMeters": 27,
+          "biomeId": "B07",
+          "points": [
+            {
+              "seq": 0,
+              "x": -6201.18,
+              "y": 4646.73,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 1,
+              "x": -6176.67,
+              "y": 4719.94,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 2,
+              "x": -6178.93,
+              "y": 4795.02,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 3,
+              "x": -6206.44,
+              "y": 4855.58,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 4,
+              "x": -6243.73,
+              "y": 4900.64,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 5,
+              "x": -6283.32,
+              "y": 4938.17,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 6,
+              "x": -6329.06,
+              "y": 4964.76,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 7,
+              "x": -6381.54,
+              "y": 4970.77,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 8,
+              "x": -6435.85,
+              "y": 4957.91,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 9,
+              "x": -6490.35,
+              "y": 4932.82,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 10,
+              "x": -6542.78,
+              "y": 4891.26,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 11,
+              "x": -6581.68,
+              "y": 4827.7,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 12,
+              "x": -6597.21,
+              "y": 4752.84,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 13,
+              "x": -6596.72,
+              "y": 4682.44,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 14,
+              "x": -6594.37,
+              "y": 4616.46,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 15,
+              "x": -6588.96,
+              "y": 4548.12,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 16,
+              "x": -6567.26,
+              "y": 4485.25,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 17,
+              "x": -6525.82,
+              "y": 4443.15,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 18,
+              "x": -6474.0,
+              "y": 4423.84,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 19,
+              "x": -6419.04,
+              "y": 4420.81,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 20,
+              "x": -6363.36,
+              "y": 4436.4,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 21,
+              "x": -6312.8,
+              "y": 4475.3,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 22,
+              "x": -6272.27,
+              "y": 4528.9,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 23,
+              "x": -6236.66,
+              "y": 4585.2,
+              "shoreType": "rainforest_rock"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "柳影岛",
+          "islandName": "柳影岛",
+          "closed": true,
+          "shoreBufferMeters": 1.6,
+          "heightMeters": 11,
+          "biomeId": "B10",
+          "points": [
+            {
+              "seq": 0,
+              "x": -4923.14,
+              "y": 3908.82,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 1,
+              "x": -4925.37,
+              "y": 3958.73,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 2,
+              "x": -4962.48,
+              "y": 3999.14,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 3,
+              "x": -5025.04,
+              "y": 4021.65,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 4,
+              "x": -5092.96,
+              "y": 4031.78,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 5,
+              "x": -5160.38,
+              "y": 4036.88,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 6,
+              "x": -5230.6,
+              "y": 4033.53,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 7,
+              "x": -5300.01,
+              "y": 4016.21,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 8,
+              "x": -5363.14,
+              "y": 3987.79,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 9,
+              "x": -5420.94,
+              "y": 3952.58,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 10,
+              "x": -5468.59,
+              "y": 3909.11,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 11,
+              "x": -5489.03,
+              "y": 3858.86,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 12,
+              "x": -5474.63,
+              "y": 3811.58,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 13,
+              "x": -5441.9,
+              "y": 3773.04,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 14,
+              "x": -5408.83,
+              "y": 3737.66,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 15,
+              "x": -5370.8,
+              "y": 3702.2,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 16,
+              "x": -5314.57,
+              "y": 3676.13,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 17,
+              "x": -5242.73,
+              "y": 3669.26,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 18,
+              "x": -5168.08,
+              "y": 3679.0,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 19,
+              "x": -5096.89,
+              "y": 3698.93,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 20,
+              "x": -5033.26,
+              "y": 3729.38,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 21,
+              "x": -4986.77,
+              "y": 3770.65,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 22,
+              "x": -4959.72,
+              "y": 3816.06,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 23,
+              "x": -4940.15,
+              "y": 3861.03,
+              "shoreType": "reed_mudflat"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "双石岛",
+          "islandName": "双石岛",
+          "closed": true,
+          "shoreBufferMeters": 1.8,
+          "heightMeters": 14,
+          "biomeId": "B04",
+          "points": [
+            {
+              "seq": 0,
+              "x": -4289.27,
+              "y": 4200.0,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 1,
+              "x": -4286.95,
+              "y": 4246.26,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 2,
+              "x": -4317.55,
+              "y": 4286.15,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 3,
+              "x": -4366.31,
+              "y": 4311.0,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 4,
+              "x": -4416.6,
+              "y": 4327.83,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 5,
+              "x": -4470.0,
+              "y": 4337.05,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 6,
+              "x": -4524.77,
+              "y": 4331.11,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 7,
+              "x": -4575.5,
+              "y": 4312.94,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 8,
+              "x": -4621.81,
+              "y": 4285.79,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 9,
+              "x": -4651.23,
+              "y": 4245.8,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 10,
+              "x": -4649.27,
+              "y": 4200.0,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 11,
+              "x": -4629.33,
+              "y": 4159.73,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 12,
+              "x": -4608.8,
+              "y": 4121.57,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 13,
+              "x": -4577.92,
+              "y": 4084.47,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 14,
+              "x": -4527.84,
+              "y": 4061.54,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 15,
+              "x": -4470.0,
+              "y": 4057.05,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 16,
+              "x": -4413.52,
+              "y": 4064.81,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 17,
+              "x": -4363.9,
+              "y": 4086.42,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 18,
+              "x": -4330.57,
+              "y": 4121.21,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 19,
+              "x": -4308.85,
+              "y": 4159.27,
+              "shoreType": "shallow_gravel"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "雨林岛",
+          "islandName": "雨林岛",
+          "closed": true,
+          "shoreBufferMeters": 2.1,
+          "heightMeters": 18,
+          "biomeId": "B07",
+          "points": [
+            {
+              "seq": 0,
+              "x": -5713.83,
+              "y": 5251.01,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 1,
+              "x": -5686.94,
+              "y": 5291.26,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 2,
+              "x": -5685.38,
+              "y": 5341.36,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 3,
+              "x": -5708.52,
+              "y": 5390.02,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 4,
+              "x": -5741.71,
+              "y": 5431.65,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 5,
+              "x": -5777.46,
+              "y": 5469.07,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 6,
+              "x": -5819.57,
+              "y": 5501.26,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 7,
+              "x": -5869.11,
+              "y": 5522.09,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 8,
+              "x": -5921.32,
+              "y": 5531.11,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 9,
+              "x": -5974.31,
+              "y": 5532.15,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 10,
+              "x": -6026.15,
+              "y": 5521.69,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 11,
+              "x": -6066.23,
+              "y": 5492.41,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 12,
+              "x": -6084.67,
+              "y": 5448.19,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 13,
+              "x": -6087.67,
+              "y": 5401.74,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 14,
+              "x": -6088.7,
+              "y": 5357.6,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 15,
+              "x": -6086.93,
+              "y": 5310.93,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 16,
+              "x": -6069.43,
+              "y": 5262.61,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 17,
+              "x": -6032.15,
+              "y": 5221.6,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 18,
+              "x": -5983.89,
+              "y": 5192.23,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 19,
+              "x": -5931.85,
+              "y": 5172.56,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 20,
+              "x": -5878.21,
+              "y": 5164.89,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 21,
+              "x": -5828.28,
+              "y": 5174.21,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 22,
+              "x": -5787.15,
+              "y": 5196.41,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 23,
+              "x": -5750.55,
+              "y": 5221.97,
+              "shoreType": "rainforest_rock"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "南灯岛",
+          "islandName": "南灯岛",
+          "closed": true,
+          "shoreBufferMeters": 1.8,
+          "heightMeters": 13,
+          "biomeId": "B04",
+          "points": [
+            {
+              "seq": 0,
+              "x": -4542.44,
+              "y": 3551.19,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 1,
+              "x": -4552.67,
+              "y": 3589.56,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 2,
+              "x": -4589.91,
+              "y": 3613.41,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 3,
+              "x": -4639.01,
+              "y": 3619.85,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 4,
+              "x": -4687.3,
+              "y": 3619.34,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 5,
+              "x": -4736.3,
+              "y": 3611.72,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 6,
+              "x": -4782.48,
+              "y": 3591.36,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 7,
+              "x": -4821.89,
+              "y": 3562.19,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 8,
+              "x": -4855.07,
+              "y": 3526.93,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 9,
+              "x": -4870.12,
+              "y": 3486.0,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 10,
+              "x": -4856.29,
+              "y": 3449.22,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 11,
+              "x": -4828.24,
+              "y": 3422.04,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 12,
+              "x": -4800.23,
+              "y": 3396.75,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 13,
+              "x": -4763.48,
+              "y": 3375.25,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 14,
+              "x": -4713.75,
+              "y": 3370.74,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 15,
+              "x": -4662.14,
+              "y": 3383.47,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 16,
+              "x": -4614.96,
+              "y": 3405.79,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 17,
+              "x": -4577.42,
+              "y": 3437.46,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 18,
+              "x": -4557.57,
+              "y": 3475.27,
+              "shoreType": "shallow_gravel"
+            },
+            {
+              "seq": 19,
+              "x": -4548.72,
+              "y": 3512.45,
+              "shoreType": "shallow_gravel"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "灰岩岛",
+          "islandName": "灰岩岛",
+          "closed": true,
+          "shoreBufferMeters": 2.6,
+          "heightMeters": 22,
+          "biomeId": "B13",
+          "points": [
+            {
+              "seq": 0,
+              "x": -3763.19,
+              "y": 4450.21,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 1,
+              "x": -3739.97,
+              "y": 4508.56,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 2,
+              "x": -3744.61,
+              "y": 4567.86,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 3,
+              "x": -3769.99,
+              "y": 4612.99,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 4,
+              "x": -3800.24,
+              "y": 4648.31,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 5,
+              "x": -3836.38,
+              "y": 4674.78,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 6,
+              "x": -3880.6,
+              "y": 4682.29,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 7,
+              "x": -3927.44,
+              "y": 4673.11,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 8,
+              "x": -3975.1,
+              "y": 4651.23,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 9,
+              "x": -4015.93,
+              "y": 4608.34,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 10,
+              "x": -4035.7,
+              "y": 4549.39,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 11,
+              "x": -4039.3,
+              "y": 4492.55,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 12,
+              "x": -4041.47,
+              "y": 4438.22,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 13,
+              "x": -4035.32,
+              "y": 4382.4,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 14,
+              "x": -4008.06,
+              "y": 4339.36,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 15,
+              "x": -3966.35,
+              "y": 4317.7,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 16,
+              "x": -3920.0,
+              "y": 4312.04,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 17,
+              "x": -3872.41,
+              "y": 4325.92,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 18,
+              "x": -3831.02,
+              "y": 4361.1,
+              "shoreType": "limestone_rock"
+            },
+            {
+              "seq": 19,
+              "x": -3796.91,
+              "y": 4403.66,
+              "shoreType": "limestone_rock"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "浅滩岛",
+          "islandName": "浅滩岛",
+          "closed": true,
+          "shoreBufferMeters": 1.2,
+          "heightMeters": 6,
+          "biomeId": "B10",
+          "points": [
+            {
+              "seq": 0,
+              "x": -5255.37,
+              "y": 4612.63,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 1,
+              "x": -5254.6,
+              "y": 4642.33,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 2,
+              "x": -5291.15,
+              "y": 4662.14,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 3,
+              "x": -5355.63,
+              "y": 4668.13,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 4,
+              "x": -5426.53,
+              "y": 4666.05,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 5,
+              "x": -5497.21,
+              "y": 4661.0,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 6,
+              "x": -5571.37,
+              "y": 4650.54,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 7,
+              "x": -5645.55,
+              "y": 4631.79,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 8,
+              "x": -5713.82,
+              "y": 4607.13,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 9,
+              "x": -5776.89,
+              "y": 4579.03,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 10,
+              "x": -5829.79,
+              "y": 4547.19,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 11,
+              "x": -5854.47,
+              "y": 4514.54,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 12,
+              "x": -5842.26,
+              "y": 4487.88,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 13,
+              "x": -5810.19,
+              "y": 4468.67,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 14,
+              "x": -5777.58,
+              "y": 4451.4,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 15,
+              "x": -5739.75,
+              "y": 4434.68,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 16,
+              "x": -5682.16,
+              "y": 4425.79,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 17,
+              "x": -5606.93,
+              "y": 4430.3,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 18,
+              "x": -5527.71,
+              "y": 4445.13,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 19,
+              "x": -5451.48,
+              "y": 4465.67,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 20,
+              "x": -5382.56,
+              "y": 4491.61,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 21,
+              "x": -5331.03,
+              "y": 4521.99,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 22,
+              "x": -5299.7,
+              "y": 4552.52,
+              "shoreType": "reed_mudflat"
+            },
+            {
+              "seq": 23,
+              "x": -5276.28,
+              "y": 4581.88,
+              "shoreType": "reed_mudflat"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        },
+        {
+          "lakeId": "千岛湖",
+          "islandId": "湖心神木岛",
+          "islandName": "湖心神木岛",
+          "closed": true,
+          "shoreBufferMeters": 3.2,
+          "heightMeters": 32,
+          "biomeId": "B07",
+          "points": [
+            {
+              "seq": 0,
+              "x": -4939.55,
+              "y": 5150.0,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 1,
+              "x": -4938.14,
+              "y": 5179.74,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 2,
+              "x": -4956.84,
+              "y": 5205.38,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 3,
+              "x": -4986.64,
+              "y": 5221.36,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 4,
+              "x": -5017.36,
+              "y": 5232.18,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 5,
+              "x": -5050.0,
+              "y": 5238.1,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 6,
+              "x": -5083.47,
+              "y": 5234.28,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 7,
+              "x": -5114.47,
+              "y": 5222.61,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 8,
+              "x": -5142.77,
+              "y": 5205.15,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 9,
+              "x": -5160.75,
+              "y": 5179.44,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 10,
+              "x": -5159.55,
+              "y": 5150.0,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 11,
+              "x": -5147.37,
+              "y": 5124.11,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 12,
+              "x": -5134.82,
+              "y": 5099.58,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 13,
+              "x": -5115.95,
+              "y": 5075.73,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 14,
+              "x": -5085.35,
+              "y": 5060.99,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 15,
+              "x": -5050.0,
+              "y": 5058.1,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 16,
+              "x": -5015.49,
+              "y": 5063.09,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 17,
+              "x": -4985.16,
+              "y": 5076.98,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 18,
+              "x": -4964.79,
+              "y": 5099.35,
+              "shoreType": "rainforest_rock"
+            },
+            {
+              "seq": 19,
+              "x": -4951.52,
+              "y": 5123.82,
+              "shoreType": "rainforest_rock"
+            }
+          ],
+          "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+        }
+      ],
+      "depthProfiles": [
+        {
+          "waterId": "千岛湖",
+          "surfaceMeters": 42,
+          "profile": [
+            {
+              "seq": 0,
+              "distanceFromShoreMeters": 0,
+              "depthMeters": 0.0,
+              "slopeClass": "flat"
+            },
+            {
+              "seq": 1,
+              "distanceFromShoreMeters": 36.8,
+              "depthMeters": 2.04,
+              "slopeClass": "flat"
+            },
+            {
+              "seq": 2,
+              "distanceFromShoreMeters": 122.5,
+              "depthMeters": 8.16,
+              "slopeClass": "shelf"
+            },
+            {
+              "seq": 3,
+              "distanceFromShoreMeters": 392.0,
+              "depthMeters": 23.12,
+              "slopeClass": "shelf"
+            },
+            {
+              "seq": 4,
+              "distanceFromShoreMeters": 1029.0,
+              "depthMeters": 48.96,
+              "slopeClass": "deepening"
+            },
+            {
+              "seq": 5,
+              "distanceFromShoreMeters": 1911.0,
+              "depthMeters": 68.0,
+              "slopeClass": "deepening"
+            }
+          ]
+        },
+        {
+          "waterId": "黑松镜湖",
+          "surfaceMeters": 238,
+          "profile": [
+            {
+              "seq": 0,
+              "distanceFromShoreMeters": 0,
+              "depthMeters": 0.0,
+              "slopeClass": "flat"
+            },
+            {
+              "seq": 1,
+              "distanceFromShoreMeters": 4.6,
+              "depthMeters": 0.48,
+              "slopeClass": "flat"
+            },
+            {
+              "seq": 2,
+              "distanceFromShoreMeters": 15.5,
+              "depthMeters": 1.92,
+              "slopeClass": "shelf"
+            },
+            {
+              "seq": 3,
+              "distanceFromShoreMeters": 49.6,
+              "depthMeters": 5.44,
+              "slopeClass": "shelf"
+            },
+            {
+              "seq": 4,
+              "distanceFromShoreMeters": 130.2,
+              "depthMeters": 11.52,
+              "slopeClass": "deepening"
+            },
+            {
+              "seq": 5,
+              "distanceFromShoreMeters": 241.8,
+              "depthMeters": 16.0,
+              "slopeClass": "deepening"
+            }
+          ]
+        },
+        {
+          "waterId": "火山口湖",
+          "surfaceMeters": 690,
+          "profile": [
+            {
+              "seq": 0,
+              "distanceFromShoreMeters": 0,
+              "depthMeters": 0.0,
+              "slopeClass": "flat"
+            },
+            {
+              "seq": 1,
+              "distanceFromShoreMeters": 5.4,
+              "depthMeters": 1.14,
+              "slopeClass": "flat"
+            },
+            {
+              "seq": 2,
+              "distanceFromShoreMeters": 18.0,
+              "depthMeters": 4.56,
+              "slopeClass": "shelf"
+            },
+            {
+              "seq": 3,
+              "distanceFromShoreMeters": 57.6,
+              "depthMeters": 12.92,
+              "slopeClass": "shelf"
+            },
+            {
+              "seq": 4,
+              "distanceFromShoreMeters": 151.2,
+              "depthMeters": 27.36,
+              "slopeClass": "deepening"
+            },
+            {
+              "seq": 5,
+              "distanceFromShoreMeters": 280.8,
+              "depthMeters": 38.0,
+              "slopeClass": "deepening"
+            }
+          ]
+        }
+      ],
+      "notes": "正式水体几何设计；不再依赖椭圆参数直接生成最终岸线。"
+    },
     "tertiaryDrainage": [
       {
         "id": "DRAIN_C01",

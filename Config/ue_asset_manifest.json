@@ -31,7 +31,7 @@
   "summary": {
     "biomeTypes": 17,
     "regionInstances": 39,
-    "uniqueAssets": 216,
+    "uniqueAssets": 219,
     "sharedAssets": 28,
     "version": 3,
     "scenePackages": {
@@ -39,7 +39,7 @@
       "vegetation": 11,
       "towns": 19,
       "landmarks": 12,
-      "terrain": 30
+      "terrain": 33
     }
   },
   "assets": [
@@ -1579,6 +1579,30 @@
       "notes": "bridge, tunnel, trestle and boardwalk site data"
     },
     {
+      "key": "DA_Island_Shorelines",
+      "category": "terrain",
+      "type": "DataAsset",
+      "package": "design_data",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Terrain/DA_Island_Shorelines",
+      "placeholderPath": "/Game/_World/_Placeholder/DA_Island_Shorelines",
+      "status": "pending",
+      "required": true,
+      "notes": "closed shoreline spline data for thirteen islands"
+    },
+    {
+      "key": "DA_Lake_Shorelines",
+      "category": "terrain",
+      "type": "DataAsset",
+      "package": "design_data",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Terrain/DA_Lake_Shorelines",
+      "placeholderPath": "/Game/_World/_Placeholder/DA_Lake_Shorelines",
+      "status": "pending",
+      "required": true,
+      "notes": "closed lake shoreline spline data for three lakes"
+    },
+    {
       "key": "DA_Road_Earthwork_Overrides",
       "category": "terrain",
       "type": "DataAsset",
@@ -1637,6 +1661,18 @@
       "status": "pending",
       "required": true,
       "notes": "tertiary creeks, dry washes and wetland channels"
+    },
+    {
+      "key": "DA_Water_Depth_Profiles",
+      "category": "terrain",
+      "type": "DataAsset",
+      "package": "design_data",
+      "uePath": "",
+      "suggestedPath": "/Game/_World/Terrain/DA_Water_Depth_Profiles",
+      "placeholderPath": "/Game/_World/_Placeholder/DA_Water_Depth_Profiles",
+      "status": "pending",
+      "required": true,
+      "notes": "shore-to-deep-water cross sections for all lakes"
     },
     {
       "key": "SM_AlluvialFan_Rock",
@@ -4188,6 +4224,42 @@
         "status": "pending",
         "required": true,
         "notes": "four mountain-road tunnel, switchback, trestle and retaining-wall treatment segments"
+      },
+      {
+        "key": "DA_Lake_Shorelines",
+        "category": "terrain",
+        "type": "DataAsset",
+        "package": "design_data",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Terrain/DA_Lake_Shorelines",
+        "placeholderPath": "/Game/_World/_Placeholder/DA_Lake_Shorelines",
+        "status": "pending",
+        "required": true,
+        "notes": "closed lake shoreline spline data for three lakes"
+      },
+      {
+        "key": "DA_Island_Shorelines",
+        "category": "terrain",
+        "type": "DataAsset",
+        "package": "design_data",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Terrain/DA_Island_Shorelines",
+        "placeholderPath": "/Game/_World/_Placeholder/DA_Island_Shorelines",
+        "status": "pending",
+        "required": true,
+        "notes": "closed shoreline spline data for thirteen islands"
+      },
+      {
+        "key": "DA_Water_Depth_Profiles",
+        "category": "terrain",
+        "type": "DataAsset",
+        "package": "design_data",
+        "uePath": "",
+        "suggestedPath": "/Game/_World/Terrain/DA_Water_Depth_Profiles",
+        "placeholderPath": "/Game/_World/_Placeholder/DA_Water_Depth_Profiles",
+        "status": "pending",
+        "required": true,
+        "notes": "shore-to-deep-water cross sections for all lakes"
       },
       {
         "key": "SM_RetainingWall_Short",

@@ -147,11 +147,14 @@ SM_Shrub_Mangrove,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_
 SM_Shrub_Sagebrush,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Sagebrush,,
 SM_Shrub_Thornbush,shrub,StaticMesh,,,pending,,/Game/_World/Vegetation/Shrubs/SM_Shrub_Thornbush,,
 DA_Bridge_Tunnel_Sites,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Bridge_Tunnel_Sites,/Game/_World/_Placeholder/DA_Bridge_Tunnel_Sites,"bridge, tunnel, trestle and boardwalk site data"
+DA_Island_Shorelines,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Island_Shorelines,/Game/_World/_Placeholder/DA_Island_Shorelines,closed shoreline spline data for thirteen islands
+DA_Lake_Shorelines,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Lake_Shorelines,/Game/_World/_Placeholder/DA_Lake_Shorelines,closed lake shoreline spline data for three lakes
 DA_Road_Earthwork_Overrides,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Road_Earthwork_Overrides,/Game/_World/_Placeholder/DA_Road_Earthwork_Overrides,"four mountain-road tunnel, switchback, trestle and retaining-wall treatment segments"
 DA_Settlement_Terraces,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Settlement_Terraces,/Game/_World/_Placeholder/DA_Settlement_Terraces,nine settlement buildable terrace definitions
 DA_Terrain_Gates,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Terrain_Gates,/Game/_World/_Placeholder/DA_Terrain_Gates,"named passes, saddles and regional gates"
 DA_Terrain_Transition_Bands,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Terrain_Transition_Bands,/Game/_World/_Placeholder/DA_Terrain_Transition_Bands,biome and geological transition spines
 DA_Tertiary_Drainage,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Tertiary_Drainage,/Game/_World/_Placeholder/DA_Tertiary_Drainage,"tertiary creeks, dry washes and wetland channels"
+DA_Water_Depth_Profiles,terrain,DataAsset,design_data,True,pending,,/Game/_World/Terrain/DA_Water_Depth_Profiles,/Game/_World/_Placeholder/DA_Water_Depth_Profiles,shore-to-deep-water cross sections for all lakes
 SM_AlluvialFan_Rock,terrain,StaticMesh,geology,True,pending,,/Game/_World/Terrain/SM_AlluvialFan_Rock,/Game/_World/_Placeholder/SM_AlluvialFan_Rock,alluvial fan rock cluster
 SM_Avalanche_Chute,terrain,StaticMesh,alpine,True,pending,,/Game/_World/Terrain/SM_Avalanche_Chute,/Game/_World/_Placeholder/SM_Avalanche_Chute,avalanche chute static landform
 SM_Basalt_Cliff_Slab,terrain,StaticMesh,volcanic,True,pending,,/Game/_World/Terrain/SM_Basalt_Cliff_Slab,/Game/_World/_Placeholder/SM_Basalt_Cliff_Slab,basalt cliff slab for volcano edges

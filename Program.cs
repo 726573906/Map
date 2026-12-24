@@ -24,7 +24,7 @@ bool auxOnly = args.Contains("--aux-only", StringComparer.OrdinalIgnoreCase);
 if (!previewOnly)
 {
     if (!auxOnly) { Console.WriteLine($"Generating {size}x{size} organic watershed maps..."); GenerateControlMaps(); GenerateTerrainGuidanceMaps(); }
-    WriteTerrainFieldCsv(); WriteWaterCsv(); WriteRoadCsv(); WriteStaticPoiCsv(); WriteTerrainDesignCsv(); WriteAssetManifest(); WriteReport(); WriteReadme();
+    WriteTerrainFieldCsv(); WriteWaterCsv(); WriteShorelineCsv(); WriteRoadCsv(); WriteStaticPoiCsv(); WriteTerrainDesignCsv(); WriteAssetManifest(); WriteReport(); WriteReadme();
 }
 if (!auxOnly) GeneratePreviews();
 if (!auxOnly) GenerateRegionalPreviews();
@@ -477,6 +477,26 @@ void WriteWaterCsv()
     File.WriteAllText(Path.Combine(root, "Data", "water_splines.csv"), sb.ToString(), Encoding.UTF8);
 }
 
+void WriteShorelineCsv()
+{
+    var shore = new StringBuilder("WaterID,WaterName,Closed,Seq,X_m,Y_m,ShoreType,Buffer_m,Notes\n");
+    foreach (var w in cfg.ShorelineDesign.WaterBoundaries)
+        foreach (var p in w.Points)
+            shore.AppendLine(string.Join(',', Csv(w.WaterId), Csv(w.WaterName), w.Closed, p.Seq, p.X.ToString("F2"), p.Y.ToString("F2"), Csv(p.ShoreType), w.ShoreBufferMeters.ToString("F1"), Csv(w.Notes)));
+    File.WriteAllText(Path.Combine(root, "Data", "lake_shoreline_splines.csv"), shore.ToString(), Encoding.UTF8);
+
+    var islands = new StringBuilder("LakeID,IslandID,IslandName,Closed,Seq,X_m,Y_m,ShoreType,Buffer_m,Height_m,BiomeID,Notes\n");
+    foreach (var island in cfg.ShorelineDesign.IslandBoundaries)
+        foreach (var p in island.Points)
+            islands.AppendLine(string.Join(',', Csv(island.LakeId), Csv(island.IslandId), Csv(island.IslandName), island.Closed, p.Seq, p.X.ToString("F2"), p.Y.ToString("F2"), Csv(p.ShoreType), island.ShoreBufferMeters.ToString("F1"), island.HeightMeters.ToString("F1"), Csv(island.BiomeId), Csv(island.Notes)));
+    File.WriteAllText(Path.Combine(root, "Data", "island_shoreline_splines.csv"), islands.ToString(), Encoding.UTF8);
+
+    var depths = new StringBuilder("WaterID,Surface_m,Seq,DistanceFromShore_m,Depth_m,SlopeClass\n");
+    foreach (var profile in cfg.ShorelineDesign.DepthProfiles)
+        foreach (var p in profile.Profile)
+            depths.AppendLine(string.Join(',', Csv(profile.WaterId), profile.SurfaceMeters.ToString("F1"), p.Seq, p.DistanceFromShoreMeters.ToString("F1"), p.DepthMeters.ToString("F2"), Csv(p.SlopeClass)));
+    File.WriteAllText(Path.Combine(root, "Data", "water_depth_profiles.csv"), depths.ToString(), Encoding.UTF8);
+}
 void WriteStaticPoiCsv()
 {
     var sb = new StringBuilder("PoiID,Name,Category,Scale,CenterX_m,CenterY_m,VisibilityMeters,AssetKey,Region,Notes\n");
@@ -583,7 +603,7 @@ void WriteReport()
     sb.AppendLine("\n【说明】控制图、预览、水系 Z、道路 Z 均由 Program.cs 的同一 Sample() 函数生成；旧版 biomes.csv 只保留为 UE 资产/PCG 参数兼容数据，不再驱动地形。"); File.WriteAllText(Path.Combine(root, "Data", "build_report.txt"), sb.ToString(), Encoding.UTF8);
 }
 
-void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v3.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nGuidance maps: T_Slope_2K, T_Curvature_2K, T_Roughness_2K, T_Buildable_2K, T_Floodplain_2K, T_Geology_2K.\nDesign CSVs: terrain_gates, bridge_tunnel_sites, road_earthwork_overrides, settlement_terraces, tertiary_drainage, terrain_transition_bands.\nPreviews: terrain_preview_topdown.png, root 地图预览效果图.png, five regional previews, and five regional detailed four-layer previews in the project root.\n", Encoding.UTF8);
+void WriteReadme() => File.WriteAllText(Path.Combine(outputDir, cfg.Output.ReadmeFile), $"Generated from Config/terrain_config.json v{cfg.Version} using organic_watershed_v3.\nResolution: {size}x{size}, 16-bit linear grayscale.\nHeight normalization: {cfg.World.HeightMinMeters:F0}..{cfg.World.HeightMaxMeters:F0} m.\nCoordinate: image top=north (+X), right=east (+Y).\nGuidance maps: T_Slope_2K, T_Curvature_2K, T_Roughness_2K, T_Buildable_2K, T_Floodplain_2K, T_Geology_2K.\nDesign CSVs: terrain_gates, bridge_tunnel_sites, road_earthwork_overrides, settlement_terraces, tertiary_drainage, terrain_transition_bands, lake_shoreline_splines, island_shoreline_splines, water_depth_profiles.\nPreviews: terrain_preview_topdown.png, root 地图预览效果图.png, five regional previews, and five regional detailed four-layer previews in the project root.\n", Encoding.UTF8);
 List<RiverSegment> BuildRiverSegments(List<RiverConfig> rivers) { var list = new List<RiverSegment>(); foreach (var r in rivers) for (int i = 0; i + 1 < r.Waypoints.Count; i++) list.Add(new RiverSegment(r, i)); return list; }
 
 double BiomeBase(string id) => id switch { "B00"=>72,"B01"=>62,"B02"=>94,"B03"=>145,"B04"=>48,"B05"=>310,"B06"=>215,"B07"=>135,"B08"=>48,"B09"=>235,"B10"=>43,"B12"=>210,"B13"=>105,"B14"=>260,"B15"=>270,"B16"=>305,_=>96 };
@@ -612,7 +632,7 @@ static void Put16(byte[] row,int c,double q){ushort v=(ushort)Math.Round(Clamp01
 static string Csv(string s)=>s.Contains(',')||s.Contains('"')?"\""+s.Replace("\"","\"\"")+"\"":s;
 
 record TerrainSample(double H,double M,double T,string Biome,bool Water); record RiverHit(RiverSegment Segment,double Distance,double Surface);
-sealed class TerrainConfig { public int Version{get;set;} public WorldConfig World{get;set;}=new(); public OutputConfig Output{get;set;}=new(); public List<RegionConfig> Regions{get;set;}=new(); public List<RiverConfig> Rivers{get;set;}=new(); public List<LakeConfig> Lakes{get;set;}=new(); public TerrainFeatures TerrainFeaturesV2{get;set;}=new(); public ClimateConfig ClimateV2{get;set;}=new(); public List<RoadConfig> Roads{get;set;}=new(); public List<StaticPoiConfig> StaticPois{get;set;}=new(); public List<TerrainGateConfig> TerrainGates{get;set;}=new(); public List<BridgeTunnelSiteConfig> BridgeTunnelSites{get;set;}=new(); public List<RoadEarthworkConfig> RoadEarthwork{get;set;}=new(); public List<DrainageConfig> TertiaryDrainage{get;set;}=new(); public List<TransitionBandConfig> TerrainTransitionBands{get;set;}=new(); public TerrainGuidanceConfig TerrainGuidance{get;set;}=new(); }
+sealed class TerrainConfig { public int Version{get;set;} public WorldConfig World{get;set;}=new(); public OutputConfig Output{get;set;}=new(); public List<RegionConfig> Regions{get;set;}=new(); public List<RiverConfig> Rivers{get;set;}=new(); public List<LakeConfig> Lakes{get;set;}=new(); public TerrainFeatures TerrainFeaturesV2{get;set;}=new(); public ClimateConfig ClimateV2{get;set;}=new(); public List<RoadConfig> Roads{get;set;}=new(); public List<StaticPoiConfig> StaticPois{get;set;}=new(); public List<TerrainGateConfig> TerrainGates{get;set;}=new(); public List<BridgeTunnelSiteConfig> BridgeTunnelSites{get;set;}=new(); public List<RoadEarthworkConfig> RoadEarthwork{get;set;}=new(); public ShorelineDesignConfig ShorelineDesign{get;set;}=new(); public List<DrainageConfig> TertiaryDrainage{get;set;}=new(); public List<TransitionBandConfig> TerrainTransitionBands{get;set;}=new(); public TerrainGuidanceConfig TerrainGuidance{get;set;}=new(); }
 sealed class WorldConfig { public double SizeMeters{get;set;} public int Resolution{get;set;} public double HeightMinMeters{get;set;} public double HeightMaxMeters{get;set;} public double ElevationClampMin{get;set;} public double ElevationClampMax{get;set;} }
 sealed class OutputConfig { public string Directory{get;set;}="GeneratedTerrainMaps"; public string HeightFile{get;set;}="T_Heightmap_16K.png"; public string MoistureFile{get;set;}="T_Moisture_16K.png"; public string TemperatureFile{get;set;}="T_Temperature_16K.png"; public string AssetManifestFile{get;set;}="terrain_assets_manifest.csv"; public string ReadmeFile{get;set;}="README.txt"; }
 sealed class RegionConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double[] Size{get;set;}=[1,1]; public double RotationDeg{get;set;} public double BlendMeters{get;set;}=360; public double[] Elevation{get;set;}=[0,0]; public double Moisture{get;set;}=.5; public double TemperatureC{get;set;}=18; public string Role{get;set;}=""; public RegionAssets Assets{get;set;}=new(); }
@@ -631,7 +651,12 @@ sealed class StaticPoiConfig { public string Id{get;set;}=""; public string Name
 sealed class TerrainGateConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public string Type{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double WidthMeters{get;set;} public string Region{get;set;}=""; public string Notes{get;set;}=""; }
 sealed class BridgeTunnelSiteConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public string Road{get;set;}=""; public string Type{get;set;}=""; public double[] Center{get;set;}=[0,0]; public double WidthMeters{get;set;} public double LengthMeters{get;set;} public string AssetKey{get;set;}=""; public string Notes{get;set;}=""; }
 sealed class RoadEarthworkConfig { public string Id{get;set;}=""; public string Road{get;set;}=""; public double[] Start{get;set;}=[0,0]; public double[] End{get;set;}=[0,0]; public string Method{get;set;}=""; public string ConstructionClass{get;set;}=""; public double MaxCutMeters{get;set;} public List<string> AssetKeys{get;set;}=new(); public string Notes{get;set;}=""; }
-sealed class DrainageConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public string Role{get;set;}=""; public double WidthMeters{get;set;} public double DepthMeters{get;set;} public List<double[]> Waypoints{get;set;}=new(); }
+sealed class ShorelineDesignConfig { public int Version{get;set;}=1; public List<WaterBoundaryConfig> WaterBoundaries{get;set;}=new(); public List<IslandBoundaryConfig> IslandBoundaries{get;set;}=new(); public List<DepthProfileConfig> DepthProfiles{get;set;}=new(); public string Notes{get;set;}=""; }
+sealed class ShorePointConfig { public int Seq{get;set;} public double X{get;set;} public double Y{get;set;} public string ShoreType{get;set;}=""; }
+sealed class WaterBoundaryConfig { public string WaterId{get;set;}=""; public string WaterName{get;set;}=""; public bool Closed{get;set;} public double ShoreBufferMeters{get;set;} public List<ShorePointConfig> Points{get;set;}=new(); public string Notes{get;set;}=""; }
+sealed class IslandBoundaryConfig { public string LakeId{get;set;}=""; public string IslandId{get;set;}=""; public string IslandName{get;set;}=""; public bool Closed{get;set;} public double ShoreBufferMeters{get;set;} public double HeightMeters{get;set;} public string BiomeId{get;set;}=""; public List<ShorePointConfig> Points{get;set;}=new(); public string Notes{get;set;}=""; }
+sealed class DepthProfileConfig { public string WaterId{get;set;}=""; public double SurfaceMeters{get;set;} public List<DepthSampleConfig> Profile{get;set;}=new(); }
+sealed class DepthSampleConfig { public int Seq{get;set;} public double DistanceFromShoreMeters{get;set;} public double DepthMeters{get;set;} public string SlopeClass{get;set;}=""; }sealed class DrainageConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public string Role{get;set;}=""; public double WidthMeters{get;set;} public double DepthMeters{get;set;} public List<double[]> Waypoints{get;set;}=new(); }
 sealed class TransitionBandConfig { public string Id{get;set;}=""; public string Name{get;set;}=""; public string From{get;set;}=""; public string To{get;set;}=""; public double WidthMeters{get;set;} public List<double[]> Spine{get;set;}=new(); public string Notes{get;set;}=""; }
 sealed class TerrainGuidanceConfig { public int Resolution{get;set;}=2048; public List<string> Files{get;set;}=new(); public double SlopeBuildableMaxDeg{get;set;}=12; public double SlopeRoadMaxDeg{get;set;}=18; public double ShoreBufferMeters{get;set;}=24; public double RiverBufferMeters{get;set;}=36; public string Notes{get;set;}=""; }
 sealed class Stats { double min=double.MaxValue,max=double.MinValue,sum;long count;public void Add(double v){min=Math.Min(min,v);max=Math.Max(max,v);sum+=v;count++;}public override string ToString()=>$"min={min:F6}, max={max:F6}, mean={sum/count:F6}, samples={count}"; }

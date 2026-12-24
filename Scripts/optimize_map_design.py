@@ -7,10 +7,80 @@ without hand-editing the 39 region records in terrain_config.json.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "Config" / "terrain_config.json"
+
+def _shore_points(center, radius, rotation_deg, count, warp=0.0, phase=0.0):
+    """Create a deterministic closed shoreline polygon for UE spline authoring."""
+    cx, cy = center
+    rx, ry = radius
+    rot = math.radians(rotation_deg)
+    points = []
+    for i in range(count):
+        t = 2.0 * math.pi * i / count
+        wobble = 1.0 + warp * (0.58 * math.sin(3.0 * t + phase) + 0.32 * math.sin(5.0 * t - phase))
+        ex, ey = rx * wobble * math.cos(t), ry * wobble * math.sin(t)
+        x = cx + ex * math.cos(rot) - ey * math.sin(rot)
+        y = cy + ex * math.sin(rot) + ey * math.cos(rot)
+        points.append([round(x, 2), round(y, 2)])
+    return points
+
+
+def _shore_type(water_name, index, count, island_biome=""):
+    if island_biome == "B10":
+        return "reed_mudflat"
+    if island_biome == "B07":
+        return "rainforest_rock"
+    if island_biome == "B13":
+        return "limestone_rock"
+    if island_biome == "B04":
+        return "shallow_gravel"
+    angle = 2.0 * math.pi * index / max(1, count)
+    if water_name == "千岛湖":
+        if math.sin(angle) > 0.55:
+            return "harbor_cove"
+        if math.cos(angle) < -0.45:
+            return "wetland_mudflat"
+        if math.cos(angle) > 0.55:
+            return "cliff_rock"
+        if math.sin(angle) < -0.55:
+            return "outlet_rock"
+        return "shallow_gravel"
+    if water_name == "火山口湖":
+        return "basalt_rock"
+    return "granite_shore"
+
+
+def build_shoreline_design(lakes):
+    water_boundaries = []
+    island_boundaries = []
+    depth_profiles = []
+    for lake in lakes:
+        count = 64 if lake["name"] == "千岛湖" else 40
+        points = _shore_points(lake["center"], lake["radius"], lake["rotationDeg"], count, lake.get("shoreWarp", 0.0), 0.37)
+        water_boundaries.append({
+            "waterId": lake["name"], "waterName": lake["name"], "closed": True,
+            "shoreBufferMeters": 24 if lake["name"] == "千岛湖" else 16,
+            "points": [{"seq": i, "x": p[0], "y": p[1], "shoreType": _shore_type(lake["name"], i, count)} for i, p in enumerate(points)],
+            "notes": "闭合岸线；进入 UE 后直接转换为 WaterBody/约束 Landscape spline。"
+        })
+        max_depth = lake["depthMeters"]
+        distances = [0, max(4, lake["radius"][0] * .015), max(12, lake["radius"][0] * .05), max(30, lake["radius"][0] * .16), max(80, lake["radius"][0] * .42), max(140, lake["radius"][0] * .78)]
+        depth_ratios = [0.0, .03, .12, .34, .72, 1.0]
+        depth_profiles.append({"waterId": lake["name"], "surfaceMeters": lake["surfaceMeters"], "profile": [{"seq": i, "distanceFromShoreMeters": round(d, 1), "depthMeters": round(max_depth * r, 2), "slopeClass": "flat" if i < 2 else "shelf" if i < 4 else "deepening"} for i, (d, r) in enumerate(zip(distances, depth_ratios))]})
+        for island in lake.get("islands", []):
+            icount = 24 if max(island["radius"]) >= 200 else 20
+            ipoints = _shore_points(island["center"], island["radius"], island["rotationDeg"], icount, min(.12, lake.get("shoreWarp", 0.0) * 1.5), 0.19)
+            island_boundaries.append({
+                "lakeId": lake["name"], "islandId": island["name"], "islandName": island["name"], "closed": True,
+                "shoreBufferMeters": island.get("shoreMeters", 1.5), "heightMeters": island.get("heightMeters", 12), "biomeId": island.get("biomeId", "B04"),
+                "points": [{"seq": i, "x": p[0], "y": p[1], "shoreType": _shore_type(lake["name"], i, icount, island.get("biomeId", ""))} for i, p in enumerate(ipoints)],
+                "notes": "闭合岛屿岸线；登陆点和浅滩由 shoreType 与高度字段控制。"
+            })
+    return {"version": 1, "waterBoundaries": water_boundaries, "islandBoundaries": island_boundaries, "depthProfiles": depth_profiles, "notes": "正式水体几何设计；不再依赖椭圆参数直接生成最终岸线。"}
 
 
 def region_updates():
@@ -111,6 +181,7 @@ def apply():
         {"name": "黑松镜湖", "center": [3900, -3150], "radius": [310, 240], "surfaceMeters": 238, "depthMeters": 16, "rotationDeg": -12, "shoreWarp": 0.03},
         {"name": "火山口湖", "center": [-6500, -6100], "radius": [360, 320], "surfaceMeters": 690, "depthMeters": 38, "rotationDeg": 8, "shoreWarp": 0.02},
     ]
+    cfg["shorelineDesign"] = build_shoreline_design(cfg["lakes"])
     cfg["terrainFeaturesV2"] = {
         "baseElevationMeters": 94,
         "edgeRiseStartMeters": 7200,
