@@ -1495,6 +1495,14 @@
         "notes": "湖水流出地图前的方向标"
       }
     ],
+    "regionalDesignDocuments": {
+      "overview": "五大区域独立设计总览_v3.md",
+      "center": "区域设计_00_中央王城圈_v3.md",
+      "northwest": "区域设计_01_西北霜牙雪域_v3.md",
+      "northeast": "区域设计_02_东北翠河草甸雨林_v3.md",
+      "southwest": "区域设计_03_西南赤烬火山峡谷_v3.md",
+      "southeast": "区域设计_04_东南千岛湖湿地_v3.md"
+    },
     "notes": "静态地图构图数据；不包含任务、战斗或 NPC 行为。"
   }
 }
