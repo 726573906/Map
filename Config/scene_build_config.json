@@ -21,7 +21,9 @@
     "lakeShorelines": "Data/lake_shoreline_splines.csv",
     "islandShorelines": "Data/island_shoreline_splines.csv",
     "waterDepthProfiles": "Data/water_depth_profiles.csv",
-    "pcg": "Data/pcg_biome_params.csv"
+    "pcg": "Data/pcg_biome_params.csv",
+    "infillRegions": "Data/infill_region_design.csv",
+    "directionalRegions": "Data/directional_region_design.csv"
   },
   "roads": {
     "profiles": {
@@ -310,6 +312,138 @@
         "signAtJunctions": true,
         "rvtBlend": true,
         "notes": "rainforest ridge overlook trail"
+      },
+      "Infill_North_Ring": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 5.5,
+        "closed": true,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Gravel",
+        "surfaceMeshKey": "SM_Road_Gravel_Straight",
+        "structureKey": "SM_Road_Bridge_Wood_24m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "north watershed infill loop"
+      },
+      "Infill_East_Arc": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 5.0,
+        "closed": true,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Gravel",
+        "surfaceMeshKey": "SM_Road_Gravel_Straight",
+        "structureKey": "SM_Road_Bridge_Wood_24m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "east windmill hill loop"
+      },
+      "Infill_South_Trade": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 5.5,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Bridge_Stone_32m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "south alluvial trade route"
+      },
+      "Infill_West_Trade": {
+        "shoulderMeters": 0.75,
+        "maxGradePct": 12,
+        "speedMetersPerSec": 8,
+        "treeExclusionMeters": 8,
+        "grassExclusionMeters": 2.5,
+        "roadType": "secondary",
+        "widthMeters": 5.0,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Trestle_20m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "west gravel basin trade route"
+      },
+      "Infill_Wetland_Link": {
+        "shoulderMeters": 0.35,
+        "maxGradePct": 18,
+        "speedMetersPerSec": 4.5,
+        "treeExclusionMeters": 4.5,
+        "grassExclusionMeters": 1.5,
+        "roadType": "trail",
+        "widthMeters": 3.5,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Boardwalk",
+        "surfaceMeshKey": "SM_Road_Boardwalk_8m",
+        "structureKey": "SM_Road_Boardwalk_8m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "delta wetland foot link"
+      },
+      "Infill_East_Ridge": {
+        "shoulderMeters": 0.35,
+        "maxGradePct": 18,
+        "speedMetersPerSec": 4.5,
+        "treeExclusionMeters": 4.5,
+        "grassExclusionMeters": 1.5,
+        "roadType": "trail",
+        "widthMeters": 3.5,
+        "closed": false,
+        "pathSource": "Data/road_paths.csv",
+        "surfaceMaterialKey": "MI_Road_Dirt",
+        "surfaceMeshKey": "SM_Road_Dirt_Straight",
+        "structureKey": "SM_Road_Trestle_20m",
+        "guardrailKey": "SM_Road_Guardrail_Wood",
+        "milestoneKey": "SM_Road_Milestone",
+        "signKey": "SM_Road_Signpost",
+        "wearDecalKey": "MI_Road_Rut_Decal",
+        "milestoneSpacingMeters": 500,
+        "signAtJunctions": true,
+        "rvtBlend": true,
+        "notes": "east ridge trail"
       }
     },
     "global": {
@@ -1051,6 +1185,78 @@
         "SM_Cairn_Stack"
       ],
       "roadProfile": "Alpine_Pass"
+    },
+    "NorthSpruceWaystation": {
+      "type": "foothill_village",
+      "center": [
+        2700,
+        -1200
+      ],
+      "radiusMeters": 220,
+      "dataLayer": "DL_Town_InfillNorth",
+      "populationBudget": 14,
+      "assetKeys": [
+        "SM_Village_House_A",
+        "SM_Village_Barn",
+        "SM_Tree_Pine_Tall",
+        "SM_Town_Well",
+        "SM_Road_Signpost"
+      ],
+      "roadProfile": "Infill_North_Ring"
+    },
+    "EastWindmillHamlet": {
+      "type": "hill_village",
+      "center": [
+        2850,
+        3500
+      ],
+      "radiusMeters": 260,
+      "dataLayer": "DL_Town_InfillEast",
+      "populationBudget": 18,
+      "assetKeys": [
+        "SM_Farmhouse",
+        "SM_Windmill",
+        "SM_Village_Fence",
+        "SM_Village_House_A",
+        "SM_Town_Well"
+      ],
+      "roadProfile": "Infill_East_Arc"
+    },
+    "SouthDeltaMarket": {
+      "type": "river_village",
+      "center": [
+        -2800,
+        850
+      ],
+      "radiusMeters": 250,
+      "dataLayer": "DL_Town_InfillSouth",
+      "populationBudget": 18,
+      "assetKeys": [
+        "SM_Village_House_B",
+        "SM_Town_Dock_River",
+        "SM_Town_Market_Stall",
+        "SM_Road_Bridge_Stone_32m",
+        "SM_Town_Well"
+      ],
+      "roadProfile": "Infill_South_Trade"
+    },
+    "WestStonewayCamp": {
+      "type": "caravan_waystation",
+      "center": [
+        -1450,
+        -3100
+      ],
+      "radiusMeters": 210,
+      "dataLayer": "DL_Town_InfillWest",
+      "populationBudget": 12,
+      "assetKeys": [
+        "SM_Desert_Caravan_Camp",
+        "SM_Well_Stone",
+        "SM_Watchtower_Wood",
+        "SM_Village_House_B",
+        "SM_Road_Milestone"
+      ],
+      "roadProfile": "Infill_West_Trade"
     }
   },
   "terrainGuidance": {
@@ -1190,6 +1396,246 @@
         "widthMeters": 150,
         "region": "southeast",
         "notes": "湖盆进入出水瀑布和东部深谷"
+      },
+      {
+        "id": "GATE_INF_N01",
+        "name": "北境云杉门",
+        "type": "foothill_pass",
+        "center": [
+          2200,
+          -1100
+        ],
+        "widthMeters": 220,
+        "region": "center,infill_north",
+        "notes": "王城北缘进入云杉河间地"
+      },
+      {
+        "id": "GATE_INF_N02",
+        "name": "寒谷风口",
+        "type": "cold_valley_gate",
+        "center": [
+          4050,
+          -3000
+        ],
+        "widthMeters": 180,
+        "region": "infill_north,northwest",
+        "notes": "寒谷前缘台地与镜湖山道交界"
+      },
+      {
+        "id": "GATE_INF_E01",
+        "name": "风车岭门",
+        "type": "rolling_hill_gate",
+        "center": [
+          2500,
+          3000
+        ],
+        "widthMeters": 240,
+        "region": "center,infill_east",
+        "notes": "农田进入东部风车丘陵"
+      },
+      {
+        "id": "GATE_INF_E02",
+        "name": "东缘林海门",
+        "type": "forest_ridge_gate",
+        "center": [
+          1300,
+          5800
+        ],
+        "widthMeters": 200,
+        "region": "infill_east,northeast",
+        "notes": "丘陵向东缘林海收束"
+      },
+      {
+        "id": "GATE_INF_S01",
+        "name": "南部冲积门",
+        "type": "alluvial_gate",
+        "center": [
+          -2200,
+          900
+        ],
+        "widthMeters": 260,
+        "region": "center,infill_south",
+        "notes": "王城南缘进入冲积原"
+      },
+      {
+        "id": "GATE_INF_S02",
+        "name": "河口芦门",
+        "type": "wetland_gate",
+        "center": [
+          -3300,
+          2300
+        ],
+        "widthMeters": 190,
+        "region": "infill_south,southeast",
+        "notes": "冲积原转为南岸河口湿地"
+      },
+      {
+        "id": "GATE_INF_W01",
+        "name": "砾石盆门",
+        "type": "arid_basin_gate",
+        "center": [
+          -1300,
+          -2200
+        ],
+        "widthMeters": 230,
+        "region": "center,infill_west",
+        "notes": "中央草原进入西部风蚀砾石盆"
+      },
+      {
+        "id": "GATE_INF_W02",
+        "name": "赤峡阶地门",
+        "type": "canyon_terrace_gate",
+        "center": [
+          -3000,
+          -2900
+        ],
+        "widthMeters": 180,
+        "region": "infill_west,southwest",
+        "notes": "砾石盆向赤峡南缘阶地抬升"
+      },
+      {
+        "id": "GATE_DIR_N01",
+        "name": "北中冰川门",
+        "type": "glacial_saddle",
+        "center": [
+          6100,
+          0
+        ],
+        "widthMeters": 170,
+        "region": "DIR_N01",
+        "notes": "北轴线从草甸进入冰川台原的低鞍部"
+      },
+      {
+        "id": "GATE_DIR_N02",
+        "name": "雪线峡口北门",
+        "type": "snowline_pass",
+        "center": [
+          5200,
+          1300
+        ],
+        "widthMeters": 150,
+        "region": "DIR_N02",
+        "notes": "雪线峡口中保留一条可施工山口"
+      },
+      {
+        "id": "GATE_DIR_N03",
+        "name": "寒草台缺口",
+        "type": "tundra_gap",
+        "center": [
+          6500,
+          2350
+        ],
+        "widthMeters": 190,
+        "region": "DIR_N03",
+        "notes": "冻原洼地向东北草甸的缓坡出口"
+      },
+      {
+        "id": "GATE_DIR_E01",
+        "name": "云雾丘陵口",
+        "type": "mist_hill_gate",
+        "center": [
+          500,
+          5900
+        ],
+        "widthMeters": 220,
+        "region": "DIR_E01",
+        "notes": "草甸向东部湿润丘陵的开口"
+      },
+      {
+        "id": "GATE_DIR_E02",
+        "name": "雨林台地瀑口",
+        "type": "rainforest_terrace_gate",
+        "center": [
+          1800,
+          7200
+        ],
+        "widthMeters": 160,
+        "region": "DIR_E02",
+        "notes": "台地瀑沟外侧的安全绕行口"
+      },
+      {
+        "id": "GATE_DIR_E03",
+        "name": "湖盆外缘门",
+        "type": "lake_basin_gate",
+        "center": [
+          -1800,
+          6050
+        ],
+        "widthMeters": 210,
+        "region": "DIR_E03",
+        "notes": "东部丘陵落入湖盆外缘坡的过渡门"
+      },
+      {
+        "id": "GATE_DIR_S01",
+        "name": "南中风蚀口",
+        "type": "wind_erosion_gate",
+        "center": [
+          -6200,
+          -650
+        ],
+        "widthMeters": 210,
+        "region": "DIR_S01",
+        "notes": "南部中央轴线的宽谷入口"
+      },
+      {
+        "id": "GATE_DIR_S02",
+        "name": "砾石台肩口",
+        "type": "gravel_terrace_gate",
+        "center": [
+          -6900,
+          -1450
+        ],
+        "widthMeters": 150,
+        "region": "DIR_S02",
+        "notes": "荒漠台肩与南中草原之间的低坡口"
+      },
+      {
+        "id": "GATE_DIR_S03",
+        "name": "河谷旱地口",
+        "type": "dry_valley_gate",
+        "center": [
+          -6900,
+          1250
+        ],
+        "widthMeters": 210,
+        "region": "DIR_S03",
+        "notes": "低位河谷向千岛湖湿地的自然落差口"
+      },
+      {
+        "id": "GATE_DIR_W01",
+        "name": "断层高地口",
+        "type": "fault_gate",
+        "center": [
+          950,
+          -6500
+        ],
+        "widthMeters": 160,
+        "region": "DIR_W01",
+        "notes": "西轴线进入断层地貌的收窄口"
+      },
+      {
+        "id": "GATE_DIR_W02",
+        "name": "熔岩台阶口",
+        "type": "lava_step_gate",
+        "center": [
+          -1900,
+          -6800
+        ],
+        "widthMeters": 140,
+        "region": "DIR_W02",
+        "notes": "旧熔岩台阶与西南火山荒原的连接口"
+      },
+      {
+        "id": "GATE_DIR_W03",
+        "name": "黑松浅峡口",
+        "type": "pine_valley_gate",
+        "center": [
+          2200,
+          -6500
+        ],
+        "widthMeters": 180,
+        "region": "DIR_W03",
+        "notes": "黑松台地向西北雪山的冷湿过渡口"
       }
     ],
     "bridgeTunnelSites": [
@@ -4598,6 +5044,431 @@
             7250
           ]
         ]
+      },
+      {
+        "id": "DRAIN_INF_N01",
+        "name": "云杉河间溪",
+        "role": "snowmelt",
+        "widthMeters": 9,
+        "depthMeters": 1.8,
+        "waypoints": [
+          [
+            4200,
+            -1200
+          ],
+          [
+            3600,
+            -900
+          ],
+          [
+            3000,
+            -700
+          ],
+          [
+            2400,
+            -900
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_INF_E01",
+        "name": "风车岭浅沟",
+        "role": "meadow_creek",
+        "widthMeters": 7,
+        "depthMeters": 1.2,
+        "waypoints": [
+          [
+            3100,
+            4550
+          ],
+          [
+            2800,
+            4000
+          ],
+          [
+            2500,
+            3500
+          ],
+          [
+            2200,
+            2800
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_INF_S01",
+        "name": "南部冲积槽",
+        "role": "seasonal_wash",
+        "widthMeters": 12,
+        "depthMeters": 1.8,
+        "waypoints": [
+          [
+            -1200,
+            1700
+          ],
+          [
+            -1900,
+            1250
+          ],
+          [
+            -2600,
+            900
+          ],
+          [
+            -3200,
+            700
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_INF_S02",
+        "name": "河口芦汊",
+        "role": "lake_delta",
+        "widthMeters": 11,
+        "depthMeters": 1.4,
+        "waypoints": [
+          [
+            -3000,
+            2400
+          ],
+          [
+            -3500,
+            2700
+          ],
+          [
+            -4050,
+            3150
+          ],
+          [
+            -4500,
+            3700
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_INF_W01",
+        "name": "砾石盆季洪沟",
+        "role": "dry_wash",
+        "widthMeters": 10,
+        "depthMeters": 2.0,
+        "waypoints": [
+          [
+            -900,
+            -1800
+          ],
+          [
+            -1500,
+            -2300
+          ],
+          [
+            -2200,
+            -2800
+          ],
+          [
+            -3000,
+            -3200
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_N01",
+        "name": "冰川台原融水沟",
+        "role": "glacial_melt",
+        "widthMeters": 14,
+        "depthMeters": 2.8,
+        "waypoints": [
+          [
+            7200,
+            -450
+          ],
+          [
+            6600,
+            -200
+          ],
+          [
+            6000,
+            0
+          ],
+          [
+            5450,
+            250
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_N02",
+        "name": "雪线崩积溪",
+        "role": "snowmelt",
+        "widthMeters": 10,
+        "depthMeters": 2.2,
+        "waypoints": [
+          [
+            5700,
+            1000
+          ],
+          [
+            5350,
+            1250
+          ],
+          [
+            5050,
+            1550
+          ],
+          [
+            4700,
+            1900
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_N03",
+        "name": "寒草洼地溪",
+        "role": "tundra_drain",
+        "widthMeters": 8,
+        "depthMeters": 1.5,
+        "waypoints": [
+          [
+            7000,
+            2250
+          ],
+          [
+            6650,
+            2600
+          ],
+          [
+            6250,
+            2850
+          ],
+          [
+            5900,
+            3000
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_E01",
+        "name": "云雾丘陵湿沟",
+        "role": "forest_creek",
+        "widthMeters": 9,
+        "depthMeters": 1.8,
+        "waypoints": [
+          [
+            1000,
+            5700
+          ],
+          [
+            650,
+            6200
+          ],
+          [
+            500,
+            6500
+          ],
+          [
+            300,
+            7000
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_E02",
+        "name": "雨林台地瀑沟",
+        "role": "waterfall_gully",
+        "widthMeters": 12,
+        "depthMeters": 3.2,
+        "waypoints": [
+          [
+            2050,
+            7150
+          ],
+          [
+            1900,
+            7500
+          ],
+          [
+            1800,
+            7700
+          ],
+          [
+            2050,
+            8050
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_E03",
+        "name": "湖盆外缘浅沟",
+        "role": "lake_margin",
+        "widthMeters": 8,
+        "depthMeters": 1.3,
+        "waypoints": [
+          [
+            -900,
+            6500
+          ],
+          [
+            -1450,
+            6550
+          ],
+          [
+            -1800,
+            6500
+          ],
+          [
+            -2350,
+            6400
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_S01",
+        "name": "南中季节冲槽",
+        "role": "seasonal_wash",
+        "widthMeters": 12,
+        "depthMeters": 1.9,
+        "waypoints": [
+          [
+            -5200,
+            500
+          ],
+          [
+            -5800,
+            250
+          ],
+          [
+            -6200,
+            0
+          ],
+          [
+            -6900,
+            -250
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_S02",
+        "name": "南西干涸河槽",
+        "role": "dry_wash",
+        "widthMeters": 11,
+        "depthMeters": 2.4,
+        "waypoints": [
+          [
+            -7550,
+            -2250
+          ],
+          [
+            -7100,
+            -2050
+          ],
+          [
+            -6700,
+            -1900
+          ],
+          [
+            -6300,
+            -1650
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_S03",
+        "name": "南东低位分汊",
+        "role": "alluvial_drain",
+        "widthMeters": 10,
+        "depthMeters": 1.6,
+        "waypoints": [
+          [
+            -7350,
+            1750
+          ],
+          [
+            -7000,
+            1900
+          ],
+          [
+            -6650,
+            2100
+          ],
+          [
+            -6200,
+            2450
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_W01",
+        "name": "断层高地峡沟",
+        "role": "fault_gully",
+        "widthMeters": 13,
+        "depthMeters": 3.0,
+        "waypoints": [
+          [
+            1450,
+            -6700
+          ],
+          [
+            900,
+            -6600
+          ],
+          [
+            600,
+            -6500
+          ],
+          [
+            0,
+            -6350
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_W02",
+        "name": "熔岩台阶排水沟",
+        "role": "lava_runoff",
+        "widthMeters": 9,
+        "depthMeters": 2.0,
+        "waypoints": [
+          [
+            -2350,
+            -7700
+          ],
+          [
+            -2050,
+            -7450
+          ],
+          [
+            -1900,
+            -7300
+          ],
+          [
+            -1600,
+            -6900
+          ]
+        ]
+      },
+      {
+        "id": "DRAIN_DIR_W03",
+        "name": "黑松浅峡溪",
+        "role": "pine_valley",
+        "widthMeters": 8,
+        "depthMeters": 1.6,
+        "waypoints": [
+          [
+            2800,
+            -7350
+          ],
+          [
+            2450,
+            -7100
+          ],
+          [
+            2200,
+            -6900
+          ],
+          [
+            1750,
+            -6650
+          ]
+        ]
       }
     ],
     "transitionBands": [
@@ -4776,6 +5647,450 @@
           ]
         ],
         "notes": "芦苇、泥炭岛和黑水沟形成湿地边缘"
+      },
+      {
+        "id": "TRANS_INF_N01",
+        "name": "王城到云杉河间带",
+        "from": "B01",
+        "to": "B06",
+        "widthMeters": 560,
+        "spine": [
+          [
+            1400,
+            -500
+          ],
+          [
+            2200,
+            -900
+          ],
+          [
+            3200,
+            -900
+          ],
+          [
+            3900,
+            -1500
+          ]
+        ],
+        "notes": "农田逐步转为云杉河谷和冷湿草坡"
+      },
+      {
+        "id": "TRANS_INF_N02",
+        "name": "黑松到寒谷前缘带",
+        "from": "B06",
+        "to": "B15",
+        "widthMeters": 480,
+        "spine": [
+          [
+            3500,
+            -2600
+          ],
+          [
+            3800,
+            -3200
+          ],
+          [
+            4200,
+            -3700
+          ]
+        ],
+        "notes": "针林变稀、碎石和冻土草甸增加"
+      },
+      {
+        "id": "TRANS_INF_E01",
+        "name": "农田到风车丘陵带",
+        "from": "B01",
+        "to": "B03",
+        "widthMeters": 500,
+        "spine": [
+          [
+            1700,
+            1900
+          ],
+          [
+            2500,
+            2700
+          ],
+          [
+            3000,
+            3600
+          ]
+        ],
+        "notes": "田埂抬高为牧道和风车岭"
+      },
+      {
+        "id": "TRANS_INF_E02",
+        "name": "草甸到东缘林海带",
+        "from": "B02",
+        "to": "B03",
+        "widthMeters": 520,
+        "spine": [
+          [
+            2500,
+            4700
+          ],
+          [
+            1800,
+            5600
+          ],
+          [
+            1200,
+            6700
+          ]
+        ],
+        "notes": "草甸风景逐步被疏林丘陵收束"
+      },
+      {
+        "id": "TRANS_INF_S01",
+        "name": "中央到南部冲积带",
+        "from": "B11",
+        "to": "B11",
+        "widthMeters": 620,
+        "spine": [
+          [
+            -1000,
+            300
+          ],
+          [
+            -2000,
+            650
+          ],
+          [
+            -3000,
+            850
+          ]
+        ],
+        "notes": "同一草原基底通过冲积扇微地形增强南向层次"
+      },
+      {
+        "id": "TRANS_INF_S02",
+        "name": "冲积原到河口湿地带",
+        "from": "B11",
+        "to": "B04",
+        "widthMeters": 460,
+        "spine": [
+          [
+            -2600,
+            1500
+          ],
+          [
+            -3200,
+            2200
+          ],
+          [
+            -3900,
+            3000
+          ]
+        ],
+        "notes": "季节性河槽、芦苇和湿草逐步增加"
+      },
+      {
+        "id": "TRANS_INF_W01",
+        "name": "草原到风蚀砾石盆带",
+        "from": "B11",
+        "to": "B12",
+        "widthMeters": 520,
+        "spine": [
+          [
+            -900,
+            -800
+          ],
+          [
+            -1400,
+            -2000
+          ],
+          [
+            -1800,
+            -3000
+          ]
+        ],
+        "notes": "草坡变稀、砾石露头和风蚀纹理出现"
+      },
+      {
+        "id": "TRANS_INF_W02",
+        "name": "砾石盆到赤峡阶地带",
+        "from": "B12",
+        "to": "B09",
+        "widthMeters": 480,
+        "spine": [
+          [
+            -2100,
+            -3000
+          ],
+          [
+            -2800,
+            -3400
+          ],
+          [
+            -3500,
+            -3500
+          ]
+        ],
+        "notes": "盆地缓坡抬升为红层冲沟和峡口阶地"
+      },
+      {
+        "id": "TRANS_DIR_N01",
+        "name": "北轴冰川台原渐变带",
+        "from": "B02",
+        "to": "B15",
+        "widthMeters": 620,
+        "spine": [
+          [
+            5000,
+            0
+          ],
+          [
+            5800,
+            0
+          ],
+          [
+            6500,
+            0
+          ]
+        ],
+        "notes": "草甸逐步抬升为冰川台原，颜色先变冷后变亮"
+      },
+      {
+        "id": "TRANS_DIR_N02",
+        "name": "雪线峡口碎石带",
+        "from": "B15",
+        "to": "B05",
+        "widthMeters": 520,
+        "spine": [
+          [
+            5600,
+            700
+          ],
+          [
+            5300,
+            1200
+          ],
+          [
+            5000,
+            1800
+          ]
+        ],
+        "notes": "冻结草坡、碎石扇与雪线岩壁叠层"
+      },
+      {
+        "id": "TRANS_DIR_N03",
+        "name": "寒草台到东北草甸带",
+        "from": "B15",
+        "to": "B02",
+        "widthMeters": 560,
+        "spine": [
+          [
+            6900,
+            2400
+          ],
+          [
+            6600,
+            2700
+          ],
+          [
+            6200,
+            3000
+          ]
+        ],
+        "notes": "寒草与低矮云杉渐变到东北草甸"
+      },
+      {
+        "id": "TRANS_DIR_E01",
+        "name": "东中云雾林沟带",
+        "from": "B02",
+        "to": "B03",
+        "widthMeters": 580,
+        "spine": [
+          [
+            800,
+            5400
+          ],
+          [
+            500,
+            6200
+          ],
+          [
+            500,
+            7000
+          ]
+        ],
+        "notes": "湿度提高，浅沟与疏林增加，避免硬切边界"
+      },
+      {
+        "id": "TRANS_DIR_E02",
+        "name": "雨林台地瀑沟带",
+        "from": "B07",
+        "to": "B03",
+        "widthMeters": 480,
+        "spine": [
+          [
+            1550,
+            7100
+          ],
+          [
+            1800,
+            7600
+          ],
+          [
+            2050,
+            8000
+          ]
+        ],
+        "notes": "雨林冠层沿深沟向台地边缘收束"
+      },
+      {
+        "id": "TRANS_DIR_E03",
+        "name": "湖盆外缘湿草带",
+        "from": "B03",
+        "to": "B04",
+        "widthMeters": 500,
+        "spine": [
+          [
+            -1000,
+            6200
+          ],
+          [
+            -1600,
+            6500
+          ],
+          [
+            -2300,
+            6600
+          ]
+        ],
+        "notes": "丘陵林缘下降为湿草浅沟和湖风坡"
+      },
+      {
+        "id": "TRANS_DIR_S01",
+        "name": "南中风蚀草原带",
+        "from": "B11",
+        "to": "B11",
+        "widthMeters": 640,
+        "spine": [
+          [
+            -5000,
+            350
+          ],
+          [
+            -6100,
+            0
+          ],
+          [
+            -7200,
+            -250
+          ]
+        ],
+        "notes": "同一草原基底用风蚀纹理和浅槽拉开南轴层次"
+      },
+      {
+        "id": "TRANS_DIR_S02",
+        "name": "南西砾石台肩带",
+        "from": "B12",
+        "to": "B16",
+        "widthMeters": 520,
+        "spine": [
+          [
+            -6500,
+            -1200
+          ],
+          [
+            -7000,
+            -1900
+          ],
+          [
+            -7500,
+            -2500
+          ]
+        ],
+        "notes": "砾石盆逐步抬成红岩台肩，控制裸岩比例"
+      },
+      {
+        "id": "TRANS_DIR_S03",
+        "name": "河谷旱地到湖湿地带",
+        "from": "B11",
+        "to": "B04",
+        "widthMeters": 500,
+        "spine": [
+          [
+            -7400,
+            1600
+          ],
+          [
+            -6900,
+            1900
+          ],
+          [
+            -6200,
+            2450
+          ]
+        ],
+        "notes": "干暖河谷保留芦草洼地，向湖岸湿地连续过渡"
+      },
+      {
+        "id": "TRANS_DIR_W01",
+        "name": "断层高地灾变带",
+        "from": "B16",
+        "to": "B12",
+        "widthMeters": 580,
+        "spine": [
+          [
+            1200,
+            -6000
+          ],
+          [
+            600,
+            -6500
+          ],
+          [
+            -100,
+            -7000
+          ]
+        ],
+        "notes": "红岩台地出现断层台阶与宽峡沟，不形成整片不可走岩墙"
+      },
+      {
+        "id": "TRANS_DIR_W02",
+        "name": "熔岩荒原旧流带",
+        "from": "B14",
+        "to": "B16",
+        "widthMeters": 500,
+        "spine": [
+          [
+            -1300,
+            -6800
+          ],
+          [
+            -1900,
+            -7300
+          ],
+          [
+            -2500,
+            -7800
+          ]
+        ],
+        "notes": "黑色熔岩台阶逐步接入红岩与焦土火山"
+      },
+      {
+        "id": "TRANS_DIR_W03",
+        "name": "黑松冷风林缘带",
+        "from": "B06",
+        "to": "B16",
+        "widthMeters": 540,
+        "spine": [
+          [
+            2600,
+            -6400
+          ],
+          [
+            2200,
+            -6900
+          ],
+          [
+            1700,
+            -7400
+          ]
+        ],
+        "notes": "针林逐步稀疏并显露冷色砾石和浅峡谷"
       }
     ],
     "settlementTerraces": [
@@ -4886,8 +6201,1177 @@
         "reliefMeters": 3.0,
         "strength": 0.88,
         "biomeId": "B13"
+      },
+      {
+        "name": "北境云杉驿站台地",
+        "center": [
+          2700,
+          -1200
+        ],
+        "radiusMeters": 220,
+        "elevationMeters": 218,
+        "reliefMeters": 3.0,
+        "strength": 0.9,
+        "biomeId": "B06"
+      },
+      {
+        "name": "东部风车丘陵台地",
+        "center": [
+          2850,
+          3500
+        ],
+        "radiusMeters": 260,
+        "elevationMeters": 145,
+        "reliefMeters": 3.0,
+        "strength": 0.9,
+        "biomeId": "B03"
+      },
+      {
+        "name": "南部冲积驿站台地",
+        "center": [
+          -2800,
+          850
+        ],
+        "radiusMeters": 250,
+        "elevationMeters": 112,
+        "reliefMeters": 2.5,
+        "strength": 0.9,
+        "biomeId": "B11"
+      },
+      {
+        "name": "西部商路台地",
+        "center": [
+          -1450,
+          -3100
+        ],
+        "radiusMeters": 210,
+        "elevationMeters": 215,
+        "reliefMeters": 3.0,
+        "strength": 0.88,
+        "biomeId": "B12"
+      },
+      {
+        "name": "北中冰川观景台地",
+        "center": [
+          6500,
+          0
+        ],
+        "radiusMeters": 180,
+        "elevationMeters": 610,
+        "reliefMeters": 2.5,
+        "strength": 0.86,
+        "biomeId": "B15"
+      },
+      {
+        "name": "东中云雾林缘台地",
+        "center": [
+          500,
+          6500
+        ],
+        "radiusMeters": 210,
+        "elevationMeters": 230,
+        "reliefMeters": 2.5,
+        "strength": 0.86,
+        "biomeId": "B03"
+      },
+      {
+        "name": "东部雨林瀑口台地",
+        "center": [
+          1800,
+          7700
+        ],
+        "radiusMeters": 170,
+        "elevationMeters": 330,
+        "reliefMeters": 2.8,
+        "strength": 0.84,
+        "biomeId": "B07"
+      },
+      {
+        "name": "南中风蚀观景台地",
+        "center": [
+          -6200,
+          0
+        ],
+        "radiusMeters": 190,
+        "elevationMeters": 170,
+        "reliefMeters": 2.2,
+        "strength": 0.84,
+        "biomeId": "B11"
+      },
+      {
+        "name": "西中断层红壁台地",
+        "center": [
+          600,
+          -6500
+        ],
+        "radiusMeters": 200,
+        "elevationMeters": 540,
+        "reliefMeters": 3.0,
+        "strength": 0.82,
+        "biomeId": "B16"
+      },
+      {
+        "name": "西南熔岩阶台",
+        "center": [
+          -1900,
+          -7300
+        ],
+        "radiusMeters": 160,
+        "elevationMeters": 650,
+        "reliefMeters": 3.2,
+        "strength": 0.8,
+        "biomeId": "B14"
       }
     ],
+    "infillDesign": {
+      "version": 1,
+      "purpose": "填充四大角落区域与中央王城之间的空白地带，形成连续可游玩的中尺度地形层。",
+      "designRule": "优先复用既有 biome ID 与材质语言；通过中心、尺度、高程、湿度、道路和静态节点产生新的区域体验。",
+      "regions": [
+        {
+          "id": "B06",
+          "infillId": "INF_N01",
+          "name": "北境云杉河间地",
+          "center": [
+            3600,
+            -800
+          ],
+          "size": [
+            2500,
+            1900
+          ],
+          "radius": 1450,
+          "elevation": [
+            180,
+            430
+          ],
+          "moisture": 0.62,
+          "temperatureC": 8,
+          "rotationDeg": -12,
+          "blendMeters": 520,
+          "landform": "雪源河谷与低矮云杉丘陵",
+          "role": "infill",
+          "function": "连接王城北缘、黑松针林与雪山南麓；作为北向首个中强度探索区。",
+          "content": [
+            "河间草坡",
+            "云杉林带",
+            "雪融溪桥",
+            "北境牧棚"
+          ]
+        },
+        {
+          "id": "B15",
+          "infillId": "INF_N02",
+          "name": "寒谷前缘台地",
+          "center": [
+            3600,
+            -3350
+          ],
+          "size": [
+            2200,
+            1700
+          ],
+          "radius": 1250,
+          "elevation": [
+            240,
+            580
+          ],
+          "moisture": 0.57,
+          "temperatureC": 2,
+          "rotationDeg": 22,
+          "blendMeters": 480,
+          "landform": "风蚀寒谷、冻土草甸与碎石台阶",
+          "role": "infill",
+          "function": "把黑松针林平滑抬升到霜牙雪山，提供镜湖以外的北西向环线。",
+          "content": [
+            "冻土草甸",
+            "风口石列",
+            "冰缘小湖",
+            "高地避风棚"
+          ]
+        },
+        {
+          "id": "B03",
+          "infillId": "INF_E01",
+          "name": "东部风车丘陵",
+          "center": [
+            2800,
+            3500
+          ],
+          "size": [
+            2400,
+            2000
+          ],
+          "radius": 1450,
+          "elevation": [
+            80,
+            220
+          ],
+          "moisture": 0.58,
+          "temperatureC": 15,
+          "rotationDeg": -18,
+          "blendMeters": 460,
+          "landform": "风车岭、缓坡农牧地与浅切沟谷",
+          "role": "infill",
+          "function": "承接王城农田与翠河草甸，形成舒适的东向骑行和眺望带。",
+          "content": [
+            "风车高地",
+            "牧道坡田",
+            "浅沟桥",
+            "丘陵驿站"
+          ]
+        },
+        {
+          "id": "B03",
+          "infillId": "INF_E02",
+          "name": "东岸林海丘陵",
+          "center": [
+            1200,
+            6900
+          ],
+          "size": [
+            2300,
+            1700
+          ],
+          "radius": 1300,
+          "elevation": [
+            110,
+            320
+          ],
+          "moisture": 0.66,
+          "temperatureC": 17,
+          "rotationDeg": 14,
+          "blendMeters": 500,
+          "landform": "东缘疏林丘陵与湖盆远景台地",
+          "role": "infill",
+          "function": "填补东北草甸和东南湖盆外侧的空白，作为地图东缘的远景收束。",
+          "content": [
+            "林缘台地",
+            "观湖草坡",
+            "碎石林道",
+            "东缘信标"
+          ]
+        },
+        {
+          "id": "B11",
+          "infillId": "INF_S01",
+          "name": "南部金穗冲积原",
+          "center": [
+            -3200,
+            800
+          ],
+          "size": [
+            2500,
+            1900
+          ],
+          "radius": 1500,
+          "elevation": [
+            70,
+            190
+          ],
+          "moisture": 0.44,
+          "temperatureC": 21,
+          "rotationDeg": 8,
+          "blendMeters": 480,
+          "landform": "干暖冲积扇、金穗草坡与季节性河槽",
+          "role": "infill",
+          "function": "在王城、赤烬台地和千岛湖北缘之间提供宽阔可通行的南向缓冲区。",
+          "content": [
+            "冲积扇草原",
+            "季节河槽",
+            "石砌牧场",
+            "南门驿站"
+          ]
+        },
+        {
+          "id": "B04",
+          "infillId": "INF_S02",
+          "name": "南岸河口湿地",
+          "center": [
+            -3400,
+            2350
+          ],
+          "size": [
+            2200,
+            1500
+          ],
+          "radius": 1250,
+          "elevation": [
+            40,
+            90
+          ],
+          "moisture": 0.8,
+          "temperatureC": 15,
+          "rotationDeg": -10,
+          "blendMeters": 440,
+          "landform": "河口扇、芦苇浅滩与湖岸湿草地",
+          "role": "infill",
+          "function": "把中央农田水系、北湖港和千岛湖西北岸组织成连续的水岸过渡。",
+          "content": [
+            "河口浅滩",
+            "芦苇岛",
+            "木栈桥",
+            "渔农集市"
+          ]
+        },
+        {
+          "id": "B12",
+          "infillId": "INF_W01",
+          "name": "西部风蚀砾石盆",
+          "center": [
+            -800,
+            -3500
+          ],
+          "size": [
+            2300,
+            1800
+          ],
+          "radius": 1350,
+          "elevation": [
+            150,
+            360
+          ],
+          "moisture": 0.22,
+          "temperatureC": 23,
+          "rotationDeg": -22,
+          "blendMeters": 500,
+          "landform": "风蚀砾石盆、低矮雅丹与商路缓坡",
+          "role": "infill",
+          "function": "填补中央西侧空白，连接红岩台地、赤峡与王城南西道路。",
+          "content": [
+            "砾石风庭",
+            "矮雅丹群",
+            "驼队水井",
+            "商路驿棚"
+          ]
+        },
+        {
+          "id": "B09",
+          "infillId": "INF_W02",
+          "name": "赤峡南缘阶地",
+          "center": [
+            -3000,
+            -3700
+          ],
+          "size": [
+            2400,
+            1800
+          ],
+          "radius": 1400,
+          "elevation": [
+            140,
+            420
+          ],
+          "moisture": 0.26,
+          "temperatureC": 20,
+          "rotationDeg": 18,
+          "blendMeters": 460,
+          "landform": "红色冲沟阶地、旱溪和峡谷入口坡",
+          "role": "infill",
+          "function": "让西南火山和赤峡不直接贴近王城，形成可停留、可观景的中尺度过渡层。",
+          "content": [
+            "红层阶地",
+            "旱溪谷口",
+            "天然拱门前庭",
+            "峡口营地"
+          ]
+        }
+      ],
+      "coverage": "north, northeast, east, south, southeast, west and southwest interstitial bands",
+      "routes": [
+        {
+          "name": "Infill_North_Ring",
+          "type": "secondary",
+          "widthMeters": 5.5,
+          "closed": true,
+          "waypoints": [
+            [
+              1800,
+              -900
+            ],
+            [
+              2700,
+              -1250
+            ],
+            [
+              3600,
+              -800
+            ],
+            [
+              4200,
+              -1500
+            ],
+            [
+              4550,
+              -2450
+            ],
+            [
+              3900,
+              -3150
+            ],
+            [
+              2900,
+              -3000
+            ],
+            [
+              2200,
+              -2200
+            ],
+            [
+              1800,
+              -900
+            ]
+          ]
+        },
+        {
+          "name": "Infill_East_Arc",
+          "type": "secondary",
+          "widthMeters": 5.0,
+          "closed": true,
+          "waypoints": [
+            [
+              1800,
+              1700
+            ],
+            [
+              2800,
+              2450
+            ],
+            [
+              3500,
+              3500
+            ],
+            [
+              3100,
+              4550
+            ],
+            [
+              2100,
+              5250
+            ],
+            [
+              1200,
+              5000
+            ],
+            [
+              950,
+              3900
+            ],
+            [
+              1200,
+              2700
+            ],
+            [
+              1800,
+              1700
+            ]
+          ]
+        },
+        {
+          "name": "Infill_South_Trade",
+          "type": "secondary",
+          "widthMeters": 5.5,
+          "waypoints": [
+            [
+              -900,
+              1800
+            ],
+            [
+              -1700,
+              1500
+            ],
+            [
+              -2500,
+              1100
+            ],
+            [
+              -3200,
+              800
+            ],
+            [
+              -3600,
+              -50
+            ],
+            [
+              -3000,
+              -900
+            ],
+            [
+              -2200,
+              -1500
+            ],
+            [
+              -1200,
+              -1700
+            ]
+          ]
+        },
+        {
+          "name": "Infill_West_Trade",
+          "type": "secondary",
+          "widthMeters": 5.0,
+          "waypoints": [
+            [
+              -900,
+              -900
+            ],
+            [
+              -1500,
+              -1800
+            ],
+            [
+              -2100,
+              -2600
+            ],
+            [
+              -3000,
+              -3300
+            ],
+            [
+              -3900,
+              -3500
+            ],
+            [
+              -4300,
+              -3000
+            ],
+            [
+              -3500,
+              -2400
+            ],
+            [
+              -2200,
+              -1900
+            ],
+            [
+              -900,
+              -900
+            ]
+          ]
+        },
+        {
+          "name": "Infill_Wetland_Link",
+          "type": "trail",
+          "widthMeters": 3.5,
+          "waypoints": [
+            [
+              -2550,
+              2200
+            ],
+            [
+              -3100,
+              2350
+            ],
+            [
+              -3400,
+              2350
+            ],
+            [
+              -4050,
+              2850
+            ],
+            [
+              -4700,
+              3500
+            ]
+          ]
+        },
+        {
+          "name": "Infill_East_Ridge",
+          "type": "trail",
+          "widthMeters": 3.5,
+          "waypoints": [
+            [
+              2500,
+              4700
+            ],
+            [
+              1700,
+              5350
+            ],
+            [
+              1200,
+              6200
+            ],
+            [
+              1200,
+              6900
+            ]
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "id": "GATE_INF_N01",
+          "name": "北境云杉门",
+          "type": "foothill_pass",
+          "center": [
+            2200,
+            -1100
+          ],
+          "widthMeters": 220,
+          "region": "center,infill_north",
+          "notes": "王城北缘进入云杉河间地"
+        },
+        {
+          "id": "GATE_INF_N02",
+          "name": "寒谷风口",
+          "type": "cold_valley_gate",
+          "center": [
+            4050,
+            -3000
+          ],
+          "widthMeters": 180,
+          "region": "infill_north,northwest",
+          "notes": "寒谷前缘台地与镜湖山道交界"
+        },
+        {
+          "id": "GATE_INF_E01",
+          "name": "风车岭门",
+          "type": "rolling_hill_gate",
+          "center": [
+            2500,
+            3000
+          ],
+          "widthMeters": 240,
+          "region": "center,infill_east",
+          "notes": "农田进入东部风车丘陵"
+        },
+        {
+          "id": "GATE_INF_E02",
+          "name": "东缘林海门",
+          "type": "forest_ridge_gate",
+          "center": [
+            1300,
+            5800
+          ],
+          "widthMeters": 200,
+          "region": "infill_east,northeast",
+          "notes": "丘陵向东缘林海收束"
+        },
+        {
+          "id": "GATE_INF_S01",
+          "name": "南部冲积门",
+          "type": "alluvial_gate",
+          "center": [
+            -2200,
+            900
+          ],
+          "widthMeters": 260,
+          "region": "center,infill_south",
+          "notes": "王城南缘进入冲积原"
+        },
+        {
+          "id": "GATE_INF_S02",
+          "name": "河口芦门",
+          "type": "wetland_gate",
+          "center": [
+            -3300,
+            2300
+          ],
+          "widthMeters": 190,
+          "region": "infill_south,southeast",
+          "notes": "冲积原转为南岸河口湿地"
+        },
+        {
+          "id": "GATE_INF_W01",
+          "name": "砾石盆门",
+          "type": "arid_basin_gate",
+          "center": [
+            -1300,
+            -2200
+          ],
+          "widthMeters": 230,
+          "region": "center,infill_west",
+          "notes": "中央草原进入西部风蚀砾石盆"
+        },
+        {
+          "id": "GATE_INF_W02",
+          "name": "赤峡阶地门",
+          "type": "canyon_terrace_gate",
+          "center": [
+            -3000,
+            -2900
+          ],
+          "widthMeters": 180,
+          "region": "infill_west,southwest",
+          "notes": "砾石盆向赤峡南缘阶地抬升"
+        }
+      ],
+      "settlementTerraces": [
+        {
+          "name": "北境云杉驿站台地",
+          "center": [
+            2700,
+            -1200
+          ],
+          "radiusMeters": 220,
+          "elevationMeters": 218,
+          "reliefMeters": 3.0,
+          "strength": 0.9,
+          "biomeId": "B06"
+        },
+        {
+          "name": "东部风车丘陵台地",
+          "center": [
+            2850,
+            3500
+          ],
+          "radiusMeters": 260,
+          "elevationMeters": 145,
+          "reliefMeters": 3.0,
+          "strength": 0.9,
+          "biomeId": "B03"
+        },
+        {
+          "name": "南部冲积驿站台地",
+          "center": [
+            -2800,
+            850
+          ],
+          "radiusMeters": 250,
+          "elevationMeters": 112,
+          "reliefMeters": 2.5,
+          "strength": 0.9,
+          "biomeId": "B11"
+        },
+        {
+          "name": "西部商路台地",
+          "center": [
+            -1450,
+            -3100
+          ],
+          "radiusMeters": 210,
+          "elevationMeters": 215,
+          "reliefMeters": 3.0,
+          "strength": 0.88,
+          "biomeId": "B12"
+        }
+      ],
+      "drainage": [
+        {
+          "id": "DRAIN_INF_N01",
+          "name": "云杉河间溪",
+          "role": "snowmelt",
+          "widthMeters": 9,
+          "depthMeters": 1.8,
+          "waypoints": [
+            [
+              4200,
+              -1200
+            ],
+            [
+              3600,
+              -900
+            ],
+            [
+              3000,
+              -700
+            ],
+            [
+              2400,
+              -900
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_E01",
+          "name": "风车岭浅沟",
+          "role": "meadow_creek",
+          "widthMeters": 7,
+          "depthMeters": 1.2,
+          "waypoints": [
+            [
+              3100,
+              4550
+            ],
+            [
+              2800,
+              4000
+            ],
+            [
+              2500,
+              3500
+            ],
+            [
+              2200,
+              2800
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_S01",
+          "name": "南部冲积槽",
+          "role": "seasonal_wash",
+          "widthMeters": 12,
+          "depthMeters": 1.8,
+          "waypoints": [
+            [
+              -1200,
+              1700
+            ],
+            [
+              -1900,
+              1250
+            ],
+            [
+              -2600,
+              900
+            ],
+            [
+              -3200,
+              700
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_S02",
+          "name": "河口芦汊",
+          "role": "lake_delta",
+          "widthMeters": 11,
+          "depthMeters": 1.4,
+          "waypoints": [
+            [
+              -3000,
+              2400
+            ],
+            [
+              -3500,
+              2700
+            ],
+            [
+              -4050,
+              3150
+            ],
+            [
+              -4500,
+              3700
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_W01",
+          "name": "砾石盆季洪沟",
+          "role": "dry_wash",
+          "widthMeters": 10,
+          "depthMeters": 2.0,
+          "waypoints": [
+            [
+              -900,
+              -1800
+            ],
+            [
+              -1500,
+              -2300
+            ],
+            [
+              -2200,
+              -2800
+            ],
+            [
+              -3000,
+              -3200
+            ]
+          ]
+        }
+      ],
+      "transitionBands": [
+        {
+          "id": "TRANS_INF_N01",
+          "name": "王城到云杉河间带",
+          "from": "B01",
+          "to": "B06",
+          "widthMeters": 560,
+          "spine": [
+            [
+              1400,
+              -500
+            ],
+            [
+              2200,
+              -900
+            ],
+            [
+              3200,
+              -900
+            ],
+            [
+              3900,
+              -1500
+            ]
+          ],
+          "notes": "农田逐步转为云杉河谷和冷湿草坡"
+        },
+        {
+          "id": "TRANS_INF_N02",
+          "name": "黑松到寒谷前缘带",
+          "from": "B06",
+          "to": "B15",
+          "widthMeters": 480,
+          "spine": [
+            [
+              3500,
+              -2600
+            ],
+            [
+              3800,
+              -3200
+            ],
+            [
+              4200,
+              -3700
+            ]
+          ],
+          "notes": "针林变稀、碎石和冻土草甸增加"
+        },
+        {
+          "id": "TRANS_INF_E01",
+          "name": "农田到风车丘陵带",
+          "from": "B01",
+          "to": "B03",
+          "widthMeters": 500,
+          "spine": [
+            [
+              1700,
+              1900
+            ],
+            [
+              2500,
+              2700
+            ],
+            [
+              3000,
+              3600
+            ]
+          ],
+          "notes": "田埂抬高为牧道和风车岭"
+        },
+        {
+          "id": "TRANS_INF_E02",
+          "name": "草甸到东缘林海带",
+          "from": "B02",
+          "to": "B03",
+          "widthMeters": 520,
+          "spine": [
+            [
+              2500,
+              4700
+            ],
+            [
+              1800,
+              5600
+            ],
+            [
+              1200,
+              6700
+            ]
+          ],
+          "notes": "草甸风景逐步被疏林丘陵收束"
+        },
+        {
+          "id": "TRANS_INF_S01",
+          "name": "中央到南部冲积带",
+          "from": "B11",
+          "to": "B11",
+          "widthMeters": 620,
+          "spine": [
+            [
+              -1000,
+              300
+            ],
+            [
+              -2000,
+              650
+            ],
+            [
+              -3000,
+              850
+            ]
+          ],
+          "notes": "同一草原基底通过冲积扇微地形增强南向层次"
+        },
+        {
+          "id": "TRANS_INF_S02",
+          "name": "冲积原到河口湿地带",
+          "from": "B11",
+          "to": "B04",
+          "widthMeters": 460,
+          "spine": [
+            [
+              -2600,
+              1500
+            ],
+            [
+              -3200,
+              2200
+            ],
+            [
+              -3900,
+              3000
+            ]
+          ],
+          "notes": "季节性河槽、芦苇和湿草逐步增加"
+        },
+        {
+          "id": "TRANS_INF_W01",
+          "name": "草原到风蚀砾石盆带",
+          "from": "B11",
+          "to": "B12",
+          "widthMeters": 520,
+          "spine": [
+            [
+              -900,
+              -800
+            ],
+            [
+              -1400,
+              -2000
+            ],
+            [
+              -1800,
+              -3000
+            ]
+          ],
+          "notes": "草坡变稀、砾石露头和风蚀纹理出现"
+        },
+        {
+          "id": "TRANS_INF_W02",
+          "name": "砾石盆到赤峡阶地带",
+          "from": "B12",
+          "to": "B09",
+          "widthMeters": 480,
+          "spine": [
+            [
+              -2100,
+              -3000
+            ],
+            [
+              -2800,
+              -3400
+            ],
+            [
+              -3500,
+              -3500
+            ]
+          ],
+          "notes": "盆地缓坡抬升为红层冲沟和峡口阶地"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "POI_INF_N01",
+          "name": "云杉河间桥",
+          "category": "bridge",
+          "scale": "regional",
+          "center": [
+            3300,
+            -850
+          ],
+          "visibilityMeters": 1300,
+          "assetKey": "SM_Road_Bridge_Wood_24m",
+          "region": "infill_north",
+          "notes": "北境新环线的水系识别点"
+        },
+        {
+          "id": "POI_INF_N02",
+          "name": "寒谷风蚀门",
+          "category": "rock_gate",
+          "scale": "regional",
+          "center": [
+            4050,
+            -3350
+          ],
+          "visibilityMeters": 1600,
+          "assetKey": "SM_Rock_Arch_Large",
+          "region": "infill_north",
+          "notes": "寒谷前缘的远景门廊"
+        },
+        {
+          "id": "POI_INF_E01",
+          "name": "风车岭主台",
+          "category": "overlook",
+          "scale": "regional",
+          "center": [
+            2850,
+            3500
+          ],
+          "visibilityMeters": 1800,
+          "assetKey": "SM_Overlook_Wood",
+          "region": "infill_east",
+          "notes": "眺望王城、草甸与雨林边缘"
+        },
+        {
+          "id": "POI_INF_E02",
+          "name": "东缘信标林",
+          "category": "beacon",
+          "scale": "regional",
+          "center": [
+            1200,
+            6900
+          ],
+          "visibilityMeters": 1500,
+          "assetKey": "SM_Watchtower_Wood",
+          "region": "infill_east",
+          "notes": "地图东缘林海的收束地标"
+        },
+        {
+          "id": "POI_INF_S01",
+          "name": "南部冲积石桥",
+          "category": "bridge",
+          "scale": "regional",
+          "center": [
+            -2800,
+            900
+          ],
+          "visibilityMeters": 1200,
+          "assetKey": "SM_Road_Bridge_Stone_32m",
+          "region": "infill_south",
+          "notes": "南向商路和季节河槽交点"
+        },
+        {
+          "id": "POI_INF_S02",
+          "name": "芦汊观水台",
+          "category": "wetland_overlook",
+          "scale": "regional",
+          "center": [
+            -3600,
+            2700
+          ],
+          "visibilityMeters": 1200,
+          "assetKey": "SM_Watchtower_Wood",
+          "region": "infill_south",
+          "notes": "河口湿地与北湖港的水面构图点"
+        },
+        {
+          "id": "POI_INF_W01",
+          "name": "风蚀砾石环",
+          "category": "rock_spires",
+          "scale": "regional",
+          "center": [
+            -1500,
+            -3000
+          ],
+          "visibilityMeters": 1400,
+          "assetKey": "SM_Rock_Spire_A",
+          "region": "infill_west",
+          "notes": "西部空白带的地貌识别核心"
+        },
+        {
+          "id": "POI_INF_W02",
+          "name": "赤峡南缘拱门",
+          "category": "natural_arch",
+          "scale": "regional",
+          "center": [
+            -3100,
+            -3600
+          ],
+          "visibilityMeters": 1600,
+          "assetKey": "SM_Arch_Natural",
+          "region": "infill_west",
+          "notes": "连接砾石盆与赤峡的中尺度地标"
+        }
+      ]
+    },
     "notes": "静态地形建设约束与几何设计数据；不包含运行时行为。"
   },
   "staticDesign": {
@@ -5339,6 +7823,286 @@
         "assetKey": "SM_Road_Milestone",
         "region": "southeast",
         "notes": "湖水流出地图前的方向标"
+      },
+      {
+        "id": "POI_INF_N01",
+        "name": "云杉河间桥",
+        "category": "bridge",
+        "scale": "regional",
+        "center": [
+          3300,
+          -850
+        ],
+        "visibilityMeters": 1300,
+        "assetKey": "SM_Road_Bridge_Wood_24m",
+        "region": "infill_north",
+        "notes": "北境新环线的水系识别点"
+      },
+      {
+        "id": "POI_INF_N02",
+        "name": "寒谷风蚀门",
+        "category": "rock_gate",
+        "scale": "regional",
+        "center": [
+          4050,
+          -3350
+        ],
+        "visibilityMeters": 1600,
+        "assetKey": "SM_Rock_Arch_Large",
+        "region": "infill_north",
+        "notes": "寒谷前缘的远景门廊"
+      },
+      {
+        "id": "POI_INF_E01",
+        "name": "风车岭主台",
+        "category": "overlook",
+        "scale": "regional",
+        "center": [
+          2850,
+          3500
+        ],
+        "visibilityMeters": 1800,
+        "assetKey": "SM_Overlook_Wood",
+        "region": "infill_east",
+        "notes": "眺望王城、草甸与雨林边缘"
+      },
+      {
+        "id": "POI_INF_E02",
+        "name": "东缘信标林",
+        "category": "beacon",
+        "scale": "regional",
+        "center": [
+          1200,
+          6900
+        ],
+        "visibilityMeters": 1500,
+        "assetKey": "SM_Watchtower_Wood",
+        "region": "infill_east",
+        "notes": "地图东缘林海的收束地标"
+      },
+      {
+        "id": "POI_INF_S01",
+        "name": "南部冲积石桥",
+        "category": "bridge",
+        "scale": "regional",
+        "center": [
+          -2800,
+          900
+        ],
+        "visibilityMeters": 1200,
+        "assetKey": "SM_Road_Bridge_Stone_32m",
+        "region": "infill_south",
+        "notes": "南向商路和季节河槽交点"
+      },
+      {
+        "id": "POI_INF_S02",
+        "name": "芦汊观水台",
+        "category": "wetland_overlook",
+        "scale": "regional",
+        "center": [
+          -3600,
+          2700
+        ],
+        "visibilityMeters": 1200,
+        "assetKey": "SM_Watchtower_Wood",
+        "region": "infill_south",
+        "notes": "河口湿地与北湖港的水面构图点"
+      },
+      {
+        "id": "POI_INF_W01",
+        "name": "风蚀砾石环",
+        "category": "rock_spires",
+        "scale": "regional",
+        "center": [
+          -1500,
+          -3000
+        ],
+        "visibilityMeters": 1400,
+        "assetKey": "SM_Rock_Spire_A",
+        "region": "infill_west",
+        "notes": "西部空白带的地貌识别核心"
+      },
+      {
+        "id": "POI_INF_W02",
+        "name": "赤峡南缘拱门",
+        "category": "natural_arch",
+        "scale": "regional",
+        "center": [
+          -3100,
+          -3600
+        ],
+        "visibilityMeters": 1600,
+        "assetKey": "SM_Arch_Natural",
+        "region": "infill_west",
+        "notes": "连接砾石盆与赤峡的中尺度地标"
+      },
+      {
+        "id": "POI_DIR_N01",
+        "name": "冰川台原观景脊",
+        "category": "overlook",
+        "scale": "regional",
+        "center": [
+          6500,
+          0
+        ],
+        "visibilityMeters": 2200,
+        "assetKey": "SM_Overlook_Wood",
+        "region": "DIR_N01",
+        "notes": "北轴线的冰川台原远景锚点"
+      },
+      {
+        "id": "POI_DIR_N02",
+        "name": "雪线峡口石柱",
+        "category": "cairn",
+        "scale": "regional",
+        "center": [
+          5200,
+          1300
+        ],
+        "visibilityMeters": 1800,
+        "assetKey": "SM_Cairn_Stack",
+        "region": "DIR_N02",
+        "notes": "雪线山口方向标与比例参照"
+      },
+      {
+        "id": "POI_DIR_N03",
+        "name": "寒草台冻原石环",
+        "category": "rock_spires",
+        "scale": "regional",
+        "center": [
+          6600,
+          2600
+        ],
+        "visibilityMeters": 1500,
+        "assetKey": "SM_Rock_Spire_A",
+        "region": "DIR_N03",
+        "notes": "寒草台地的低矮地貌识别点"
+      },
+      {
+        "id": "POI_DIR_E01",
+        "name": "云雾丘陵观水台",
+        "category": "overlook",
+        "scale": "regional",
+        "center": [
+          500,
+          6500
+        ],
+        "visibilityMeters": 1800,
+        "assetKey": "SM_Overlook_Wood",
+        "region": "DIR_E01",
+        "notes": "同时看到草甸、雨林和湖盆外缘"
+      },
+      {
+        "id": "POI_DIR_E02",
+        "name": "雨林台地瀑口",
+        "category": "waterfall",
+        "scale": "regional",
+        "center": [
+          1800,
+          7700
+        ],
+        "visibilityMeters": 1700,
+        "assetKey": "BP_Waterfall_Large",
+        "region": "DIR_E02",
+        "notes": "东部高湿台地的垂向构图核心"
+      },
+      {
+        "id": "POI_DIR_E03",
+        "name": "湖盆外缘林岛",
+        "category": "rock_outcrop",
+        "scale": "regional",
+        "center": [
+          -1800,
+          6500
+        ],
+        "visibilityMeters": 1300,
+        "assetKey": "SM_Rock_Riprap_Small",
+        "region": "DIR_E03",
+        "notes": "湖风坡上的低矮林岛与碎石露头"
+      },
+      {
+        "id": "POI_DIR_S01",
+        "name": "南中风蚀石柱",
+        "category": "rock_spires",
+        "scale": "regional",
+        "center": [
+          -6200,
+          0
+        ],
+        "visibilityMeters": 1900,
+        "assetKey": "SM_Rock_Spire_A",
+        "region": "DIR_S01",
+        "notes": "南轴线开阔草原中的风蚀垂直地标"
+      },
+      {
+        "id": "POI_DIR_S02",
+        "name": "砾石台肩拱门",
+        "category": "natural_arch",
+        "scale": "regional",
+        "center": [
+          -7000,
+          -1900
+        ],
+        "visibilityMeters": 1800,
+        "assetKey": "SM_Arch_Natural",
+        "region": "DIR_S02",
+        "notes": "荒漠台肩进入西南红岩区的门廊"
+      },
+      {
+        "id": "POI_DIR_S03",
+        "name": "南东河谷浅滩桥",
+        "category": "bridge",
+        "scale": "regional",
+        "center": [
+          -6900,
+          1900
+        ],
+        "visibilityMeters": 1500,
+        "assetKey": "SM_Road_Bridge_Wood_24m",
+        "region": "DIR_S03",
+        "notes": "低位河谷水文连续性的静态标志"
+      },
+      {
+        "id": "POI_DIR_W01",
+        "name": "断层高地红壁",
+        "category": "cliff",
+        "scale": "regional",
+        "center": [
+          600,
+          -6500
+        ],
+        "visibilityMeters": 2200,
+        "assetKey": "SM_Rock_Cliff_Red",
+        "region": "DIR_W01",
+        "notes": "西轴线的红岩断层远景"
+      },
+      {
+        "id": "POI_DIR_W02",
+        "name": "旧熔岩台阶门",
+        "category": "lava_terrace",
+        "scale": "regional",
+        "center": [
+          -1900,
+          -7300
+        ],
+        "visibilityMeters": 1900,
+        "assetKey": "SM_Rock_Cliff_Red",
+        "region": "DIR_W02",
+        "notes": "重复使用火山地形语言但保持独立轮廓"
+      },
+      {
+        "id": "POI_DIR_W03",
+        "name": "黑松浅峡石冢",
+        "category": "cairn",
+        "scale": "regional",
+        "center": [
+          2200,
+          -6900
+        ],
+        "visibilityMeters": 1500,
+        "assetKey": "SM_Cairn_Stack",
+        "region": "DIR_W03",
+        "notes": "针林高地与西侧断层地貌的冷色连接点"
       }
     ],
     "regionalDesignDocuments": {
@@ -5349,20 +8113,2453 @@
       "southwest": "区域设计_03_西南赤烬火山峡谷_v3.md",
       "southeast": "区域设计_04_东南千岛湖湿地_v3.md"
     },
-    "regionalPreviewImages": {
-      "center": "区域预览_00_中央王城圈.png",
-      "northwest": "区域预览_01_西北霜牙雪域.png",
-      "northeast": "区域预览_02_东北翠河草甸雨林.png",
-      "southwest": "区域预览_03_西南赤烬火山峡谷.png",
-      "southeast": "区域预览_04_东南千岛湖湿地.png"
+    "overallDesignImage": "整体地图构建预览_v5.png",
+    "notes": "静态地图构图数据；不包含任务、战斗或 NPC 行为。",
+    "infillRegions": {
+      "version": 1,
+      "purpose": "填充四大角落区域与中央王城之间的空白地带，形成连续可游玩的中尺度地形层。",
+      "designRule": "优先复用既有 biome ID 与材质语言；通过中心、尺度、高程、湿度、道路和静态节点产生新的区域体验。",
+      "regions": [
+        {
+          "id": "B06",
+          "infillId": "INF_N01",
+          "name": "北境云杉河间地",
+          "center": [
+            3600,
+            -800
+          ],
+          "size": [
+            2500,
+            1900
+          ],
+          "radius": 1450,
+          "elevation": [
+            180,
+            430
+          ],
+          "moisture": 0.62,
+          "temperatureC": 8,
+          "rotationDeg": -12,
+          "blendMeters": 520,
+          "landform": "雪源河谷与低矮云杉丘陵",
+          "role": "infill",
+          "function": "连接王城北缘、黑松针林与雪山南麓；作为北向首个中强度探索区。",
+          "content": [
+            "河间草坡",
+            "云杉林带",
+            "雪融溪桥",
+            "北境牧棚"
+          ]
+        },
+        {
+          "id": "B15",
+          "infillId": "INF_N02",
+          "name": "寒谷前缘台地",
+          "center": [
+            3600,
+            -3350
+          ],
+          "size": [
+            2200,
+            1700
+          ],
+          "radius": 1250,
+          "elevation": [
+            240,
+            580
+          ],
+          "moisture": 0.57,
+          "temperatureC": 2,
+          "rotationDeg": 22,
+          "blendMeters": 480,
+          "landform": "风蚀寒谷、冻土草甸与碎石台阶",
+          "role": "infill",
+          "function": "把黑松针林平滑抬升到霜牙雪山，提供镜湖以外的北西向环线。",
+          "content": [
+            "冻土草甸",
+            "风口石列",
+            "冰缘小湖",
+            "高地避风棚"
+          ]
+        },
+        {
+          "id": "B03",
+          "infillId": "INF_E01",
+          "name": "东部风车丘陵",
+          "center": [
+            2800,
+            3500
+          ],
+          "size": [
+            2400,
+            2000
+          ],
+          "radius": 1450,
+          "elevation": [
+            80,
+            220
+          ],
+          "moisture": 0.58,
+          "temperatureC": 15,
+          "rotationDeg": -18,
+          "blendMeters": 460,
+          "landform": "风车岭、缓坡农牧地与浅切沟谷",
+          "role": "infill",
+          "function": "承接王城农田与翠河草甸，形成舒适的东向骑行和眺望带。",
+          "content": [
+            "风车高地",
+            "牧道坡田",
+            "浅沟桥",
+            "丘陵驿站"
+          ]
+        },
+        {
+          "id": "B03",
+          "infillId": "INF_E02",
+          "name": "东岸林海丘陵",
+          "center": [
+            1200,
+            6900
+          ],
+          "size": [
+            2300,
+            1700
+          ],
+          "radius": 1300,
+          "elevation": [
+            110,
+            320
+          ],
+          "moisture": 0.66,
+          "temperatureC": 17,
+          "rotationDeg": 14,
+          "blendMeters": 500,
+          "landform": "东缘疏林丘陵与湖盆远景台地",
+          "role": "infill",
+          "function": "填补东北草甸和东南湖盆外侧的空白，作为地图东缘的远景收束。",
+          "content": [
+            "林缘台地",
+            "观湖草坡",
+            "碎石林道",
+            "东缘信标"
+          ]
+        },
+        {
+          "id": "B11",
+          "infillId": "INF_S01",
+          "name": "南部金穗冲积原",
+          "center": [
+            -3200,
+            800
+          ],
+          "size": [
+            2500,
+            1900
+          ],
+          "radius": 1500,
+          "elevation": [
+            70,
+            190
+          ],
+          "moisture": 0.44,
+          "temperatureC": 21,
+          "rotationDeg": 8,
+          "blendMeters": 480,
+          "landform": "干暖冲积扇、金穗草坡与季节性河槽",
+          "role": "infill",
+          "function": "在王城、赤烬台地和千岛湖北缘之间提供宽阔可通行的南向缓冲区。",
+          "content": [
+            "冲积扇草原",
+            "季节河槽",
+            "石砌牧场",
+            "南门驿站"
+          ]
+        },
+        {
+          "id": "B04",
+          "infillId": "INF_S02",
+          "name": "南岸河口湿地",
+          "center": [
+            -3400,
+            2350
+          ],
+          "size": [
+            2200,
+            1500
+          ],
+          "radius": 1250,
+          "elevation": [
+            40,
+            90
+          ],
+          "moisture": 0.8,
+          "temperatureC": 15,
+          "rotationDeg": -10,
+          "blendMeters": 440,
+          "landform": "河口扇、芦苇浅滩与湖岸湿草地",
+          "role": "infill",
+          "function": "把中央农田水系、北湖港和千岛湖西北岸组织成连续的水岸过渡。",
+          "content": [
+            "河口浅滩",
+            "芦苇岛",
+            "木栈桥",
+            "渔农集市"
+          ]
+        },
+        {
+          "id": "B12",
+          "infillId": "INF_W01",
+          "name": "西部风蚀砾石盆",
+          "center": [
+            -800,
+            -3500
+          ],
+          "size": [
+            2300,
+            1800
+          ],
+          "radius": 1350,
+          "elevation": [
+            150,
+            360
+          ],
+          "moisture": 0.22,
+          "temperatureC": 23,
+          "rotationDeg": -22,
+          "blendMeters": 500,
+          "landform": "风蚀砾石盆、低矮雅丹与商路缓坡",
+          "role": "infill",
+          "function": "填补中央西侧空白，连接红岩台地、赤峡与王城南西道路。",
+          "content": [
+            "砾石风庭",
+            "矮雅丹群",
+            "驼队水井",
+            "商路驿棚"
+          ]
+        },
+        {
+          "id": "B09",
+          "infillId": "INF_W02",
+          "name": "赤峡南缘阶地",
+          "center": [
+            -3000,
+            -3700
+          ],
+          "size": [
+            2400,
+            1800
+          ],
+          "radius": 1400,
+          "elevation": [
+            140,
+            420
+          ],
+          "moisture": 0.26,
+          "temperatureC": 20,
+          "rotationDeg": 18,
+          "blendMeters": 460,
+          "landform": "红色冲沟阶地、旱溪和峡谷入口坡",
+          "role": "infill",
+          "function": "让西南火山和赤峡不直接贴近王城，形成可停留、可观景的中尺度过渡层。",
+          "content": [
+            "红层阶地",
+            "旱溪谷口",
+            "天然拱门前庭",
+            "峡口营地"
+          ]
+        }
+      ],
+      "coverage": "north, northeast, east, south, southeast, west and southwest interstitial bands",
+      "routes": [
+        {
+          "name": "Infill_North_Ring",
+          "type": "secondary",
+          "widthMeters": 5.5,
+          "closed": true,
+          "waypoints": [
+            [
+              1800,
+              -900
+            ],
+            [
+              2700,
+              -1250
+            ],
+            [
+              3600,
+              -800
+            ],
+            [
+              4200,
+              -1500
+            ],
+            [
+              4550,
+              -2450
+            ],
+            [
+              3900,
+              -3150
+            ],
+            [
+              2900,
+              -3000
+            ],
+            [
+              2200,
+              -2200
+            ],
+            [
+              1800,
+              -900
+            ]
+          ]
+        },
+        {
+          "name": "Infill_East_Arc",
+          "type": "secondary",
+          "widthMeters": 5.0,
+          "closed": true,
+          "waypoints": [
+            [
+              1800,
+              1700
+            ],
+            [
+              2800,
+              2450
+            ],
+            [
+              3500,
+              3500
+            ],
+            [
+              3100,
+              4550
+            ],
+            [
+              2100,
+              5250
+            ],
+            [
+              1200,
+              5000
+            ],
+            [
+              950,
+              3900
+            ],
+            [
+              1200,
+              2700
+            ],
+            [
+              1800,
+              1700
+            ]
+          ]
+        },
+        {
+          "name": "Infill_South_Trade",
+          "type": "secondary",
+          "widthMeters": 5.5,
+          "waypoints": [
+            [
+              -900,
+              1800
+            ],
+            [
+              -1700,
+              1500
+            ],
+            [
+              -2500,
+              1100
+            ],
+            [
+              -3200,
+              800
+            ],
+            [
+              -3600,
+              -50
+            ],
+            [
+              -3000,
+              -900
+            ],
+            [
+              -2200,
+              -1500
+            ],
+            [
+              -1200,
+              -1700
+            ]
+          ]
+        },
+        {
+          "name": "Infill_West_Trade",
+          "type": "secondary",
+          "widthMeters": 5.0,
+          "waypoints": [
+            [
+              -900,
+              -900
+            ],
+            [
+              -1500,
+              -1800
+            ],
+            [
+              -2100,
+              -2600
+            ],
+            [
+              -3000,
+              -3300
+            ],
+            [
+              -3900,
+              -3500
+            ],
+            [
+              -4300,
+              -3000
+            ],
+            [
+              -3500,
+              -2400
+            ],
+            [
+              -2200,
+              -1900
+            ],
+            [
+              -900,
+              -900
+            ]
+          ]
+        },
+        {
+          "name": "Infill_Wetland_Link",
+          "type": "trail",
+          "widthMeters": 3.5,
+          "waypoints": [
+            [
+              -2550,
+              2200
+            ],
+            [
+              -3100,
+              2350
+            ],
+            [
+              -3400,
+              2350
+            ],
+            [
+              -4050,
+              2850
+            ],
+            [
+              -4700,
+              3500
+            ]
+          ]
+        },
+        {
+          "name": "Infill_East_Ridge",
+          "type": "trail",
+          "widthMeters": 3.5,
+          "waypoints": [
+            [
+              2500,
+              4700
+            ],
+            [
+              1700,
+              5350
+            ],
+            [
+              1200,
+              6200
+            ],
+            [
+              1200,
+              6900
+            ]
+          ]
+        }
+      ],
+      "gates": [
+        {
+          "id": "GATE_INF_N01",
+          "name": "北境云杉门",
+          "type": "foothill_pass",
+          "center": [
+            2200,
+            -1100
+          ],
+          "widthMeters": 220,
+          "region": "center,infill_north",
+          "notes": "王城北缘进入云杉河间地"
+        },
+        {
+          "id": "GATE_INF_N02",
+          "name": "寒谷风口",
+          "type": "cold_valley_gate",
+          "center": [
+            4050,
+            -3000
+          ],
+          "widthMeters": 180,
+          "region": "infill_north,northwest",
+          "notes": "寒谷前缘台地与镜湖山道交界"
+        },
+        {
+          "id": "GATE_INF_E01",
+          "name": "风车岭门",
+          "type": "rolling_hill_gate",
+          "center": [
+            2500,
+            3000
+          ],
+          "widthMeters": 240,
+          "region": "center,infill_east",
+          "notes": "农田进入东部风车丘陵"
+        },
+        {
+          "id": "GATE_INF_E02",
+          "name": "东缘林海门",
+          "type": "forest_ridge_gate",
+          "center": [
+            1300,
+            5800
+          ],
+          "widthMeters": 200,
+          "region": "infill_east,northeast",
+          "notes": "丘陵向东缘林海收束"
+        },
+        {
+          "id": "GATE_INF_S01",
+          "name": "南部冲积门",
+          "type": "alluvial_gate",
+          "center": [
+            -2200,
+            900
+          ],
+          "widthMeters": 260,
+          "region": "center,infill_south",
+          "notes": "王城南缘进入冲积原"
+        },
+        {
+          "id": "GATE_INF_S02",
+          "name": "河口芦门",
+          "type": "wetland_gate",
+          "center": [
+            -3300,
+            2300
+          ],
+          "widthMeters": 190,
+          "region": "infill_south,southeast",
+          "notes": "冲积原转为南岸河口湿地"
+        },
+        {
+          "id": "GATE_INF_W01",
+          "name": "砾石盆门",
+          "type": "arid_basin_gate",
+          "center": [
+            -1300,
+            -2200
+          ],
+          "widthMeters": 230,
+          "region": "center,infill_west",
+          "notes": "中央草原进入西部风蚀砾石盆"
+        },
+        {
+          "id": "GATE_INF_W02",
+          "name": "赤峡阶地门",
+          "type": "canyon_terrace_gate",
+          "center": [
+            -3000,
+            -2900
+          ],
+          "widthMeters": 180,
+          "region": "infill_west,southwest",
+          "notes": "砾石盆向赤峡南缘阶地抬升"
+        }
+      ],
+      "settlementTerraces": [
+        {
+          "name": "北境云杉驿站台地",
+          "center": [
+            2700,
+            -1200
+          ],
+          "radiusMeters": 220,
+          "elevationMeters": 218,
+          "reliefMeters": 3.0,
+          "strength": 0.9,
+          "biomeId": "B06"
+        },
+        {
+          "name": "东部风车丘陵台地",
+          "center": [
+            2850,
+            3500
+          ],
+          "radiusMeters": 260,
+          "elevationMeters": 145,
+          "reliefMeters": 3.0,
+          "strength": 0.9,
+          "biomeId": "B03"
+        },
+        {
+          "name": "南部冲积驿站台地",
+          "center": [
+            -2800,
+            850
+          ],
+          "radiusMeters": 250,
+          "elevationMeters": 112,
+          "reliefMeters": 2.5,
+          "strength": 0.9,
+          "biomeId": "B11"
+        },
+        {
+          "name": "西部商路台地",
+          "center": [
+            -1450,
+            -3100
+          ],
+          "radiusMeters": 210,
+          "elevationMeters": 215,
+          "reliefMeters": 3.0,
+          "strength": 0.88,
+          "biomeId": "B12"
+        }
+      ],
+      "drainage": [
+        {
+          "id": "DRAIN_INF_N01",
+          "name": "云杉河间溪",
+          "role": "snowmelt",
+          "widthMeters": 9,
+          "depthMeters": 1.8,
+          "waypoints": [
+            [
+              4200,
+              -1200
+            ],
+            [
+              3600,
+              -900
+            ],
+            [
+              3000,
+              -700
+            ],
+            [
+              2400,
+              -900
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_E01",
+          "name": "风车岭浅沟",
+          "role": "meadow_creek",
+          "widthMeters": 7,
+          "depthMeters": 1.2,
+          "waypoints": [
+            [
+              3100,
+              4550
+            ],
+            [
+              2800,
+              4000
+            ],
+            [
+              2500,
+              3500
+            ],
+            [
+              2200,
+              2800
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_S01",
+          "name": "南部冲积槽",
+          "role": "seasonal_wash",
+          "widthMeters": 12,
+          "depthMeters": 1.8,
+          "waypoints": [
+            [
+              -1200,
+              1700
+            ],
+            [
+              -1900,
+              1250
+            ],
+            [
+              -2600,
+              900
+            ],
+            [
+              -3200,
+              700
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_S02",
+          "name": "河口芦汊",
+          "role": "lake_delta",
+          "widthMeters": 11,
+          "depthMeters": 1.4,
+          "waypoints": [
+            [
+              -3000,
+              2400
+            ],
+            [
+              -3500,
+              2700
+            ],
+            [
+              -4050,
+              3150
+            ],
+            [
+              -4500,
+              3700
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_INF_W01",
+          "name": "砾石盆季洪沟",
+          "role": "dry_wash",
+          "widthMeters": 10,
+          "depthMeters": 2.0,
+          "waypoints": [
+            [
+              -900,
+              -1800
+            ],
+            [
+              -1500,
+              -2300
+            ],
+            [
+              -2200,
+              -2800
+            ],
+            [
+              -3000,
+              -3200
+            ]
+          ]
+        }
+      ],
+      "transitionBands": [
+        {
+          "id": "TRANS_INF_N01",
+          "name": "王城到云杉河间带",
+          "from": "B01",
+          "to": "B06",
+          "widthMeters": 560,
+          "spine": [
+            [
+              1400,
+              -500
+            ],
+            [
+              2200,
+              -900
+            ],
+            [
+              3200,
+              -900
+            ],
+            [
+              3900,
+              -1500
+            ]
+          ],
+          "notes": "农田逐步转为云杉河谷和冷湿草坡"
+        },
+        {
+          "id": "TRANS_INF_N02",
+          "name": "黑松到寒谷前缘带",
+          "from": "B06",
+          "to": "B15",
+          "widthMeters": 480,
+          "spine": [
+            [
+              3500,
+              -2600
+            ],
+            [
+              3800,
+              -3200
+            ],
+            [
+              4200,
+              -3700
+            ]
+          ],
+          "notes": "针林变稀、碎石和冻土草甸增加"
+        },
+        {
+          "id": "TRANS_INF_E01",
+          "name": "农田到风车丘陵带",
+          "from": "B01",
+          "to": "B03",
+          "widthMeters": 500,
+          "spine": [
+            [
+              1700,
+              1900
+            ],
+            [
+              2500,
+              2700
+            ],
+            [
+              3000,
+              3600
+            ]
+          ],
+          "notes": "田埂抬高为牧道和风车岭"
+        },
+        {
+          "id": "TRANS_INF_E02",
+          "name": "草甸到东缘林海带",
+          "from": "B02",
+          "to": "B03",
+          "widthMeters": 520,
+          "spine": [
+            [
+              2500,
+              4700
+            ],
+            [
+              1800,
+              5600
+            ],
+            [
+              1200,
+              6700
+            ]
+          ],
+          "notes": "草甸风景逐步被疏林丘陵收束"
+        },
+        {
+          "id": "TRANS_INF_S01",
+          "name": "中央到南部冲积带",
+          "from": "B11",
+          "to": "B11",
+          "widthMeters": 620,
+          "spine": [
+            [
+              -1000,
+              300
+            ],
+            [
+              -2000,
+              650
+            ],
+            [
+              -3000,
+              850
+            ]
+          ],
+          "notes": "同一草原基底通过冲积扇微地形增强南向层次"
+        },
+        {
+          "id": "TRANS_INF_S02",
+          "name": "冲积原到河口湿地带",
+          "from": "B11",
+          "to": "B04",
+          "widthMeters": 460,
+          "spine": [
+            [
+              -2600,
+              1500
+            ],
+            [
+              -3200,
+              2200
+            ],
+            [
+              -3900,
+              3000
+            ]
+          ],
+          "notes": "季节性河槽、芦苇和湿草逐步增加"
+        },
+        {
+          "id": "TRANS_INF_W01",
+          "name": "草原到风蚀砾石盆带",
+          "from": "B11",
+          "to": "B12",
+          "widthMeters": 520,
+          "spine": [
+            [
+              -900,
+              -800
+            ],
+            [
+              -1400,
+              -2000
+            ],
+            [
+              -1800,
+              -3000
+            ]
+          ],
+          "notes": "草坡变稀、砾石露头和风蚀纹理出现"
+        },
+        {
+          "id": "TRANS_INF_W02",
+          "name": "砾石盆到赤峡阶地带",
+          "from": "B12",
+          "to": "B09",
+          "widthMeters": 480,
+          "spine": [
+            [
+              -2100,
+              -3000
+            ],
+            [
+              -2800,
+              -3400
+            ],
+            [
+              -3500,
+              -3500
+            ]
+          ],
+          "notes": "盆地缓坡抬升为红层冲沟和峡口阶地"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "POI_INF_N01",
+          "name": "云杉河间桥",
+          "category": "bridge",
+          "scale": "regional",
+          "center": [
+            3300,
+            -850
+          ],
+          "visibilityMeters": 1300,
+          "assetKey": "SM_Road_Bridge_Wood_24m",
+          "region": "infill_north",
+          "notes": "北境新环线的水系识别点"
+        },
+        {
+          "id": "POI_INF_N02",
+          "name": "寒谷风蚀门",
+          "category": "rock_gate",
+          "scale": "regional",
+          "center": [
+            4050,
+            -3350
+          ],
+          "visibilityMeters": 1600,
+          "assetKey": "SM_Rock_Arch_Large",
+          "region": "infill_north",
+          "notes": "寒谷前缘的远景门廊"
+        },
+        {
+          "id": "POI_INF_E01",
+          "name": "风车岭主台",
+          "category": "overlook",
+          "scale": "regional",
+          "center": [
+            2850,
+            3500
+          ],
+          "visibilityMeters": 1800,
+          "assetKey": "SM_Overlook_Wood",
+          "region": "infill_east",
+          "notes": "眺望王城、草甸与雨林边缘"
+        },
+        {
+          "id": "POI_INF_E02",
+          "name": "东缘信标林",
+          "category": "beacon",
+          "scale": "regional",
+          "center": [
+            1200,
+            6900
+          ],
+          "visibilityMeters": 1500,
+          "assetKey": "SM_Watchtower_Wood",
+          "region": "infill_east",
+          "notes": "地图东缘林海的收束地标"
+        },
+        {
+          "id": "POI_INF_S01",
+          "name": "南部冲积石桥",
+          "category": "bridge",
+          "scale": "regional",
+          "center": [
+            -2800,
+            900
+          ],
+          "visibilityMeters": 1200,
+          "assetKey": "SM_Road_Bridge_Stone_32m",
+          "region": "infill_south",
+          "notes": "南向商路和季节河槽交点"
+        },
+        {
+          "id": "POI_INF_S02",
+          "name": "芦汊观水台",
+          "category": "wetland_overlook",
+          "scale": "regional",
+          "center": [
+            -3600,
+            2700
+          ],
+          "visibilityMeters": 1200,
+          "assetKey": "SM_Watchtower_Wood",
+          "region": "infill_south",
+          "notes": "河口湿地与北湖港的水面构图点"
+        },
+        {
+          "id": "POI_INF_W01",
+          "name": "风蚀砾石环",
+          "category": "rock_spires",
+          "scale": "regional",
+          "center": [
+            -1500,
+            -3000
+          ],
+          "visibilityMeters": 1400,
+          "assetKey": "SM_Rock_Spire_A",
+          "region": "infill_west",
+          "notes": "西部空白带的地貌识别核心"
+        },
+        {
+          "id": "POI_INF_W02",
+          "name": "赤峡南缘拱门",
+          "category": "natural_arch",
+          "scale": "regional",
+          "center": [
+            -3100,
+            -3600
+          ],
+          "visibilityMeters": 1600,
+          "assetKey": "SM_Arch_Natural",
+          "region": "infill_west",
+          "notes": "连接砾石盆与赤峡的中尺度地标"
+        }
+      ]
     },
-    "regionalDetailedPreviewImages": {
-      "center": "区域详细预览_00_中央王城圈.png",
-      "northwest": "区域详细预览_01_西北霜牙雪域.png",
-      "northeast": "区域详细预览_02_东北翠河草甸雨林.png",
-      "southwest": "区域详细预览_03_西南赤烬火山峡谷.png",
-      "southeast": "区域详细预览_04_东南千岛湖湿地.png"
-    },
-    "notes": "静态地图构图数据；不包含任务、战斗或 NPC 行为。"
+    "directionalRegions": {
+      "version": 1,
+      "purpose": "依据旧方案北/东/南/西方位语义填充四条轴线空白地形，仅用于静态地图建设。",
+      "designRule": "重复使用既有 B01-B16 地形资产，通过高程、湿度、温度、脊线、浅槽、过渡带与静态地貌节点形成不同形状和游玩节奏。",
+      "regions": [
+        {
+          "id": "B15",
+          "directionId": "DIR_N01",
+          "direction": "north",
+          "name": "北中冰川台原",
+          "center": [
+            6500,
+            0
+          ],
+          "size": [
+            2400,
+            1800
+          ],
+          "radius": 1450,
+          "elevation": [
+            360,
+            820
+          ],
+          "moisture": 0.58,
+          "temperatureC": -3,
+          "rotationDeg": 8,
+          "blendMeters": 520,
+          "landform": "冰川退缩台原、冻土浅谷与雪源汇水坡",
+          "function": "填补北部中央轴线，连接西北霜牙雪山与东北草甸北缘。",
+          "content": [
+            "冰川台原",
+            "冻土浅谷",
+            "雪源汇水坡",
+            "风蚀岩脊"
+          ],
+          "connections": [
+            "northwest",
+            "northeast",
+            "INF_N01"
+          ]
+        },
+        {
+          "id": "B05",
+          "directionId": "DIR_N02",
+          "direction": "north",
+          "name": "北部雪线峡口",
+          "center": [
+            5200,
+            1300
+          ],
+          "size": [
+            1900,
+            1400
+          ],
+          "radius": 1120,
+          "elevation": [
+            420,
+            1080
+          ],
+          "moisture": 0.56,
+          "temperatureC": -1,
+          "rotationDeg": -18,
+          "blendMeters": 480,
+          "landform": "雪线峡口、冰蚀岩壁与高山鞍部",
+          "function": "将北部冰川台原导向霜牙雪山，同时为东北方向保留可通行山口。",
+          "content": [
+            "雪线峡口",
+            "冰蚀岩壁",
+            "高山鞍部",
+            "雪崩沟槽"
+          ],
+          "connections": [
+            "DIR_N01",
+            "northwest",
+            "northeast"
+          ]
+        },
+        {
+          "id": "B15",
+          "directionId": "DIR_N03",
+          "direction": "north",
+          "name": "北东寒草台",
+          "center": [
+            6600,
+            2600
+          ],
+          "size": [
+            2000,
+            1600
+          ],
+          "radius": 1250,
+          "elevation": [
+            260,
+            620
+          ],
+          "moisture": 0.58,
+          "temperatureC": 1,
+          "rotationDeg": 20,
+          "blendMeters": 500,
+          "landform": "寒草台地、碎石扇和低矮冻原洼地",
+          "function": "让北部寒冷主题缓慢过渡到东北草甸，而不是在边界处突然换色。",
+          "content": [
+            "寒草台地",
+            "碎石扇",
+            "冻原洼地",
+            "低矮云杉群"
+          ],
+          "connections": [
+            "DIR_N01",
+            "northeast",
+            "INF_E02"
+          ]
+        },
+        {
+          "id": "B03",
+          "directionId": "DIR_E01",
+          "direction": "east",
+          "name": "东中云雾丘陵",
+          "center": [
+            500,
+            6500
+          ],
+          "size": [
+            2100,
+            1800
+          ],
+          "radius": 1320,
+          "elevation": [
+            120,
+            340
+          ],
+          "moisture": 0.72,
+          "temperatureC": 19,
+          "rotationDeg": -12,
+          "blendMeters": 520,
+          "landform": "云雾丘陵、湿润林谷与东向缓坡",
+          "function": "填补东北草甸和东南湖盆之间的东部中央空白。",
+          "content": [
+            "云雾丘陵",
+            "湿润林谷",
+            "观湖坡地",
+            "碎石溪床"
+          ],
+          "connections": [
+            "northeast",
+            "southeast",
+            "INF_E02"
+          ]
+        },
+        {
+          "id": "B07",
+          "directionId": "DIR_E02",
+          "direction": "east",
+          "name": "东部雨林台地",
+          "center": [
+            1800,
+            7700
+          ],
+          "size": [
+            1600,
+            1000
+          ],
+          "radius": 920,
+          "elevation": [
+            160,
+            450
+          ],
+          "moisture": 0.88,
+          "temperatureC": 24,
+          "rotationDeg": 10,
+          "blendMeters": 460,
+          "landform": "高湿雨林台地、深切林沟与边缘瀑沟",
+          "function": "延伸东北雨林主题到东部边缘，形成高湿生态的第二个独立实例。",
+          "content": [
+            "雨林台地",
+            "深切林沟",
+            "边缘瀑沟",
+            "巨叶林冠"
+          ],
+          "connections": [
+            "northeast",
+            "DIR_E01",
+            "east_boundary"
+          ]
+        },
+        {
+          "id": "B04",
+          "directionId": "DIR_E03",
+          "direction": "east",
+          "name": "东南湖盆外缘坡",
+          "center": [
+            -1800,
+            6500
+          ],
+          "size": [
+            2100,
+            1600
+          ],
+          "radius": 1250,
+          "elevation": [
+            50,
+            160
+          ],
+          "moisture": 0.8,
+          "temperatureC": 17,
+          "rotationDeg": -18,
+          "blendMeters": 440,
+          "landform": "湖盆外缘坡、湿草浅沟与低矮林岛",
+          "function": "把千岛湖东侧岸线与东部丘陵连接成可步行的低地外缘。",
+          "content": [
+            "湖盆外缘坡",
+            "湿草浅沟",
+            "低矮林岛",
+            "湖风台地"
+          ],
+          "connections": [
+            "southeast",
+            "DIR_E01",
+            "INF_S02"
+          ]
+        },
+        {
+          "id": "B11",
+          "directionId": "DIR_S01",
+          "direction": "south",
+          "name": "南中风蚀草原",
+          "center": [
+            -6200,
+            0
+          ],
+          "size": [
+            2500,
+            1800
+          ],
+          "radius": 1480,
+          "elevation": [
+            80,
+            230
+          ],
+          "moisture": 0.38,
+          "temperatureC": 23,
+          "rotationDeg": 4,
+          "blendMeters": 500,
+          "landform": "风蚀草原、季节性浅槽与干暖冲积地",
+          "function": "填补西南红岩区与东南湖盆之间的南部中央轴线。",
+          "content": [
+            "风蚀草原",
+            "季节浅槽",
+            "干暖冲积地",
+            "稀疏金合欢林"
+          ],
+          "connections": [
+            "southwest",
+            "southeast",
+            "INF_S01"
+          ]
+        },
+        {
+          "id": "B12",
+          "directionId": "DIR_S02",
+          "direction": "south",
+          "name": "南西砾石台地",
+          "center": [
+            -7000,
+            -1900
+          ],
+          "size": [
+            1900,
+            1500
+          ],
+          "radius": 1150,
+          "elevation": [
+            180,
+            420
+          ],
+          "moisture": 0.18,
+          "temperatureC": 25,
+          "rotationDeg": -20,
+          "blendMeters": 460,
+          "landform": "高温砾石台地、干涸河槽与风蚀崖肩",
+          "function": "将西南红岩台地延伸到南侧边缘，提供第二片可重复使用的荒漠地貌。",
+          "content": [
+            "砾石台地",
+            "干涸河槽",
+            "风蚀崖肩",
+            "荒漠灌丛"
+          ],
+          "connections": [
+            "southwest",
+            "DIR_S01",
+            "west_boundary"
+          ]
+        },
+        {
+          "id": "B11",
+          "directionId": "DIR_S03",
+          "direction": "south",
+          "name": "南东河谷旱地",
+          "center": [
+            -6900,
+            1900
+          ],
+          "size": [
+            1900,
+            1400
+          ],
+          "radius": 1100,
+          "elevation": [
+            60,
+            180
+          ],
+          "moisture": 0.55,
+          "temperatureC": 21,
+          "rotationDeg": 12,
+          "blendMeters": 460,
+          "landform": "低位河谷旱地、芦草洼地与湖风冲积扇",
+          "function": "在南部风蚀草原与千岛湖湿地之间保留一条干湿渐变带。",
+          "content": [
+            "低位河谷",
+            "芦草洼地",
+            "湖风冲积扇",
+            "季节性浅滩"
+          ],
+          "connections": [
+            "DIR_S01",
+            "southeast",
+            "INF_S02"
+          ]
+        },
+        {
+          "id": "B16",
+          "directionId": "DIR_W01",
+          "direction": "west",
+          "name": "西中断层高地",
+          "center": [
+            600,
+            -6500
+          ],
+          "size": [
+            2300,
+            1900
+          ],
+          "radius": 1380,
+          "elevation": [
+            260,
+            720
+          ],
+          "moisture": 0.22,
+          "temperatureC": 21,
+          "rotationDeg": 10,
+          "blendMeters": 500,
+          "landform": "断层高地、阶状红岩和西向峡沟",
+          "function": "填补西部中央轴线，承接西北寒地与西南红岩/火山主题。",
+          "content": [
+            "断层高地",
+            "阶状红岩",
+            "西向峡沟",
+            "风化岩柱"
+          ],
+          "connections": [
+            "northwest",
+            "southwest",
+            "INF_W01"
+          ]
+        },
+        {
+          "id": "B14",
+          "directionId": "DIR_W02",
+          "direction": "west",
+          "name": "西南火山荒原",
+          "center": [
+            -1900,
+            -7300
+          ],
+          "size": [
+            1700,
+            1300
+          ],
+          "radius": 980,
+          "elevation": [
+            300,
+            1000
+          ],
+          "moisture": 0.14,
+          "temperatureC": 24,
+          "rotationDeg": -18,
+          "blendMeters": 460,
+          "landform": "火山荒原、黑色火山砾坡和旧熔岩台阶",
+          "function": "把焦土火山主题推向西部边缘，形成第二个可独立识别的火山地形单元。",
+          "content": [
+            "火山荒原",
+            "火山砾坡",
+            "旧熔岩台阶",
+            "灰烬洼地"
+          ],
+          "connections": [
+            "southwest",
+            "DIR_W01",
+            "west_boundary"
+          ]
+        },
+        {
+          "id": "B06",
+          "directionId": "DIR_W03",
+          "direction": "west",
+          "name": "西北黑松台地",
+          "center": [
+            2200,
+            -6900
+          ],
+          "size": [
+            1900,
+            1400
+          ],
+          "radius": 1080,
+          "elevation": [
+            220,
+            520
+          ],
+          "moisture": 0.55,
+          "temperatureC": 7,
+          "rotationDeg": 22,
+          "blendMeters": 500,
+          "landform": "黑松台地、冷风林缘和浅峡谷",
+          "function": "在西北雪山和西中断层高地之间增加一片可重复的针林高地。",
+          "content": [
+            "黑松台地",
+            "冷风林缘",
+            "浅峡谷",
+            "苔原草坡"
+          ],
+          "connections": [
+            "northwest",
+            "DIR_W01",
+            "INF_N02"
+          ]
+        }
+      ],
+      "drainage": [
+        {
+          "id": "DRAIN_DIR_N01",
+          "name": "冰川台原融水沟",
+          "role": "glacial_melt",
+          "widthMeters": 14,
+          "depthMeters": 2.8,
+          "waypoints": [
+            [
+              7200,
+              -450
+            ],
+            [
+              6600,
+              -200
+            ],
+            [
+              6000,
+              0
+            ],
+            [
+              5450,
+              250
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_N02",
+          "name": "雪线崩积溪",
+          "role": "snowmelt",
+          "widthMeters": 10,
+          "depthMeters": 2.2,
+          "waypoints": [
+            [
+              5700,
+              1000
+            ],
+            [
+              5350,
+              1250
+            ],
+            [
+              5050,
+              1550
+            ],
+            [
+              4700,
+              1900
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_N03",
+          "name": "寒草洼地溪",
+          "role": "tundra_drain",
+          "widthMeters": 8,
+          "depthMeters": 1.5,
+          "waypoints": [
+            [
+              7000,
+              2250
+            ],
+            [
+              6650,
+              2600
+            ],
+            [
+              6250,
+              2850
+            ],
+            [
+              5900,
+              3000
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_E01",
+          "name": "云雾丘陵湿沟",
+          "role": "forest_creek",
+          "widthMeters": 9,
+          "depthMeters": 1.8,
+          "waypoints": [
+            [
+              1000,
+              5700
+            ],
+            [
+              650,
+              6200
+            ],
+            [
+              500,
+              6500
+            ],
+            [
+              300,
+              7000
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_E02",
+          "name": "雨林台地瀑沟",
+          "role": "waterfall_gully",
+          "widthMeters": 12,
+          "depthMeters": 3.2,
+          "waypoints": [
+            [
+              2050,
+              7150
+            ],
+            [
+              1900,
+              7500
+            ],
+            [
+              1800,
+              7700
+            ],
+            [
+              2050,
+              8050
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_E03",
+          "name": "湖盆外缘浅沟",
+          "role": "lake_margin",
+          "widthMeters": 8,
+          "depthMeters": 1.3,
+          "waypoints": [
+            [
+              -900,
+              6500
+            ],
+            [
+              -1450,
+              6550
+            ],
+            [
+              -1800,
+              6500
+            ],
+            [
+              -2350,
+              6400
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_S01",
+          "name": "南中季节冲槽",
+          "role": "seasonal_wash",
+          "widthMeters": 12,
+          "depthMeters": 1.9,
+          "waypoints": [
+            [
+              -5200,
+              500
+            ],
+            [
+              -5800,
+              250
+            ],
+            [
+              -6200,
+              0
+            ],
+            [
+              -6900,
+              -250
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_S02",
+          "name": "南西干涸河槽",
+          "role": "dry_wash",
+          "widthMeters": 11,
+          "depthMeters": 2.4,
+          "waypoints": [
+            [
+              -7550,
+              -2250
+            ],
+            [
+              -7100,
+              -2050
+            ],
+            [
+              -6700,
+              -1900
+            ],
+            [
+              -6300,
+              -1650
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_S03",
+          "name": "南东低位分汊",
+          "role": "alluvial_drain",
+          "widthMeters": 10,
+          "depthMeters": 1.6,
+          "waypoints": [
+            [
+              -7350,
+              1750
+            ],
+            [
+              -7000,
+              1900
+            ],
+            [
+              -6650,
+              2100
+            ],
+            [
+              -6200,
+              2450
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_W01",
+          "name": "断层高地峡沟",
+          "role": "fault_gully",
+          "widthMeters": 13,
+          "depthMeters": 3.0,
+          "waypoints": [
+            [
+              1450,
+              -6700
+            ],
+            [
+              900,
+              -6600
+            ],
+            [
+              600,
+              -6500
+            ],
+            [
+              0,
+              -6350
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_W02",
+          "name": "熔岩台阶排水沟",
+          "role": "lava_runoff",
+          "widthMeters": 9,
+          "depthMeters": 2.0,
+          "waypoints": [
+            [
+              -2350,
+              -7700
+            ],
+            [
+              -2050,
+              -7450
+            ],
+            [
+              -1900,
+              -7300
+            ],
+            [
+              -1600,
+              -6900
+            ]
+          ]
+        },
+        {
+          "id": "DRAIN_DIR_W03",
+          "name": "黑松浅峡溪",
+          "role": "pine_valley",
+          "widthMeters": 8,
+          "depthMeters": 1.6,
+          "waypoints": [
+            [
+              2800,
+              -7350
+            ],
+            [
+              2450,
+              -7100
+            ],
+            [
+              2200,
+              -6900
+            ],
+            [
+              1750,
+              -6650
+            ]
+          ]
+        }
+      ],
+      "transitionBands": [
+        {
+          "id": "TRANS_DIR_N01",
+          "name": "北轴冰川台原渐变带",
+          "from": "B02",
+          "to": "B15",
+          "widthMeters": 620,
+          "spine": [
+            [
+              5000,
+              0
+            ],
+            [
+              5800,
+              0
+            ],
+            [
+              6500,
+              0
+            ]
+          ],
+          "notes": "草甸逐步抬升为冰川台原，颜色先变冷后变亮"
+        },
+        {
+          "id": "TRANS_DIR_N02",
+          "name": "雪线峡口碎石带",
+          "from": "B15",
+          "to": "B05",
+          "widthMeters": 520,
+          "spine": [
+            [
+              5600,
+              700
+            ],
+            [
+              5300,
+              1200
+            ],
+            [
+              5000,
+              1800
+            ]
+          ],
+          "notes": "冻结草坡、碎石扇与雪线岩壁叠层"
+        },
+        {
+          "id": "TRANS_DIR_N03",
+          "name": "寒草台到东北草甸带",
+          "from": "B15",
+          "to": "B02",
+          "widthMeters": 560,
+          "spine": [
+            [
+              6900,
+              2400
+            ],
+            [
+              6600,
+              2700
+            ],
+            [
+              6200,
+              3000
+            ]
+          ],
+          "notes": "寒草与低矮云杉渐变到东北草甸"
+        },
+        {
+          "id": "TRANS_DIR_E01",
+          "name": "东中云雾林沟带",
+          "from": "B02",
+          "to": "B03",
+          "widthMeters": 580,
+          "spine": [
+            [
+              800,
+              5400
+            ],
+            [
+              500,
+              6200
+            ],
+            [
+              500,
+              7000
+            ]
+          ],
+          "notes": "湿度提高，浅沟与疏林增加，避免硬切边界"
+        },
+        {
+          "id": "TRANS_DIR_E02",
+          "name": "雨林台地瀑沟带",
+          "from": "B07",
+          "to": "B03",
+          "widthMeters": 480,
+          "spine": [
+            [
+              1550,
+              7100
+            ],
+            [
+              1800,
+              7600
+            ],
+            [
+              2050,
+              8000
+            ]
+          ],
+          "notes": "雨林冠层沿深沟向台地边缘收束"
+        },
+        {
+          "id": "TRANS_DIR_E03",
+          "name": "湖盆外缘湿草带",
+          "from": "B03",
+          "to": "B04",
+          "widthMeters": 500,
+          "spine": [
+            [
+              -1000,
+              6200
+            ],
+            [
+              -1600,
+              6500
+            ],
+            [
+              -2300,
+              6600
+            ]
+          ],
+          "notes": "丘陵林缘下降为湿草浅沟和湖风坡"
+        },
+        {
+          "id": "TRANS_DIR_S01",
+          "name": "南中风蚀草原带",
+          "from": "B11",
+          "to": "B11",
+          "widthMeters": 640,
+          "spine": [
+            [
+              -5000,
+              350
+            ],
+            [
+              -6100,
+              0
+            ],
+            [
+              -7200,
+              -250
+            ]
+          ],
+          "notes": "同一草原基底用风蚀纹理和浅槽拉开南轴层次"
+        },
+        {
+          "id": "TRANS_DIR_S02",
+          "name": "南西砾石台肩带",
+          "from": "B12",
+          "to": "B16",
+          "widthMeters": 520,
+          "spine": [
+            [
+              -6500,
+              -1200
+            ],
+            [
+              -7000,
+              -1900
+            ],
+            [
+              -7500,
+              -2500
+            ]
+          ],
+          "notes": "砾石盆逐步抬成红岩台肩，控制裸岩比例"
+        },
+        {
+          "id": "TRANS_DIR_S03",
+          "name": "河谷旱地到湖湿地带",
+          "from": "B11",
+          "to": "B04",
+          "widthMeters": 500,
+          "spine": [
+            [
+              -7400,
+              1600
+            ],
+            [
+              -6900,
+              1900
+            ],
+            [
+              -6200,
+              2450
+            ]
+          ],
+          "notes": "干暖河谷保留芦草洼地，向湖岸湿地连续过渡"
+        },
+        {
+          "id": "TRANS_DIR_W01",
+          "name": "断层高地灾变带",
+          "from": "B16",
+          "to": "B12",
+          "widthMeters": 580,
+          "spine": [
+            [
+              1200,
+              -6000
+            ],
+            [
+              600,
+              -6500
+            ],
+            [
+              -100,
+              -7000
+            ]
+          ],
+          "notes": "红岩台地出现断层台阶与宽峡沟，不形成整片不可走岩墙"
+        },
+        {
+          "id": "TRANS_DIR_W02",
+          "name": "熔岩荒原旧流带",
+          "from": "B14",
+          "to": "B16",
+          "widthMeters": 500,
+          "spine": [
+            [
+              -1300,
+              -6800
+            ],
+            [
+              -1900,
+              -7300
+            ],
+            [
+              -2500,
+              -7800
+            ]
+          ],
+          "notes": "黑色熔岩台阶逐步接入红岩与焦土火山"
+        },
+        {
+          "id": "TRANS_DIR_W03",
+          "name": "黑松冷风林缘带",
+          "from": "B06",
+          "to": "B16",
+          "widthMeters": 540,
+          "spine": [
+            [
+              2600,
+              -6400
+            ],
+            [
+              2200,
+              -6900
+            ],
+            [
+              1700,
+              -7400
+            ]
+          ],
+          "notes": "针林逐步稀疏并显露冷色砾石和浅峡谷"
+        }
+      ],
+      "gates": [
+        {
+          "id": "GATE_DIR_N01",
+          "name": "北中冰川门",
+          "type": "glacial_saddle",
+          "center": [
+            6100,
+            0
+          ],
+          "widthMeters": 170,
+          "region": "DIR_N01",
+          "notes": "北轴线从草甸进入冰川台原的低鞍部"
+        },
+        {
+          "id": "GATE_DIR_N02",
+          "name": "雪线峡口北门",
+          "type": "snowline_pass",
+          "center": [
+            5200,
+            1300
+          ],
+          "widthMeters": 150,
+          "region": "DIR_N02",
+          "notes": "雪线峡口中保留一条可施工山口"
+        },
+        {
+          "id": "GATE_DIR_N03",
+          "name": "寒草台缺口",
+          "type": "tundra_gap",
+          "center": [
+            6500,
+            2350
+          ],
+          "widthMeters": 190,
+          "region": "DIR_N03",
+          "notes": "冻原洼地向东北草甸的缓坡出口"
+        },
+        {
+          "id": "GATE_DIR_E01",
+          "name": "云雾丘陵口",
+          "type": "mist_hill_gate",
+          "center": [
+            500,
+            5900
+          ],
+          "widthMeters": 220,
+          "region": "DIR_E01",
+          "notes": "草甸向东部湿润丘陵的开口"
+        },
+        {
+          "id": "GATE_DIR_E02",
+          "name": "雨林台地瀑口",
+          "type": "rainforest_terrace_gate",
+          "center": [
+            1800,
+            7200
+          ],
+          "widthMeters": 160,
+          "region": "DIR_E02",
+          "notes": "台地瀑沟外侧的安全绕行口"
+        },
+        {
+          "id": "GATE_DIR_E03",
+          "name": "湖盆外缘门",
+          "type": "lake_basin_gate",
+          "center": [
+            -1800,
+            6050
+          ],
+          "widthMeters": 210,
+          "region": "DIR_E03",
+          "notes": "东部丘陵落入湖盆外缘坡的过渡门"
+        },
+        {
+          "id": "GATE_DIR_S01",
+          "name": "南中风蚀口",
+          "type": "wind_erosion_gate",
+          "center": [
+            -6200,
+            -650
+          ],
+          "widthMeters": 210,
+          "region": "DIR_S01",
+          "notes": "南部中央轴线的宽谷入口"
+        },
+        {
+          "id": "GATE_DIR_S02",
+          "name": "砾石台肩口",
+          "type": "gravel_terrace_gate",
+          "center": [
+            -6900,
+            -1450
+          ],
+          "widthMeters": 150,
+          "region": "DIR_S02",
+          "notes": "荒漠台肩与南中草原之间的低坡口"
+        },
+        {
+          "id": "GATE_DIR_S03",
+          "name": "河谷旱地口",
+          "type": "dry_valley_gate",
+          "center": [
+            -6900,
+            1250
+          ],
+          "widthMeters": 210,
+          "region": "DIR_S03",
+          "notes": "低位河谷向千岛湖湿地的自然落差口"
+        },
+        {
+          "id": "GATE_DIR_W01",
+          "name": "断层高地口",
+          "type": "fault_gate",
+          "center": [
+            950,
+            -6500
+          ],
+          "widthMeters": 160,
+          "region": "DIR_W01",
+          "notes": "西轴线进入断层地貌的收窄口"
+        },
+        {
+          "id": "GATE_DIR_W02",
+          "name": "熔岩台阶口",
+          "type": "lava_step_gate",
+          "center": [
+            -1900,
+            -6800
+          ],
+          "widthMeters": 140,
+          "region": "DIR_W02",
+          "notes": "旧熔岩台阶与西南火山荒原的连接口"
+        },
+        {
+          "id": "GATE_DIR_W03",
+          "name": "黑松浅峡口",
+          "type": "pine_valley_gate",
+          "center": [
+            2200,
+            -6500
+          ],
+          "widthMeters": 180,
+          "region": "DIR_W03",
+          "notes": "黑松台地向西北雪山的冷湿过渡口"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "POI_DIR_N01",
+          "name": "冰川台原观景脊",
+          "category": "overlook",
+          "scale": "regional",
+          "center": [
+            6500,
+            0
+          ],
+          "visibilityMeters": 2200,
+          "assetKey": "SM_Overlook_Wood",
+          "region": "DIR_N01",
+          "notes": "北轴线的冰川台原远景锚点"
+        },
+        {
+          "id": "POI_DIR_N02",
+          "name": "雪线峡口石柱",
+          "category": "cairn",
+          "scale": "regional",
+          "center": [
+            5200,
+            1300
+          ],
+          "visibilityMeters": 1800,
+          "assetKey": "SM_Cairn_Stack",
+          "region": "DIR_N02",
+          "notes": "雪线山口方向标与比例参照"
+        },
+        {
+          "id": "POI_DIR_N03",
+          "name": "寒草台冻原石环",
+          "category": "rock_spires",
+          "scale": "regional",
+          "center": [
+            6600,
+            2600
+          ],
+          "visibilityMeters": 1500,
+          "assetKey": "SM_Rock_Spire_A",
+          "region": "DIR_N03",
+          "notes": "寒草台地的低矮地貌识别点"
+        },
+        {
+          "id": "POI_DIR_E01",
+          "name": "云雾丘陵观水台",
+          "category": "overlook",
+          "scale": "regional",
+          "center": [
+            500,
+            6500
+          ],
+          "visibilityMeters": 1800,
+          "assetKey": "SM_Overlook_Wood",
+          "region": "DIR_E01",
+          "notes": "同时看到草甸、雨林和湖盆外缘"
+        },
+        {
+          "id": "POI_DIR_E02",
+          "name": "雨林台地瀑口",
+          "category": "waterfall",
+          "scale": "regional",
+          "center": [
+            1800,
+            7700
+          ],
+          "visibilityMeters": 1700,
+          "assetKey": "BP_Waterfall_Large",
+          "region": "DIR_E02",
+          "notes": "东部高湿台地的垂向构图核心"
+        },
+        {
+          "id": "POI_DIR_E03",
+          "name": "湖盆外缘林岛",
+          "category": "rock_outcrop",
+          "scale": "regional",
+          "center": [
+            -1800,
+            6500
+          ],
+          "visibilityMeters": 1300,
+          "assetKey": "SM_Rock_Riprap_Small",
+          "region": "DIR_E03",
+          "notes": "湖风坡上的低矮林岛与碎石露头"
+        },
+        {
+          "id": "POI_DIR_S01",
+          "name": "南中风蚀石柱",
+          "category": "rock_spires",
+          "scale": "regional",
+          "center": [
+            -6200,
+            0
+          ],
+          "visibilityMeters": 1900,
+          "assetKey": "SM_Rock_Spire_A",
+          "region": "DIR_S01",
+          "notes": "南轴线开阔草原中的风蚀垂直地标"
+        },
+        {
+          "id": "POI_DIR_S02",
+          "name": "砾石台肩拱门",
+          "category": "natural_arch",
+          "scale": "regional",
+          "center": [
+            -7000,
+            -1900
+          ],
+          "visibilityMeters": 1800,
+          "assetKey": "SM_Arch_Natural",
+          "region": "DIR_S02",
+          "notes": "荒漠台肩进入西南红岩区的门廊"
+        },
+        {
+          "id": "POI_DIR_S03",
+          "name": "南东河谷浅滩桥",
+          "category": "bridge",
+          "scale": "regional",
+          "center": [
+            -6900,
+            1900
+          ],
+          "visibilityMeters": 1500,
+          "assetKey": "SM_Road_Bridge_Wood_24m",
+          "region": "DIR_S03",
+          "notes": "低位河谷水文连续性的静态标志"
+        },
+        {
+          "id": "POI_DIR_W01",
+          "name": "断层高地红壁",
+          "category": "cliff",
+          "scale": "regional",
+          "center": [
+            600,
+            -6500
+          ],
+          "visibilityMeters": 2200,
+          "assetKey": "SM_Rock_Cliff_Red",
+          "region": "DIR_W01",
+          "notes": "西轴线的红岩断层远景"
+        },
+        {
+          "id": "POI_DIR_W02",
+          "name": "旧熔岩台阶门",
+          "category": "lava_terrace",
+          "scale": "regional",
+          "center": [
+            -1900,
+            -7300
+          ],
+          "visibilityMeters": 1900,
+          "assetKey": "SM_Rock_Cliff_Red",
+          "region": "DIR_W02",
+          "notes": "重复使用火山地形语言但保持独立轮廓"
+        },
+        {
+          "id": "POI_DIR_W03",
+          "name": "黑松浅峡石冢",
+          "category": "cairn",
+          "scale": "regional",
+          "center": [
+            2200,
+            -6900
+          ],
+          "visibilityMeters": 1500,
+          "assetKey": "SM_Cairn_Stack",
+          "region": "DIR_W03",
+          "notes": "针林高地与西侧断层地貌的冷色连接点"
+        }
+      ],
+      "terrainTerraces": [
+        {
+          "name": "北中冰川观景台地",
+          "center": [
+            6500,
+            0
+          ],
+          "radiusMeters": 180,
+          "elevationMeters": 610,
+          "reliefMeters": 2.5,
+          "strength": 0.86,
+          "biomeId": "B15"
+        },
+        {
+          "name": "东中云雾林缘台地",
+          "center": [
+            500,
+            6500
+          ],
+          "radiusMeters": 210,
+          "elevationMeters": 230,
+          "reliefMeters": 2.5,
+          "strength": 0.86,
+          "biomeId": "B03"
+        },
+        {
+          "name": "东部雨林瀑口台地",
+          "center": [
+            1800,
+            7700
+          ],
+          "radiusMeters": 170,
+          "elevationMeters": 330,
+          "reliefMeters": 2.8,
+          "strength": 0.84,
+          "biomeId": "B07"
+        },
+        {
+          "name": "南中风蚀观景台地",
+          "center": [
+            -6200,
+            0
+          ],
+          "radiusMeters": 190,
+          "elevationMeters": 170,
+          "reliefMeters": 2.2,
+          "strength": 0.84,
+          "biomeId": "B11"
+        },
+        {
+          "name": "西中断层红壁台地",
+          "center": [
+            600,
+            -6500
+          ],
+          "radiusMeters": 200,
+          "elevationMeters": 540,
+          "reliefMeters": 3.0,
+          "strength": 0.82,
+          "biomeId": "B16"
+        },
+        {
+          "name": "西南熔岩阶台",
+          "center": [
+            -1900,
+            -7300
+          ],
+          "radiusMeters": 160,
+          "elevationMeters": 650,
+          "reliefMeters": 3.2,
+          "strength": 0.8,
+          "biomeId": "B14"
+        }
+      ]
+    }
   }
 }

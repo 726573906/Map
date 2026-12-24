@@ -8,3 +8,7 @@ NorthLakePort,lake_port,-2900,3000,300,30,DL_Town_LakePort,Royal_Southeast,SM_La
 SwampStiltVillage,swamp_village,-6100,3900,220,14,DL_Town_Swamp,Lake_Wetland_Link,SM_Swamp_Hut|SM_Road_Boardwalk_8m|SM_FishHut
 AshlandOutpost,plateau_outpost,-3900,-2200,180,10,DL_Town_Ashland,Royal_Southwest,SM_Desert_Caravan_Camp|SM_Watchtower_Wood|SM_Well_Stone
 AlpineRefuge,alpine_refuge,5000,-4500,140,6,DL_Town_Alpine,Alpine_Pass,SM_Mountain_Shelter|SM_Cairn_Stack
+NorthSpruceWaystation,foothill_village,2700,-1200,220,14,DL_Town_InfillNorth,Infill_North_Ring,SM_Village_House_A|SM_Village_Barn|SM_Tree_Pine_Tall|SM_Town_Well|SM_Road_Signpost
+EastWindmillHamlet,hill_village,2850,3500,260,18,DL_Town_InfillEast,Infill_East_Arc,SM_Farmhouse|SM_Windmill|SM_Village_Fence|SM_Village_House_A|SM_Town_Well
+SouthDeltaMarket,river_village,-2800,850,250,18,DL_Town_InfillSouth,Infill_South_Trade,SM_Village_House_B|SM_Town_Dock_River|SM_Town_Market_Stall|SM_Road_Bridge_Stone_32m|SM_Town_Well
+WestStonewayCamp,caravan_waystation,-1450,-3100,210,12,DL_Town_InfillWest,Infill_West_Trade,SM_Desert_Caravan_Camp|SM_Well_Stone|SM_Watchtower_Wood|SM_Village_House_B|SM_Road_Milestone

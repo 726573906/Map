@@ -12,3 +12,9 @@ Lake_Wetland_Link,trail,3.8,18,MI_Road_Boardwalk,SM_Road_Boardwalk_8m,SM_Road_Bo
 Lake_East_Cliff,trail,3.2,18,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Trestle_20m,SM_Road_Guardrail_Wood,4.5,1.5,lake east cliff and outlet trail
 Canyon_Rim_Loop,trail,3.5,18,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Trestle_20m,SM_Road_Guardrail_Wood,4.5,1.5,red canyon rim trail
 Rainforest_Ridge,trail,3.0,18,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Bridge_Wood_24m,SM_Road_Guardrail_Wood,4.5,1.5,rainforest ridge overlook trail
+Infill_North_Ring,secondary,5.5,12,MI_Road_Gravel,SM_Road_Gravel_Straight,SM_Road_Bridge_Wood_24m,SM_Road_Guardrail_Wood,8,2.5,north watershed infill loop
+Infill_East_Arc,secondary,5.0,12,MI_Road_Gravel,SM_Road_Gravel_Straight,SM_Road_Bridge_Wood_24m,SM_Road_Guardrail_Wood,8,2.5,east windmill hill loop
+Infill_South_Trade,secondary,5.5,12,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Bridge_Stone_32m,SM_Road_Guardrail_Wood,8,2.5,south alluvial trade route
+Infill_West_Trade,secondary,5.0,12,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Trestle_20m,SM_Road_Guardrail_Wood,8,2.5,west gravel basin trade route
+Infill_Wetland_Link,trail,3.5,18,MI_Road_Boardwalk,SM_Road_Boardwalk_8m,SM_Road_Boardwalk_8m,SM_Road_Guardrail_Wood,4.5,1.5,delta wetland foot link
+Infill_East_Ridge,trail,3.5,18,MI_Road_Dirt,SM_Road_Dirt_Straight,SM_Road_Trestle_20m,SM_Road_Guardrail_Wood,4.5,1.5,east ridge trail

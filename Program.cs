@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
+#pragma warning disable CS8321
 
 var configPath = FindConfig();
 var jsonOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
@@ -23,12 +24,10 @@ bool previewOnly = args.Contains("--preview-only", StringComparer.OrdinalIgnoreC
 bool auxOnly = args.Contains("--aux-only", StringComparer.OrdinalIgnoreCase);
 if (!previewOnly)
 {
-    if (!auxOnly) { Console.WriteLine($"Generating {size}x{size} organic watershed maps..."); GenerateControlMaps(); GenerateTerrainGuidanceMaps(); }
+    if (!auxOnly) { Console.WriteLine($"Generating {size}x{size} height/moisture/temperature maps..."); GenerateControlMaps(); }
     WriteTerrainFieldCsv(); WriteWaterCsv(); WriteShorelineCsv(); WriteRoadCsv(); WriteStaticPoiCsv(); WriteTerrainDesignCsv(); WriteAssetManifest(); WriteReport(); WriteReadme();
 }
 if (!auxOnly) GeneratePreviews();
-if (!auxOnly) GenerateRegionalPreviews();
-if (!auxOnly) GenerateRegionalDetailedPreviews();
 Console.WriteLine("Done.");
 
 string FindConfig()
@@ -293,15 +292,8 @@ void GeneratePreviews()
         top[p] = Tone(col.R, hl); top[p + 1] = Tone(col.G, hl); top[p + 2] = Tone(col.B, hl);
     }
     OverlayPaths(top, n, n);
-    Png8Writer.Write(Path.Combine(root, "terrain_layout_topdown.png"), n, n, top);
-    Png8Writer.Write(Path.Combine(outputDir, "terrain_preview_topdown.png"), n, n, top);
-
-    const int w = 1600, h = 900, pw = 780, ph = 420;
-    byte[] board = new byte[w * h * 3]; for (int i = 0; i < board.Length; i += 3) { board[i] = 15; board[i + 1] = 24; board[i + 2] = 35; }
-    DrawPanel(board, w, 12, 12, pw, ph, samples, n, 0); DrawPanel(board, w, 808, 12, pw, ph, samples, n, 1);
-    DrawPanel(board, w, 12, 468, pw, ph, samples, n, 2); DrawPanel(board, w, 808, 468, pw, ph, samples, n, 3);
-    Png8Writer.Write(Path.Combine(root, "地图预览效果图.png"), w, h, board);
-    Console.WriteLine("Saved terrain_layout_topdown.png and 地图预览效果图.png");
+    Png8Writer.Write(Path.Combine(root, "整体地图构建预览_v5.png"), n, n, top);
+    Console.WriteLine("Saved 整体地图构建预览_v5.png");
 }
 
 void GenerateRegionalPreviews()

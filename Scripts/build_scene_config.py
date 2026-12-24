@@ -11,6 +11,8 @@ CATALOG = ROOT / "Data" / "scene_asset_catalog.csv"
 ROAD_CSV = ROOT / "Data" / "road_asset_profiles.csv"
 VEG_CSV = ROOT / "Data" / "vegetation_profiles.csv"
 TOWN_CSV = ROOT / "Data" / "settlement_layout.csv"
+INFILL_CSV = ROOT / "Data" / "infill_region_design.csv"
+DIRECTIONAL_CSV = ROOT / "Data" / "directional_region_design.csv"
 
 
 def build():
@@ -42,6 +44,12 @@ def build():
         "Lake_East_Cliff": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "lake east cliff and outlet trail"),
         "Canyon_Rim_Loop": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "red canyon rim trail"),
         "Rainforest_Ridge": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Bridge_Wood_24m", "rainforest ridge overlook trail"),
+        "Infill_North_Ring": ("MI_Road_Gravel", "SM_Road_Gravel_Straight", "SM_Road_Bridge_Wood_24m", "north watershed infill loop"),
+        "Infill_East_Arc": ("MI_Road_Gravel", "SM_Road_Gravel_Straight", "SM_Road_Bridge_Wood_24m", "east windmill hill loop"),
+        "Infill_South_Trade": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Bridge_Stone_32m", "south alluvial trade route"),
+        "Infill_West_Trade": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "west gravel basin trade route"),
+        "Infill_Wetland_Link": ("MI_Road_Boardwalk", "SM_Road_Boardwalk_8m", "SM_Road_Boardwalk_8m", "delta wetland foot link"),
+        "Infill_East_Ridge": ("MI_Road_Dirt", "SM_Road_Dirt_Straight", "SM_Road_Trestle_20m", "east ridge trail"),
     }
     road_profiles = {}
     for road in terrain["roads"]:
@@ -114,6 +122,10 @@ def build():
         "SwampStiltVillage": {"type":"swamp_village","center":[-6100,3900],"radiusMeters":220,"dataLayer":"DL_Town_Swamp","populationBudget":14,"assetKeys":["SM_Swamp_Hut","SM_Road_Boardwalk_8m","SM_FishHut"],"roadProfile":"Lake_Wetland_Link"},
         "AshlandOutpost": {"type":"plateau_outpost","center":[-3900,-2200],"radiusMeters":180,"dataLayer":"DL_Town_Ashland","populationBudget":10,"assetKeys":["SM_Desert_Caravan_Camp","SM_Watchtower_Wood","SM_Well_Stone"],"roadProfile":"Royal_Southwest"},
         "AlpineRefuge": {"type":"alpine_refuge","center":[5000,-4500],"radiusMeters":140,"dataLayer":"DL_Town_Alpine","populationBudget":6,"assetKeys":["SM_Mountain_Shelter","SM_Cairn_Stack"],"roadProfile":"Alpine_Pass"},
+        "NorthSpruceWaystation": {"type":"foothill_village","center":[2700,-1200],"radiusMeters":220,"dataLayer":"DL_Town_InfillNorth","populationBudget":14,"assetKeys":["SM_Village_House_A","SM_Village_Barn","SM_Tree_Pine_Tall","SM_Town_Well","SM_Road_Signpost"],"roadProfile":"Infill_North_Ring"},
+        "EastWindmillHamlet": {"type":"hill_village","center":[2850,3500],"radiusMeters":260,"dataLayer":"DL_Town_InfillEast","populationBudget":18,"assetKeys":["SM_Farmhouse","SM_Windmill","SM_Village_Fence","SM_Village_House_A","SM_Town_Well"],"roadProfile":"Infill_East_Arc"},
+        "SouthDeltaMarket": {"type":"river_village","center":[-2800,850],"radiusMeters":250,"dataLayer":"DL_Town_InfillSouth","populationBudget":18,"assetKeys":["SM_Village_House_B","SM_Town_Dock_River","SM_Town_Market_Stall","SM_Road_Bridge_Stone_32m","SM_Town_Well"],"roadProfile":"Infill_South_Trade"},
+        "WestStonewayCamp": {"type":"caravan_waystation","center":[-1450,-3100],"radiusMeters":210,"dataLayer":"DL_Town_InfillWest","populationBudget":12,"assetKeys":["SM_Desert_Caravan_Camp","SM_Well_Stone","SM_Watchtower_Wood","SM_Village_House_B","SM_Road_Milestone"],"roadProfile":"Infill_West_Trade"},
     }
 
     config = {
@@ -124,6 +136,8 @@ def build():
             "staticPois":"Data/static_poi_layout.csv", "terrainGates":"Data/terrain_gates.csv", "bridgeTunnelSites":"Data/bridge_tunnel_sites.csv",
             "settlementTerraces":"Data/settlement_terraces.csv", "tertiaryDrainage":"Data/tertiary_drainage.csv",
             "transitionBands":"Data/terrain_transition_bands.csv", "roadEarthwork":"Data/road_earthwork_overrides.csv", "lakeShorelines":"Data/lake_shoreline_splines.csv", "islandShorelines":"Data/island_shoreline_splines.csv", "waterDepthProfiles":"Data/water_depth_profiles.csv", "pcg":"Data/pcg_biome_params.csv"
+            ,"infillRegions":"Data/infill_region_design.csv"
+            ,"directionalRegions":"Data/directional_region_design.csv"
         },
         "roads": {"profiles": road_profiles, "global": {"rvtBlend": True, "nanite": True, "collision":"BlockAll", "navmesh":True, "cutFillWarningMeters":8}},
         "vegetation": {"profiles": vegetation, "global": {"transitionGraphKey":"PCG_Sub_Transition_Blend", "exclusionGraphKey":"PCG_Road_Exclusion", "useHISM":True, "alignLandscapeComponent":True}},
@@ -137,6 +151,7 @@ def build():
             "tertiaryDrainage": terrain.get("tertiaryDrainage", []),
             "transitionBands": terrain.get("terrainTransitionBands", []),
             "settlementTerraces": terrain.get("terrainFeaturesV2", {}).get("settlementTerraces", []),
+            "infillDesign": terrain.get("infillDesign", {}),
             "notes": "静态地形建设约束与几何设计数据；不包含运行时行为。",
         },
         "staticDesign": {
@@ -149,21 +164,10 @@ def build():
                 "southwest": "区域设计_03_西南赤烬火山峡谷_v3.md",
                 "southeast": "区域设计_04_东南千岛湖湿地_v3.md",
             },
-            "regionalPreviewImages": {
-                "center": "区域预览_00_中央王城圈.png",
-                "northwest": "区域预览_01_西北霜牙雪域.png",
-                "northeast": "区域预览_02_东北翠河草甸雨林.png",
-                "southwest": "区域预览_03_西南赤烬火山峡谷.png",
-                "southeast": "区域预览_04_东南千岛湖湿地.png",
-            },
-            "regionalDetailedPreviewImages": {
-                "center": "区域详细预览_00_中央王城圈.png",
-                "northwest": "区域详细预览_01_西北霜牙雪域.png",
-                "northeast": "区域详细预览_02_东北翠河草甸雨林.png",
-                "southwest": "区域详细预览_03_西南赤烬火山峡谷.png",
-                "southeast": "区域详细预览_04_东南千岛湖湿地.png",
-            },
+            "overallDesignImage": "整体地图构建预览_v5.png",
             "notes": "静态地图构图数据；不包含任务、战斗或 NPC 行为。",
+            "infillRegions": terrain.get("infillDesign", {}),
+            "directionalRegions": terrain.get("directionalDesign", {}),
         },
     }
     OUT.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -190,6 +194,16 @@ def build():
             town_keys = list(p.get("assetKeys", [])) + list(p.get("wallKeys", []))
             for district in p.get("districts", []): town_keys.extend(district.get("keys", []))
             w.writerow({"SettlementID":sid,"Type":p["type"],"CenterX_m":p["center"][0],"CenterY_m":p["center"][1],"Radius_m":p["radiusMeters"],"PopulationBudget":p["populationBudget"],"DataLayer":p["dataLayer"],"RoadProfile":p["roadProfile"],"AssetKeys":"|".join(dict.fromkeys(town_keys))})
+    with INFILL_CSV.open("w", encoding="utf-8-sig", newline="") as f:
+        fields = ["InfillID","BiomeID","Name","CenterX_m","CenterY_m","SizeX_m","SizeY_m","Radius_m","ElevationMin_m","ElevationMax_m","Moisture","TemperatureC","RotationDeg","Blend_m","Landform","Function","Content"]
+        w = csv.DictWriter(f, fields); w.writeheader()
+        for r in terrain.get("infillDesign", {}).get("regions", []):
+            w.writerow({"InfillID":r.get("infillId",""),"BiomeID":r.get("id",""),"Name":r.get("name",""),"CenterX_m":r.get("center",[0,0])[0],"CenterY_m":r.get("center",[0,0])[1],"SizeX_m":r.get("size",[0,0])[0],"SizeY_m":r.get("size",[0,0])[1],"Radius_m":r.get("radius",0),"ElevationMin_m":r.get("elevation",[0,0])[0],"ElevationMax_m":r.get("elevation",[0,0])[1],"Moisture":r.get("moisture",0),"TemperatureC":r.get("temperatureC",0),"RotationDeg":r.get("rotationDeg",0),"Blend_m":r.get("blendMeters",0),"Landform":r.get("landform", ""),"Function":r.get("function", ""),"Content":"|".join(r.get("content", []))})
+    with DIRECTIONAL_CSV.open("w", encoding="utf-8-sig", newline="") as f:
+        fields = ["DirectionID","Direction","BiomeID","Name","CenterX_m","CenterY_m","SizeX_m","SizeY_m","Radius_m","ElevationMin_m","ElevationMax_m","Moisture","TemperatureC","RotationDeg","Blend_m","Landform","Function","Content","Connections"]
+        w = csv.DictWriter(f, fields); w.writeheader()
+        for r in terrain.get("directionalDesign", {}).get("regions", []):
+            w.writerow({"DirectionID":r.get("directionId",""),"Direction":r.get("direction",""),"BiomeID":r.get("id",""),"Name":r.get("name",""),"CenterX_m":r.get("center",[0,0])[0],"CenterY_m":r.get("center",[0,0])[1],"SizeX_m":r.get("size",[0,0])[0],"SizeY_m":r.get("size",[0,0])[1],"Radius_m":r.get("radius",0),"ElevationMin_m":r.get("elevation",[0,0])[0],"ElevationMax_m":r.get("elevation",[0,0])[1],"Moisture":r.get("moisture",0),"TemperatureC":r.get("temperatureC",0),"RotationDeg":r.get("rotationDeg",0),"Blend_m":r.get("blendMeters",0),"Landform":r.get("landform", ""),"Function":r.get("function", ""),"Content":"|".join(r.get("content", [])),"Connections":"|".join(r.get("connections", []))})
     print(f"wrote {OUT}, asset/road/vegetation/settlement CSVs")
 
 

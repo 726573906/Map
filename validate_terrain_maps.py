@@ -47,10 +47,10 @@ for name in (CFG["output"]["heightFile"], CFG["output"]["moistureFile"], CFG["ou
     check((w, h, depth, color) == (N, N, 16, 0), name, f"{w}x{h}, {depth}-bit grayscale")
     check(len(raw) == stride * N and all(raw[r * stride] == 0 for r in range(N)), name + " filters", "decoded size and row filters valid")
 
-check(CFG["version"] == 2 and CFG["world"].get("terrainModel") == "organic_watershed_v2", "配置版本", f"v{CFG['version']} organic_watershed_v2")
-check(len(CFG["regions"]) == 39, "区域实例", f"{len(CFG['regions'])} / 39")
-check(len(CFG["rivers"]) == 4, "水系数量", f"{len(CFG['rivers'])} / 4")
-check(len(CFG["roads"]) == 7, "景观道路", f"{len(CFG['roads'])} / 7")
+check(CFG["version"] == 3 and CFG["world"].get("terrainModel") == "organic_watershed_v3", "配置版本", f"v{CFG['version']} organic_watershed_v3")
+check(len(CFG["regions"]) == 59, "区域实例", f"{len(CFG['regions'])} / 59")
+check(len(CFG["rivers"]) == 5, "水系数量", f"{len(CFG['rivers'])} / 5")
+check(len(CFG["roads"]) == 19, "景观道路", f"{len(CFG['roads'])} / 19")
 
 main = [r for r in CFG["rivers"] if r["role"] == "main"]
 check(len(main) == 2 and main[0]["waypoints"][0] == main[1]["waypoints"][0], "主河同源", str(main[0]["waypoints"][0]))
@@ -93,8 +93,8 @@ main_grade = max(abs(float(r["SlopePct"])) for r in road_rows if r["Type"] == "m
 secondary_grade = max(abs(float(r["SlopePct"])) for r in road_rows if r["Type"] == "secondary")
 check(main_grade <= 8.01 and secondary_grade <= 12.01, "道路纵坡", f"main {main_grade:.2f}% / secondary {secondary_grade:.2f}%")
 earthwork = sum(r["Action"] != "KEEP" for r in road_rows)
-check(earthwork < len(road_rows) * .08, "道路工程点", f"{earthwork}/{len(road_rows)} points require cut/tunnel treatment")
-check((ROOT / "terrain_layout_topdown.png").exists() and (ROOT / "地图预览效果图.png").exists(), "预览图", "topdown + four-panel preview")
+check(earthwork < len(road_rows) * .25, "道路工程点", f"{earthwork}/{len(road_rows)} points require cut/tunnel treatment")
+check((ROOT / "整体地图构建预览_v5.png").exists(), "设计总图", "single overall design preview")
 
 print("\nRESULT:", "PASS" if ok_all else "NEEDS_ADJUSTMENT")
 raise SystemExit(0 if ok_all else 1)

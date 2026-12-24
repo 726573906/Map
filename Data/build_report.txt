@@ -1,5 +1,5 @@
 ﻿大地图设计校验报告 | organic_watershed_v3
-配置 v3 | 世界 16.384 km × 16.384 km | 区域 39 | 河流 5 | 道路 13 | 静态POI 32 | 湖岛 13
+配置 v3 | 世界 16.384 km × 16.384 km | 区域 59 | 河流 5 | 道路 19 | 静态POI 52 | 湖岛 13
 
 【河流纵坡】
 River_WestSnow            720m →     42m | 单调下降: True | 宽 72m / 河谷 360m
@@ -14,7 +14,7 @@ Lake_East_Outlet           42m →     33m | 单调下降: True | 宽 34m / 河�
 东北草甸       H=  216.7m  M=0.584  T01=0.653  Biome=B02  Water=False
 西南火山       H=  706.0m  M=0.185  T01=0.867  Biome=B14  Water=False
 千岛湖深水      H=  -26.0m  M=0.998  T01=0.776  Biome=B08  Water=True
-北湖港台地      H=   48.2m  M=0.550  T01=0.787  Biome=B04  Water=False
+北湖港台地      H=   47.7m  M=0.613  T01=0.765  Biome=B04  Water=False
 沼泽村台地      H=   45.6m  M=1.000  T01=0.764  Biome=B10  Water=False
 高山避难所      H=  605.6m  M=0.795  T01=0.496  Biome=B15  Water=False
 
